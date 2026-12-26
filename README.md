@@ -1,5 +1,16 @@
 # Double Rainbow
 
+> **This is only a Czech translation of [Double Rainbow](https://github.com/joshbartlettband-web/Double-Rainbow).** The
+> firmware, the characters and the stories are the original author's work. This fork changes the language and the letters
+> it needs, nothing else, and it isn't official. The translation is in the
+> [`czech`](https://github.com/jozso39/double-rainbow-cz/tree/czech) branch. The links below go to the original, in
+> English.
+>
+> **Tohle je jen český překlad firmwaru [Double Rainbow](https://github.com/joshbartlettband-web/Double-Rainbow).**
+> Firmware, postavy i příběhy jsou dílem původního autora. Tento neoficiální fork mění jen jazyk a přidává česká
+> písmena. Překlad je ve větvi [`czech`](https://github.com/jozso39/double-rainbow-cz/tree/czech). Odkazy níže vedou na
+> anglický originál.
+
 ![Double Rainbow's startup screen](landing/screen-splash.png)
 
 Double Rainbow is free firmware for the M-VAVE FM-1, for players about ten and up. Thirty-seven sounds have gotten out of
