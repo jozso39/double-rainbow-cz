@@ -109,6 +109,8 @@ def generate():
             [tools / "art" / "gen_dr_art.py", GEN / "dr_art.h"],                  # Double Rainbow's sprites
             [tools / "gen_dr_songs.py", GEN / "dr_songs.h"],                       # .. and its TRACE songs
             [tools / "gen_dr_text.py", GEN / "dr_codex.h"]]                        # .. and its codex, packed
+    if os.environ.get("DR_LANG"):                                             # .. in another language
+        cmds.append([tools / "gen_dr_lang.py", GEN / "dr_lang.c"])
     procs = [subprocess.Popen([sys.executable, *map(str, c)], stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
                               text=True) for c in cmds]
     failed = []
@@ -192,6 +194,8 @@ def build_app():
             flags.append(f"-D{flag}={v}")
     if os.environ.get("P5_OVERSAMPLE") in ("1", "2"):
         flags.append("-DP5_OVERSAMPLE=" + os.environ["P5_OVERSAMPLE"])
+    if os.environ.get("DR_LANG"):
+        flags.append("-DDR_LANG=1")
     flags.append(f'-DMELODEE_ID="{PRODUCT}"')
     if VERSION:
         flags.append(f'-DMELODEE_VERSION="{VERSION}"')

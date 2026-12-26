@@ -1,0 +1,206 @@
+# Double Rainbow in Czech (tools/lang/cs.py): the FM-1 package and the browser version, as downloads of the run.
+# Publishes nothing. The jobs are double-rainbow.yml's own: English tested first, unchanged, then Czech.
+name: czech
+
+on:
+  push:
+    branches: [czech]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  SDK_TAG: AC79NN_SDK_V1.2.1_2023-12-13   # the SDK version build.py was tested with
+  BUILD_TAG: dr                           # added to the version, so the menu shows this is our build (v1.0-dr)
+  EMSDK_VERSION: 3.1.74
+
+jobs:
+  firmware:
+    runs-on: ubuntu-24.04
+    outputs:
+      release: ${{ steps.ver.outputs.release }}
+      version: ${{ steps.ver.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Python packages (Pillow with Raqm for the UI font, and fontTools)
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq libraqm0 >/dev/null
+          pip install Pillow fonttools
+          python3 -c 'from PIL import features; assert features.check("raqm"), "Pillow has no Raqm"'
+
+      - name: Version
+        id: ver
+        run: |
+          v=$(tr -d '[:space:]' < VERSION)                # Double Rainbow's version: change VERSION to release a new one
+          echo "$v" | grep -Eq '^[0-9]\.[0-9]{1,2}(\.[0-9])?$' || { echo "::error::VERSION is '$v'; use X.Y or X.Y.Z (X one digit, Y one or two, Z one)"; exit 1; }
+          m=$(sed -n 's/^#define MELODEE_VERSION "v\([^"]*\)".*/\1/p' firmware/src/melodee.c)
+          echo "version=$v" >> "$GITHUB_OUTPUT"
+          echo "release=$v-$BUILD_TAG" >> "$GITHUB_OUTPUT"
+          echo "Building Double Rainbow $v on Melodee $m ($v-$BUILD_TAG)"
+
+      - name: Restore the JieLi toolchain and SDK
+        id: cache
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            ~/.jieli
+            ~/ac79-sdk
+          key: jieli-${{ env.SDK_TAG }}-v1
+
+      - name: Download the JieLi toolchain
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: sh tools/get_toolchain.sh
+
+      - name: Download the JieLi AC79 SDK (only cpu/wl82/tools is used)
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          for i in 1 2 3; do
+            git clone --depth 1 --branch "$SDK_TAG" https://gitee.com/Jieli-Tech/fw-AC79_AIoT_SDK.git "$RUNNER_TEMP/sdk" && break
+            echo "clone failed (try $i), retrying"; rm -rf "$RUNNER_TEMP/sdk"; sleep 30
+          done
+          mkdir -p ~/ac79-sdk/cpu/wl82
+          cp -r "$RUNNER_TEMP/sdk/cpu/wl82/tools" ~/ac79-sdk/cpu/wl82/
+          rm -rf "$RUNNER_TEMP/sdk"
+          ls -la ~/ac79-sdk/cpu/wl82/tools/uboot.boot ~/ac79-sdk/cpu/wl82/tools/cfg_tool.bin ~/ac79-sdk/cpu/wl82/tools/cfg/eq_cfg_hw.bin
+
+      - name: Save the JieLi toolchain and SDK
+        if: steps.cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            ~/.jieli
+            ~/ac79-sdk
+          key: jieli-${{ env.SDK_TAG }}-v1
+
+      - name: Check the toolchain runs here (otherwise use Docker, as on macOS)
+        run: |
+          clang="$HOME/.jieli/toolchain/pi32v2/bin/clang"
+          if "$clang" --version; then
+            echo "toolchain runs natively"
+          else
+            ldd "$clang" || true
+            echo "toolchain does not run natively; building in a debian:bookworm-slim container"
+            echo "JIELI_DOCKER=1" >> "$GITHUB_ENV"
+          fi
+
+      - name: Build the firmware
+        run: |
+          set -o pipefail                 # (a failed build fails the step, through tee)
+          export AC79_SDK="$HOME/ac79-sdk"
+          rel="${{ steps.ver.outputs.release }}"
+          DR_LANG=cs ./build.sh --release "$rel" 2>&1 | tee build.log
+          mkdir -p out
+          cp "build/melodee-$rel.fwsc" "out/double-rainbow-cs-${{ steps.ver.outputs.version }}.fwsc"
+          cp -r "build/release-$rel/LICENSES" build/release-$rel/LICENSE build/release-$rel/LICENSING.md out/
+
+      - name: How full the app slot is
+        run: |
+          slot=$(python3 -c 'import re; print(int(re.search(r"APP_SLOT\s*=\s*(0x[0-9A-Fa-f]+)", open("tools/fm1pkg_make.py").read())[1], 16))')
+          app=$(stat -c %s build/melodee.bin)
+          line=$(grep -m1 'RAM .data+.bss' build.log || true)
+          {
+            echo "### App slot"
+            echo ""
+            echo "| | Bytes |"
+            echo "| --- | ---: |"
+            echo "| App | $app |"
+            echo "| Slot | $slot |"
+            echo "| Free | $((slot - app)) |"
+            echo ""
+            echo "Used: $((app * 1000 / slot / 10)).$((app * 1000 / slot % 10)) %"
+            [ -n "$line" ] && echo "" && echo "\`$line\`"
+          } >> "$GITHUB_STEP_SUMMARY"
+          echo "app $app B of $slot B, free $((slot - app)) B"
+          if [ $((slot - app)) -lt 10240 ]; then      # the guard: keep 10 KB for Melodee's own updates
+            echo "::error::only $((slot - app)) B left in the app slot (keep at least 10240 B: DOUBLE-RAINBOW.md, Limits)"
+            exit 1
+          fi
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: firmware-cs
+          path: out
+          if-no-files-found: error
+
+  browser:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Python packages (Pillow with Raqm for the UI font, and fontTools)
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq libraqm0 >/dev/null
+          pip install Pillow fonttools
+
+      - name: Generated headers (fonts, icons, tables, factory banks), as build.py makes them
+        run: python3 -c "import sys; sys.path.insert(0, 'tools'); import build; build.generate()"
+
+      - name: The FM-1's flash chips (the 2026 units' UC25HQ80 too, or they cannot save or be updated)
+        run: |
+          mkdir -p build/host
+          cc -o build/host/flash_id_test tests/flash_id_test.c
+          build/host/flash_id_test
+
+      - name: Melodee's UI tests (every screen in every palette; Double Rainbow changes Melodee's screens too)
+        run: |
+          set -o pipefail                 # (a failing test fails the step, through tail)
+          CC="cc -O1 -Wall -Wno-unused-function"
+          mkdir -p build/host build/ui_new/ppm build/ui_slot
+          $CC -w -DMELODEE_USB_AUDIO=1 -Ibuild/gen -Ifirmware/src -o build/host/ui_test tests/ui_test.c -lm
+          build/host/ui_test | tail -3
+          $CC -w -DMELODEE_USB_AUDIO=1 -Ibuild/gen -Ifirmware/src -Itests -o build/host/ui_render tests/ui_render.c -lm
+          build/host/ui_render build/ui_new build/ui_slot | tail -1
+
+      - name: Restore Emscripten
+        id: emcache
+        uses: actions/cache@v4
+        with:
+          path: ~/emsdk
+          key: emsdk-${{ env.EMSDK_VERSION }}-v1
+
+      - name: Install Emscripten
+        if: steps.emcache.outputs.cache-hit != 'true'
+        run: |
+          git clone --depth 1 https://github.com/emscripten-core/emsdk.git ~/emsdk
+          ~/emsdk/emsdk install "$EMSDK_VERSION"
+
+      - name: Build for the browser
+        run: |
+          ~/emsdk/emsdk activate "$EMSDK_VERSION" >/dev/null
+          . ~/emsdk/emsdk_env.sh >/dev/null
+          EMU_PREVIEW=0 sh web/emu/build.sh
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Test the browser build (against the native build of the same code, bit for bit)
+        run: |
+          cc -O2 -ffp-contract=off -w -Ibuild/gen -Ifirmware/src -o build/native_check web/emu/native_check.c -lm
+          build/native_check build/native.f32
+          node web/emu/emu_test.mjs build/emu/melodee.wasm build/native.f32
+          node web/emu/dr_test.mjs build/emu/melodee.wasm
+
+      - name: The same in Czech, for the download
+        run: |
+          DR_LANG=cs python3 -c "import sys; sys.path.insert(0, 'tools'); import build; build.generate()"
+          . ~/emsdk/emsdk_env.sh >/dev/null
+          EMU_PREVIEW=0 EMU_CFLAGS=-DDR_LANG=1 sh web/emu/build.sh
+          node web/emu/dr_test.mjs build/emu/melodee.wasm
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: browser-cs
+          path: build/emu
+          if-no-files-found: error
+

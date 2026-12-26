@@ -83,7 +83,11 @@
 #include "ui_menu.c"
 #include "ui_input.c"
 #include "ui_layer.c"              /* the quick layers (FX GLO SCL EDIT held) */
+#if DR_LANG
+#include "dr_lang.c"               /* (build.py, DR_LANG: tools/gen_dr_lang.py) */
+#else
 #include "dr.c"                    /* Double Rainbow: its own code (the startup screen) */
+#endif
 
 /* --------------------------------------------- storage, update, editor --- */
 #if MELODEE_FLASH
