@@ -464,25 +464,6 @@ function trace() {
   turn(EN.PRESETS, -(down - c0 + N) % N === 0 ? 0 : (c0 - down + N) % N); render(500);
 }
 
-{ // ENV: the arp's guide, a page for each group of settings, the cards beside it
-  const v0 = ex.web_dr_view(), grp = () => ex.web_dr_arp() >> 1, fb0 = rows(screen(), 198, 240);
-  tap(B.ENV); render(1700);
-  const seen = [rows(screen(), 38, 198)], open = ex.web_dr_guide() === 1 && grp() === 1 && rows(screen(), 198, 240) !== fb0;
-  for (let i = 0; i < 4; i++) { turn(EN.PRESETS, 1); seen.push(rows(screen(), 38, 198)); }
-  check("ENV: the arp's guide, four pages (PRESETS, stopping at the end), the settings on the cards",
-        open && grp() === 4 && new Set(seen).size === 4 && seen[3] === seen[4]);
-  const p = ex.web_dr_arp_p(12); turn(EN.K1, p > 50 ? -1 : 1);
-  check("the guide: a knob turns the setting it explains (SWING)", ex.web_dr_arp_p(12) !== p); turn(EN.K1, p > 50 ? 1 : -1);
-  tap(B.ARP); const on = ex.web_dr_arp() === (1 | 1 << 1) && ex.web_dr_guide() === 1; tap(B.ARP);
-  check("the guide: ARP turns the arp on, ARP again the next group", on && ex.web_dr_arp() === (1 | 2 << 1));
-  ex.web_buttons(1 << B.ARP); render(900); ex.web_buttons(0); render(200);
-  check("the guide: ARP held turns the arp off, the guide stays", ex.web_dr_arp() === 1 << 1 && ex.web_dr_guide() === 1);
-  tap(B.SCL); const codex = (ex.web_dr_view() & 1) === 1 && ex.web_dr_guide() === 0; tap(B.SCL);
-  check("the guide: SCL goes to the character's codex, SCL again back to the knobs",
-        codex && ex.web_dr_view() === v0 && ex.web_dr_arp() === 0);
-  tap(B.ENV); tap(B.ENV); render(1700);
-  check("ENV, ENV: back as it was", ex.web_dr_view() === v0 && ex.web_dr_arp() === 0 && rows(screen(), 198, 240) === fb0);
-}
 { // ARP: the generative arp. On, its settings four at a time, the held keys' notes on the beat, AUTO, off
   turn(EN.ALGO, -10); render(200);                         // (SOLO)
   turn(EN.PRESETS, -ex.web_dr_char()); render(400);        // (Vesper: up and back in triplets, 9 hits in 12)
@@ -538,6 +519,26 @@ function trace() {
   tap(B.ARP); turn(EN.ALGO, 3); render(300);
   check("SCRY turns the arp off", ex.web_dr_arp() === 0);
   turn(EN.ALGO, -10); turn(EN.PRESETS, -6); render(500);
+}
+{ // ENV: the arp's guide, a page for each group of settings, the cards beside it
+  turn(EN.ALGO, -10); turn(EN.PRESETS, -ex.web_dr_char()); render(1700);   // (SOLO, Vesper)
+  const v0 = ex.web_dr_view(), grp = () => ex.web_dr_arp() >> 1, fb0 = rows(screen(), 198, 240);
+  tap(B.ENV); render(1700);
+  const seen = [rows(screen(), 38, 198)], open = ex.web_dr_guide() === 1 && grp() === 1 && rows(screen(), 198, 240) !== fb0;
+  for (let i = 0; i < 4; i++) { turn(EN.PRESETS, 1); seen.push(rows(screen(), 38, 198)); }
+  check("ENV: the arp's guide, four pages (PRESETS, stopping at the end), the settings on the cards",
+        open && grp() === 4 && new Set(seen).size === 4 && seen[3] === seen[4]);
+  const p = ex.web_dr_arp_p(12); turn(EN.K1, p > 50 ? -1 : 1);
+  check("the guide: a knob turns the setting it explains (SWING)", ex.web_dr_arp_p(12) !== p); turn(EN.K1, p > 50 ? 1 : -1);
+  tap(B.ARP); const on = ex.web_dr_arp() === (1 | 1 << 1) && ex.web_dr_guide() === 1; tap(B.ARP);
+  check("the guide: ARP turns the arp on, ARP again the next group", on && ex.web_dr_arp() === (1 | 2 << 1));
+  ex.web_buttons(1 << B.ARP); render(900); ex.web_buttons(0); render(200);
+  check("the guide: ARP held turns the arp off, the guide stays", ex.web_dr_arp() === 1 << 1 && ex.web_dr_guide() === 1);
+  tap(B.SCL); const codex = (ex.web_dr_view() & 1) === 1 && ex.web_dr_guide() === 0; tap(B.SCL);
+  check("the guide: SCL goes to the character's codex, SCL again back to the knobs",
+        codex && ex.web_dr_view() === v0 && ex.web_dr_arp() === 0);
+  tap(B.ENV); tap(B.ENV); render(1700);
+  check("ENV, ENV: back as it was", ex.web_dr_view() === v0 && ex.web_dr_arp() === 0 && rows(screen(), 198, 240) === fb0);
 }
 
 tap(B.OCTUP);
