@@ -35,20 +35,19 @@ def lang():
 
 
 @lru_cache(None)
-def names():
-    """a character's four knobs and the synth on the codex's second page: names, the same in every language"""
+def synths():
+    """the synths on the codex's second page: names, the same in every language"""
     import gen_dr_text
-    knobs = [k[0] for k in KNOB.findall((ROOT / "firmware" / "src" / "dr.c").read_text())]
-    return [(knobs[4 * i:4 * i + 4], page[8].decode("ascii")) for i, page in enumerate(gen_dr_text.english())]
+    return [page[8].decode("ascii") for page in gen_dr_text.english()]
 
 
 def titles(m):
     """what AF_L (sparse, capitals) draws in this language"""
-    return [t for _, t in names()] + re.findall(r'"([^"]*)"', next(new for old, new in m.CODE if old == '"YOUR NAME"'))
+    return synths() + re.findall(r'"([^"]*)"', next(new for old, new in m.CODE if old == '"YOUR NAME"'))
 
 
 def texts(m):
-    out = [s for c in m.CAST for s in c] + [*m.BEATS.values(), *m.GUIDE]
+    out = [s for c in m.CAST for s in (*c[:2], *c[2], *c[3:])] + [*m.BEATS.values(), *m.GUIDE]
     return out + [s for pair in m.SONGS for s in pair] + [new for _, new in m.CODE]
 
 
@@ -107,7 +106,7 @@ def guide():
 def codex():
     """as dr_codex.inc: twenty lines a character"""
     out = []
-    for (_, _, entry, when, lore, sub, body, tip), (knobs, title) in zip(lang().CAST, names(), strict=True):
+    for (_, _, knobs, entry, when, lore, sub, body, tip), title in zip(lang().CAST, synths(), strict=True):
         out.append([entry, when, *wrap(lore, "lore"), title, sub, *wrap(body, "body"), *wrap(tip.format(*knobs), "tip")])
     return out
 
@@ -128,6 +127,8 @@ def check(m, src):
     for c, tag, page in zip(m.CAST, tags, codex()):
         fit("M", c[0], 175 - width("S", tag) - 10 - 8 - 3)       # (up to the tag's chip: dr_draw_head)
         fit("S", c[1], 224)
+        for k in c[2]:
+            fit("S", k, 51)
         fit("M", page[0], 224), fit("S", page[1], 224), fit("L", page[8], 224), fit("S", page[9], 224)
         bad += [f"{s!r}: over {LINE_MAX} letters" for s in page if len(s) > LINE_MAX]
     for title, who in m.SONGS:
@@ -144,12 +145,13 @@ def main():
     m, src = lang(), (ROOT / "firmware" / "src" / "dr.c").read_text()
     check(m, src)
     quote = lambda s: '"' + s + '"'
-    # the cast: a head "NAME", "TAG", "line", ENGI_, in order
+    # the cast: a head "NAME", "TAG", "line", ENGI_ and its four knobs, in order
     head = re.compile(r'^    \{"([A-Z]+)", ("[^"]+"), "[^"]+", (?=ENGI_)', re.M)
     heads = list(head.finditer(src))
-    if len(heads) != len(m.CAST):
-        raise SystemExit(f"dr lang: {len(heads)} characters in dr.c; {len(m.CAST)} here")
-    it = iter(m.CAST)
+    if len(heads) != len(m.CAST) or len(KNOB.findall(src)) != sum(len(c[2]) for c in m.CAST):
+        raise SystemExit(f"dr lang: {len(heads)} characters, {len(KNOB.findall(src))} knobs in dr.c; {len(m.CAST)} here")
+    it, ks = iter(m.CAST), iter(k for c in m.CAST for k in c[2])
+    src = KNOB.sub(lambda x: f"        {{{quote(next(ks))}, {quote(x[2])}, ", src)
 
     def one(x):
         c = next(it)
