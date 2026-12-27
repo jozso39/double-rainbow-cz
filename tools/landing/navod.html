@@ -1,0 +1,250 @@
+<body>
+<div class="bow"></div>
+<main>
+  <a class="back" href="@SITE@/">&larr; Double Rainbow (anglicky)</a>
+  <h1>Jak se hraje na Double Rainbow<small>PRŮVODCE PO 37 UPRCHLÝCH ZVUCÍCH PRO M-VAVE FM-1</small></h1>
+  <p class="lede">Někde v kopcích žije Strážce. Chytá zvuky do sklenic a ukládá je na police v pokoji beze světla. Třicet sedm jich uteklo a všechny skončily v tvém FM-1. Tenhle návod ti ukáže, jak na ně hrát a jak zjistit, z čeho je který udělaný.</p>
+  <div class="ledger">
+    <p>Někdo si zapisuje, jak moje zvuky fungují, a nechává ty stránky ležet, kde si je může přečíst každý. Byl bych rád, kdyby přestal. Do té doby budu psát poznámky na okraj.</p>
+  </div>
+  <p>Na začátek nemusíš o syntezátorech vědět vůbec nic. Každá postava je ale opravdový druh syntezátoru a na konci návodu budeš znát slova, kterými hráči popisují to, co slyšíš.</p>
+  <h3 style="margin-top:18px">Nejdřív se můžeš podívat (osm minut, anglicky)</h3>
+  <p><a href="@SITE@/guide/how-to-play.mp4">Pustit video</a>. Mluví se v něm anglicky a na displeji je anglická verze, ale ukazuje všechno krok za krokem: ovladač se rozsvítí těsně předtím, než se použije, a duhová šipka ukazuje, kterým směrem otočit. Kdykoli ho zastav a zkus si to.</p>
+  <p class="print"><a href="#" onclick="window.print(); return false;">Vytisknout návod</a> (vejde se na pár stránek a obrázky vypadají dobře i černobíle).</p>
+
+  <nav class="toc" aria-label="Obsah">
+    <b>Co tu najdeš</b>
+    <ol>
+      <li><a href="#need">Co potřebuješ</a></li>
+      <li><a href="#install">Jak ho dostat do FM-1</a></li>
+      <li><a href="#map">Všechna tlačítka na jednom obrázku</a></li>
+      <li><a href="#meet">Seznam se s postavou</a></li>
+      <li><a href="#knobs">Čtyři knoflíky a EDIT</a></li>
+      <li><a href="#codex">Kodex: každý má tři stránky</a></li>
+      <li><a href="#beats">Beaty a tempo</a></li>
+      <li><a href="#spellbook">Kniha kouzel: pět způsobů hraní</a></li>
+      <li><a href="#arp">Arp</a></li>
+      <li><a href="#name">Dej tam svoje jméno</a></li>
+      <li><a href="#melodee">Celý syntezátor pod tím</a></li>
+      <li><a href="#cheat">Tahák</a></li>
+      <li><a href="#help">Když se něco pokazí</a></li>
+    </ol>
+  </nav>
+
+  <h2 id="need"><span class="n">1</span>Co potřebuješ</h2>
+  <p>M-VAVE FM-1, USB kabel a počítač nebo telefon s Androidem, ve kterém je Chrome nebo Edge. Některé USB kabely umí jen nabíjet a data nepřenesou. Když instalátor FM-1 nenajde, zkus nejdřív jiný kabel. Ze Safari ani z iPhonu to nainstalovat nejde.</p>
+  <p>Ještě nemáš FM-1? <a href="@SITE@/webapp/try/">Verze v prohlížeči</a> je tentýž firmware, jen běží v počítači a FM-1 je nakreslené na obrazovce. Funguje v ní všechno z tohoto návodu, texty jsou ale anglicky. Na tlačítka můžeš klikat, nebo hrát na klávesnici počítače.</p>
+
+  <h2 id="install"><span class="n">2</span>Jak ho dostat do FM-1</h2>
+  <p>Otevři <a href="@SITE@/webapp/installer/">instalátor</a>, připoj FM-1 k počítači a zmáčkni <b>Install</b>. Prohlížeč se zeptá, jestli stránka smí používat zařízení MIDI. Povol to, protože právě tak si s FM-1 povídá. Instalace trvá asi minutu.</p>
+  <p class="note"><b>Pozor:</b> instalátor na webu nahraje anglickou verzi. Česká, kterou vidíš na obrázcích, v něm není. Průvodce arpem na tlačítku ENV má jen česká verze.</p>
+  <p>Během zápisu neodpojuj kabel ani FM-1 nevypínej. Až bude hotovo, stránka napíše Done a FM-1 se spustí rovnou v Double Rainbow. Odteď to udělá při každém zapnutí.</p>
+  <p>V instalátoru je i políčko na jméno. Když ho vyplníš, než zmáčkneš Install, úvodní obrazovka tě pozdraví jménem. Jak ho změnit přímo na FM-1, je v kapitole 10.</p>
+
+  <h2 id="map"><span class="n">3</span>Všechna tlačítka na jednom obrázku</h2>
+  <p>Takhle kreslí FM-1 verze v prohlížeči a rozložení je stejné jako na opravdovém. Čísla patří k seznamu pod obrázkem. FX a LFO jsou ztlumené, protože je Double Rainbow nepoužívá.</p>
+  <img class="panel" src="@panel@" width="1400" height="874" alt="FM-1 shora se zlatými čísly: 1 PRESETS, 2 klávesy, 3 KNOB 1 až 4, 4 ALGORITHM, 5 SELECT, 6 MASTER, 7 OCT- a OCT+, 8 SEL, 9 EDIT, 10 GLO, 11 HOME, 12 SAVE, 13 ARP, 14 SEQ, 15 PLAY, 16 REC, 17 ENV. FX a LFO jsou ztlumené.">
+  <ul class="controls">
+    <li><span class="n">1</span><div><b>PRESETS</b> <span>přepíná na další nebo předchozí postavu. Když u toho držíš GLO (10), skáčeš po pěti.</span></div></li>
+    <li><span class="n">2</span><div><b>Klávesy</b> <span>hrají za postavu. Dolní řada jsou bílé klávesy, horní řada černé.</span></div></li>
+    <li><span class="n">3</span><div><b>KNOB 1 až 4</b> <span>jsou čtyři knoflíky postavy. Každá má svoje vlastní.</span></div></li>
+    <li><span class="n">4</span><div><b>ALGORITHM</b> <span>vybírá, jak klávesy hrají: SÓLO, TKANÍ, KOUZLO, VĚŠTBA nebo STOPA (kapitola 8).</span></div></li>
+    <li><span class="n">5</span><div><b>SELECT</b> <span>mění tóninu akordů. Ve STOPĚ vybírá písničku.</span></div></li>
+    <li><span class="n">6</span><div><b>MASTER</b> <span>je hlasitost.</span></div></li>
+    <li><span class="n">7</span><div><b>OCT- a OCT+</b> <span>posunou klávesy o oktávu níž nebo výš, nejvýš o dvě na každou stranu.</span></div></li>
+    <li><span class="n">8</span><div><b>SEL</b> <span>otevře kodex, tři stránky o postavě. Druhým zmáčknutím ho zavřeš.</span></div></li>
+    <li><span class="n">9</span><div><b>EDIT</b> <span>ukáže, dokud ho držíš, čím knoflíky doopravdy hýbou.</span></div></li>
+    <li><span class="n">10</span><div><b>GLO</b> <span>drž a otáčej PRESETS: přeskakuješ po pěti postavách.</span></div></li>
+    <li><span class="n">11</span><div><b>HOME</b> <span>drž a otoč ALGORITHM: otevře se TVOJE JMÉNO.</span></div></li>
+    <li><span class="n">12</span><div><b>SAVE</b> <span>uloží tvoje jméno. Když ho držíš 3 sekundy společně s HOME, otevře se celý syntezátor pod tím.</span></div></li>
+    <li><span class="n">13</span><div><b>ARP</b> <span>zapne arp postavy. Dalším zmáčknutím se dostaneš k dalšímu nastavení. Podržením ho vypneš.</span></div></li>
+    <li><span class="n">14</span><div><b>SEQ</b> <span>přepne na další beat.</span></div></li>
+    <li><span class="n">15</span><div><b>PLAY</b> <span>spustí a zastaví beat postavy.</span></div></li>
+    <li><span class="n">16</span><div><b>REC</b> <span>nastavuje tempo. Ťukej na něj tak rychle, jak má beat hrát.</span></div></li>
+    <li><span class="n">17</span><div><b>ENV</b> <span>otevře průvodce arpem: co dělá který knoflík (kapitola 9). Druhým zmáčknutím ho zavřeš.</span></div></li>
+  </ul>
+
+  <h2 id="meet"><span class="n">4</span>Seznam se s postavou</h2>
+  <div class="row">
+    <div>
+      <p>Zapni FM-1. Po měsíční duze se objeví Vesper, můra v sametovém plášti. Zahraj pár kláves.</p>
+      <p>Nahoře je jméno postavy, vedle něj druh syntezátoru, kterým doopravdy je (PROPHET znamená Prophet-5, který v roce 1978 postavila firma Sequential), a pak kolikátou z 37 postav máš před sebou. Pod tím je její hláška. Vesper říká: „Každý tón je její velké finále.“</p>
+      <p>Rámeček vlevo pojmenuje, co právě zaznělo. Když podržíš tři klávesy, pojmenuje akord, třeba C nebo Am.</p>
+      <p>Při hraní sleduj hranu kopce. To je samotný zvuk nakreslený jako vlna. Měkký zvuk dělá hladké kopečky, bzučivý ostré zuby. Některé postavy se při hraní rozsvítí.</p>
+      <p>Na další postavu otoč PRESETS. Je jich 37 a po poslední přijde zase první.</p>
+    </div>
+    <figure class="shot"><img src="@chord@" width="480" height="480" alt="Můra Vesper na displeji FM-1. V rámečku vlevo nahoře je C a na čtyřech kartičkách GLOW, BITE, BLOOM a DRIFT."><figcaption>Vesper po akordu C. Hrana kopce je zvuk.</figcaption></figure>
+  </div>
+  <div class="ledger">
+    <p>Přiletěla tu noc, kdy praskla sklenice dvanáct. Můra letí za každým světlem, které se hýbe, a Čára září, když se hýbe. Hýbe se kvůli ní. Hlídám.</p>
+  </div>
+  <p>Čára, tak Strážce říká té vlně přes kopce. Rozhýbe ji každý zvuk, který uteče, a Strážce by byl moc rád, kdyby se ani nehnula.</p>
+
+  <h2 id="knobs"><span class="n">5</span>Čtyři knoflíky a EDIT</h2>
+  <p>Čtyři kartičky dole patří ke čtyřem knoflíkům nad tlačítky. Každá postava má knoflíky pojmenované po svém a jejich jména jsou anglicky. U Vesper jsou to GLOW (záře), BITE (kousnutí), BLOOM (rozkvět) a DRIFT (plutí). Ropušák Bažiňák má třeba SQUISH (čvacht) a GOO (sliz).</p>
+  <p>Podrž EDIT a kartičky ukážou, čím který knoflík na syntezátoru doopravdy hýbe: CUTOFF, RESO, ATTACK, VIBRATO. Tahle slova uvidíš i na opravdových syntezátorech, takže tě každá postava pár naučí.</p>
+  <div class="shots" style="grid-template-columns: 1fr 1fr; max-width: 640px">
+      <figure class="shot"><img src="@knob@" width="480" height="480" alt="Vesper s knoflíkem GLOW vytočeným nahoru."><figcaption>Přidaný GLOW.</figcaption></figure>
+      <figure class="shot"><img src="@edit@" width="480" height="480" alt="Kartičky Vesper s podrženým EDIT: CUTOFF, RESO a ENV AMT, ATTACK a RELEASE, VINTAGE a VIBRATO."><figcaption>Podržený EDIT: skutečné názvy.</figcaption></figure>
+    </div>
+  <p class="tip">Drž jeden dlouhý tón a otoč jedním knoflíkem úplně dolů a pak úplně nahoru. Potom podrž EDIT a zjisti, co se tím změnilo. Udělej to se všemi čtyřmi a budeš tu postavu znát líp než většina dospělých.</p>
+
+  <h2 id="codex"><span class="n">6</span>Kodex: každý má tři stránky</h2>
+  <p>Kodex otevřeš tlačítkem SEL. Stránky otáčíš knoflíkem PRESETS a dalším zmáčknutím SEL ho zavřeš.</p>
+  <div class="shots three">
+    <figure class="shot"><img src="@codex1@" width="480" height="480" alt="První stránka kodexu, Strážcova kniha: Můra. Nechycena. Zatím."><figcaption>Stránka 1: Strážcova kniha, jeho vlastními slovy.</figcaption></figure>
+    <figure class="shot"><img src="@codex2@" width="480" height="480" alt="Druhá stránka kodexu: PROPHET-5, Sequential, 1978, a jak funguje."><figcaption>Stránka 2: skutečný syntezátor, kdo ho vyrobil a jak funguje.</figcaption></figure>
+    <figure class="shot"><img src="@codex3@" width="480" height="480" alt="Třetí stránka kodexu, ZKUS TOHLE: drž akord a pomalu přidávej GLOW."><figcaption>Stránka 3: něco na vyzkoušení.</figcaption></figure>
+  </div>
+  <p>První stránky jsou stopy. Když jich přečteš dost, začne ti docházet, kdo je Strážce a proč by někdo chtěl mít zvuky ve sklenicích.</p>
+  <div class="ledger">
+    <p>Všechno jsem nezapsal. Některé věci je lepší nechat ve sklenici.</p>
+  </div>
+
+  <h2 id="beats"><span class="n">7</span>Beaty a tempo</h2>
+  <div class="row">
+    <div>
+      <p>Každá postava má beat, který se k ní hodí, s bicími a basou. PLAY ho spustí a další PLAY zastaví. Hraj k němu na klávesách. Basa jde za akordy, které vybereš (kapitola 8).</p>
+      <p>SEQ přepne na další beat.</p>
+      <p>Rychlost změníš tak, že čtyřikrát ťukneš na REC v tempu, jaké chceš, jako když si podupáváš nohou. Když beat hraje, vpravo nahoře vidíš tempo v úderech za minutu (BPM) a tečku, která na každou dobu blikne.</p>
+    </div>
+    <figure class="shot"><img src="@beat@" width="480" height="480" alt="Vesper s puštěným beatem. Vpravo nahoře je 120 a na řádku 120 BPM."><figcaption>Čtyři ťuknutí na REC: 120 BPM.</figcaption></figure>
+  </div>
+
+  <h2 id="spellbook"><span class="n">8</span>Kniha kouzel: pět způsobů hraní</h2>
+  <p>ALGORITHM mění, co klávesy dělají. Je pět způsobů a jmenují se jako kouzla. Když mezi nimi přepínáš, řádek pod jménem ti řekne, kde zrovna jsi.</p>
+  <h3>SÓLO</h3>
+  <p>Jedna klávesa, jeden tón. Tady začínáš.</p>
+  <h3>TKANÍ: brnkání</h3>
+  <div class="row">
+    <div>
+      <p>Černou klávesou vyber akord a pak přejeď prstem po bílých: rozezníš ho jako harfu. Rámeček akord pojmenuje a vedle ukáže římskou číslici. V tónině C je Am šestý akord, proto vi. Muzikanti používají číslice, protože písnička zahraná jako I, V, vi, IV funguje v každé tónině.</p>
+      <p>Spodní řada černých kláves hraje obyčejné akordy: F, G, Am, C a Dm. Horní řada hraje tytéž akordy s přidanou septimou a ty zní víc jazzově. Úplně poslední černá klávesa nahoře hraje Fm. Je půjčený ze smutnější tóniny a zní hořkosladce.</p>
+    </div>
+    <figure class="shot"><img src="@weave@" width="480" height="480" alt="Skleněný lišák Střep v režimu TKANÍ brnká Am s číslicí vi."><figcaption>TKANÍ: rozezněný Am, akord vi.</figcaption></figure>
+  </div>
+  <h3>KOUZLO: akordy pod melodií</h3>
+  <div class="row">
+    <div>
+      <p>Podrž černou klávesu a její akord bude tiše hrát dál, zatímco na bílých hraješ melodii. Takhle funguje kapela: jeden drží akordy a druhý nad nimi hraje melodii.</p>
+      <p>Otoč SELECT a všechno se přesune do jiné tóniny. Bílé klávesy se posunou taky, takže melodie s akordy pořád ladí.</p>
+    </div>
+    <figure class="shot"><img src="@cast@" width="480" height="480" alt="Střep v režimu KOUZLO drží G7 s číslicí V7."><figcaption>KOUZLO: G7 a nad ním G.</figcaption></figure>
+  </div>
+  <h3>VĚŠTBA: trénuj sluch</h3>
+  <div class="row">
+    <div>
+      <p>FM-1 něco zahraje a ty to najdeš na klávesách. Tlačítky OCT- a OCT+ vybereš, na co se ptá: tón, skok mezi dvěma tóny (interval), nebo akord. Po třech správných odpovědích v řadě přidá něco těžšího. Když se dvakrát spleteš, správná klávesa začne blikat. PLAY otázku zopakuje.</p>
+    </div>
+    <figure class="shot"><img src="@scry@" width="480" height="480" alt="VĚŠTBA se ptá KTERÝ TÓN? a ukazuje správné odpovědi v řadě a rekord."><figcaption>VĚŠTBA: který tón to byl?</figcaption></figure>
+  </div>
+  <h3>STOPA: nauč se písničku</h3>
+  <div class="row">
+    <div>
+      <p>Rozsvítí se klávesa, která je na řadě. Zahraj ji a rozsvítí se další, tak rychle, jak chceš. Špatné klávesy nevadí. Písniček je 14, od hudby z Tetrisu (jmenuje se Korobejniki a je mnohem starší než Tetris) až po Pro Elišku. Písničku vybereš knoflíkem SELECT nebo tlačítky OCT a PLAY ti ji nejdřív přehraje.</p>
+    </div>
+    <figure class="shot"><img src="@trace@" width="480" height="480" alt="STOPA na písničce Korobejniki: DALŠÍ E, tón 1 z 37."><figcaption>STOPA: tón 1 z 37.</figcaption></figure>
+  </div>
+
+  <h2 id="arp"><span class="n">9</span>Arp</h2>
+  <div class="row">
+    <div>
+      <p>Arp, celým jménem arpeggiátor, hraje tóny, které držíš, jeden po druhém, v nějakém vzoru a do rytmu. Každá postava má svůj.</p>
+      <p>Zmáčkni ARP a drž akord. Z kartiček dole je nastavení arpu, vždycky po čtyřech. Dalším ARP se dostaneš k dalším čtyřem, celkem jsou čtyři skupiny a po nich se vrátí knoflíky postavy. Arp celou dobu hraje.</p>
+      <p>Tečky na řádku jsou rytmus. Jasná hraje, tmavá mlčí a zlatá zní právě teď. Arp vypneš tak, že ARP asi na sekundu podržíš.</p>
+      <p>Některé postavy, třeba Medúza a Soumrak, hrají samy, jakmile arp zapneš. Nemusíš nic držet.</p>
+    </div>
+    <figure class="shot"><img src="@arp@" width="480" height="480" alt="Střep se zapnutým arpem. Na řádku je ARP: NOTES s řadou teček a na kartičkách SHAPE, RATE, RANGE a GATE."><figcaption>První čtyři: SHAPE, RATE, RANGE, GATE.</figcaption></figure>
+  </div>
+  <h3>Průvodce arpem: tlačítko ENV</h3>
+  <p>Nevíš, co který knoflík dělá? Zmáčkni ENV. Otevře se průvodce a vysvětlí čtyři knoflíky, které máš zrovna na kartičkách. Kartičky zůstanou dole a arp hraje dál, takže můžeš číst, otáčet a poslouchat najednou. Na další skupinu přejdeš knoflíkem PRESETS nebo tlačítkem ARP. Druhým zmáčknutím ENV průvodce zavřeš.</p>
+  <div class="shots">
+    <figure class="shot"><img src="@arpguide1@" width="480" height="480" alt="Průvodce arpem, stránka NOTES: vysvětluje SHAPE, RATE, RANGE a GATE."><figcaption>NOTES: které tóny.</figcaption></figure>
+    <figure class="shot"><img src="@arpguide2@" width="480" height="480" alt="Průvodce arpem, stránka RHYTHM: vysvětluje STEPS, HITS, CHANCE a BURST."><figcaption>RHYTHM: rytmus.</figcaption></figure>
+    <figure class="shot"><img src="@arpguide3@" width="480" height="480" alt="Průvodce arpem, stránka CHANGE: vysvětluje SOURCE, SPICE, LOOP a EVOLVE."><figcaption>CHANGE: co se mění.</figcaption></figure>
+    <figure class="shot"><img src="@arpguide4@" width="480" height="480" alt="Průvodce arpem, stránka FEEL: vysvětluje SWING, HUMAN, ACCENT a LEAP."><figcaption>FEEL: jak to působí.</figcaption></figure>
+  </div>
+  <h3>Všech šestnáct nastavení</h3>
+  <div class="scroll">
+  <table>
+    <tr><th>Knoflík</th><th>Co dělá</th></tr>
+    <tr><td><b>NOTES</b></td><td><b>Které tóny</b></td></tr>
+    <tr><td>SHAPE</td><td>Kudy tóny jdou. UP nahoru, DOWN dolů, BOUNCE tam a zpět, WALK po krůčcích, JUMP kamkoli.</td></tr>
+    <tr><td>RATE</td><td>Rychlost: 1/8 je pomalu, 1/16 rychleji, 1/32 nejrychleji. S písmenem T hraje po třech (trioly).</td></tr>
+    <tr><td>RANGE</td><td>Přes kolik oktáv jde, od jedné do čtyř.</td></tr>
+    <tr><td>GATE</td><td>Jak dlouho každý tón zní. Málo: krátce ťuká. Hodně: tóny na sebe navazují.</td></tr>
+    <tr><td><b>RHYTHM</b></td><td><b>Rytmus</b></td></tr>
+    <tr><td>STEPS</td><td>Kolik kroků má rytmus, než začne znovu. Na displeji jsou to tečky nahoře.</td></tr>
+    <tr><td>HITS</td><td>Kolik z těch kroků zahraje. Rozdělí se co nejrovnoměrněji. Zkus STEPS 8 a HITS 3.</td></tr>
+    <tr><td>CHANCE</td><td>Šance, že úder opravdu zazní. Na 100 % hraje všechny, níž některé vynechá.</td></tr>
+    <tr><td>BURST</td><td>Šance, že tón zadrnčí: zahraje dvakrát nebo třikrát rychle za sebou.</td></tr>
+    <tr><td><b>CHANGE</b></td><td><b>Co se mění</b></td></tr>
+    <tr><td>SOURCE</td><td>Odkud bere tóny. KEYS: z kláves, které držíš. HOLD: hraje je dál, i když pustíš. AUTO: hraje samo, a když něco podržíš, vezme si to.</td></tr>
+    <tr><td>SPICE</td><td>Koření: přimíchá i tóny, které nedržíš, ale do tóniny patří.</td></tr>
+    <tr><td>LOOP</td><td>Opakuje posledních 4, 8, 12 nebo 16 tónů. OFF: pořád nové.</td></tr>
+    <tr><td>EVOLVE</td><td>Když je zapnutý LOOP: jak často se některý tón ve smyčce změní. Na 0 se nemění nic.</td></tr>
+    <tr><td><b>FEEL</b></td><td><b>Jak to působí</b></td></tr>
+    <tr><td>SWING</td><td>Každý druhý krok přijde o něco později, takže se rytmus houpe.</td></tr>
+    <tr><td>HUMAN</td><td>Jako živé ruce: každý tón trochu pozdě a trochu jinak nahlas.</td></tr>
+    <tr><td>ACCENT</td><td>Zdůrazní první dobu taktu a ostatní ztiší.</td></tr>
+    <tr><td>LEAP</td><td>Šance, že tón skočí o oktávu výš nebo níž.</td></tr>
+  </table>
+  </div>
+  <p class="tip">Zapni arp, drž tři tóny a mačkej ARP, dokud na kartičce není HUMAN. Přidej ho a tóny začnou trochu kolísat, jako by hrály opravdové ruce.</p>
+
+  <h2 id="name"><span class="n">10</span>Dej tam svoje jméno</h2>
+  <div class="row flip">
+    <figure class="shot"><img src="@name@" width="480" height="480" alt="TVOJE JMÉNO s písmeny S A M v políčkách a nápovědou dole."><figcaption>TVOJE JMÉNO, dole je nápověda.</figcaption></figure>
+    <div>
+      <p>Drž HOME a otoč ALGORITHM. PRESETS vybírá písmeno a ALGORITHM posune na další místo. SAVE jméno uloží, HOME nechá všechno, jak to bylo. Od té chvíle tě úvodní obrazovka zdraví jménem.</p>
+      <p>Písmena jsou jen bez háčků a čárek a vejde se jich deset.</p>
+    </div>
+  </div>
+
+  <h2 id="melodee"><span class="n">11</span>Celý syntezátor pod tím</h2>
+  <p>Double Rainbow stojí na velkém syntezátoru jménem Melodee, který má všechny enginy a sekvencer. Otevřeš ho tak, že 3 sekundy držíš HOME a SAVE. Je toho hodně, je to spíš nástroj pro dospělé, a texty v něm zůstaly anglicky. Když FM-1 vypneš a zapneš, jsi zpátky v Double Rainbow.</p>
+  <div class="ledger">
+    <p>Sklenice nikdy nebyly všechno. Pod pokojem je ještě jeden pokoj. Moc často tam nechodím.</p>
+  </div>
+
+  <h2 id="cheat"><span class="n">12</span>Tahák</h2>
+  <div class="scroll">
+  <table>
+    <tr><th>Co chceš</th><th>Co udělat</th></tr>
+    <tr><td>Další postava</td><td>Otoč PRESETS (s GLO skáčeš po pěti)</td></tr>
+    <tr><td>Změnit zvuk</td><td>KNOB 1 až 4 (podržený EDIT ukáže, čím hýbou)</td></tr>
+    <tr><td>Přečíst si o postavě</td><td>SEL, stránky otáčí PRESETS</td></tr>
+    <tr><td>Spustit nebo zastavit beat</td><td>PLAY</td></tr>
+    <tr><td>Další beat</td><td>SEQ</td></tr>
+    <tr><td>Nastavit tempo</td><td>Ťukej do rytmu na REC</td></tr>
+    <tr><td>Brnkání, akordy, sluch, písničky</td><td>Otoč ALGORITHM: SÓLO, TKANÍ, KOUZLO, VĚŠTBA, STOPA</td></tr>
+    <tr><td>Změnit tóninu</td><td>Otoč SELECT</td></tr>
+    <tr><td>Výš nebo níž</td><td>OCT+ nebo OCT-</td></tr>
+    <tr><td>Zapnout arp, další nastavení</td><td>ARP (podržením ho vypneš)</td></tr>
+    <tr><td>Co dělají knoflíky arpu</td><td>ENV, stránky otáčí PRESETS</td></tr>
+    <tr><td>Tvoje jméno na úvodní obrazovce</td><td>Drž HOME a otoč ALGORITHM</td></tr>
+    <tr><td>Celý syntezátor</td><td>Drž HOME a SAVE 3 sekundy</td></tr>
+    <tr><td>Hlasitěji nebo tišeji</td><td>MASTER</td></tr>
+  </table>
+  </div>
+
+  <h2 id="help"><span class="n">13</span>Když se něco pokazí</h2>
+  <h3>Nic není slyšet</h3>
+  <p>Přidej MASTER. Jestli postavu skoro ztišil některý knoflík (někdy knoflík určuje, jak dlouho tón zní), otoč ho zpátky nahoru, nebo přepni PRESETS na jinou postavu a zase zpět.</p>
+  <h3>Instalátor nemůže najít FM-1</h3>
+  <p>Zkus jiný USB kabel. Některé jen nabíjejí a data nepřenesou. Zavři ostatní programy a karty prohlížeče, které používají MIDI, a použij Chrome nebo Edge. Když počítač ukazuje FM-1 pod divným jménem, má instalátor seznam „Is the FM-1 under another name?“ (Není FM-1 pod jiným jménem?).</p>
+  <h3>FM-1 koupené na podzim 2026 nejde aktualizovat</h3>
+  <p>FM-1 prodávané od podzimu 2026 mají nový paměťový čip. Starší verze Double Rainbow ho neznaly, takže neuměly ukládat a nešly aktualizovat. Verze na webu s ním už funguje. Pokud tvoje FM-1 uvízlo na starší verzi, otevři instalátor a postupuj podle „Rescue an FM-1 that refuses updates“ (Záchrana FM-1, které odmítá aktualizace). Na jeden krok bude dospělý potřebovat počítač.</p>
+  <h3>Chceš zpátky původní FM-1</h3>
+  <p>Instalátor má dole „Return to official V15“ (Návrat k oficiální verzi V15). Nejdřív zazálohuje, co máš vytvořené.</p>
+  <div class="ledger">
+    <p>Třicet sedm jich je venku. Jestli nějaký chytíš, nech si ho někde v tichu. Budu vědět, kde je.</p>
+  </div>
+
+  <footer>
+    <p>Double Rainbow od Joshe je zdarma a má otevřený kód. Stojí na firmwaru <a href="https://github.com/keremimo/melodee">Melodee</a> a ten na projektu <a href="https://github.com/hugelton/Felucca">Felucca</a> od Lea Kuroshity. TKANÍ je nápad u/veecheech, VĚŠTBA a STOPA jsou nápady u/nutty_cartoon, všechno z r/MVaveFM1. Děkujeme!</p>
+    <p>Toto je neoficiální český překlad <a href="@SITE@/guide/">původního návodu</a> (GPL-3.0). Průvodce arpem přibyl až v této verzi. Obrázky pocházejí přímo z české verze firmwaru.</p>
+  </footer>
+</main>
+</body>
+</html>

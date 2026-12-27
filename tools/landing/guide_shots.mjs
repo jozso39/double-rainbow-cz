@@ -12,11 +12,11 @@ const turn = (role, n) => { for (let i = 0; i < Math.abs(n); i++) { ex.web_enc(r
 const tap = (b) => { ex.web_buttons(1 << b); render(80); ex.web_buttons(0); render(150); };
 const keys = (...k) => ex.web_keys(k.reduce((m, x) => m | 1 << x, 0));
 const shot = (name) => fs.writeFileSync(`${out}/${name}.raw`, Buffer.from(new Uint16Array(mem.buffer, ex.web_screen(), 57600).slice().buffer));
-const B = { SCL: 1, EDIT: 4, HOME: 6, SAVE: 7, ARP: 8, SEQ: 9, PLAY: 10, REC: 11 }, EN = { SELECT: 0, ALGO: 1, PRESETS: 2, K1: 3 };
+const B = { SCL: 1, ENV: 2, EDIT: 4, HOME: 6, SAVE: 7, ARP: 8, SEQ: 9, PLAY: 10, REC: 11 }, EN = { SELECT: 0, ALGO: 1, PRESETS: 2, K1: 3 };
 const K = { C: 7, E: 11, G: 14, A: 16, C2: 19 }, BK = { vi: 5, I: 8, V7: 15 };
 
 render(300); shot("splash");
-render(1600);
+render(1600); shot("home");
 keys(K.C, K.E, K.G); render(450); shot("chord"); keys(); render(1200);   // Vesper, a C chord
 turn(EN.K1, 12); render(300); shot("knob"); turn(EN.K1, -12); render(300);
 ex.web_buttons(1 << B.EDIT); render(250); shot("edit"); ex.web_buttons(0); render(300);
@@ -32,7 +32,9 @@ keys(BK.V7); render(200); keys(BK.V7, K.G); render(300); shot("cast"); keys(); r
 turn(EN.ALGO, 1); render(2200); shot("scry");                             // SCRY: a question
 turn(EN.ALGO, 1); render(1800); shot("trace");                            // TRACE
 turn(EN.ALGO, -4); render(300);                                           // SOLO
-tap(B.ARP); keys(K.C, K.E, K.G); render(1400); shot("arp"); keys(); render(300);
+tap(B.ARP); keys(K.C, K.E, K.G); render(1400); shot("arp");
+tap(B.ENV); render(300); for (let i = 1; i <= 4; i++) { shot("arpguide" + i); turn(EN.PRESETS, 1); }   // its guide, four pages
+turn(EN.PRESETS, -3); tap(B.ENV); keys(); render(300);
 ex.web_buttons(1 << B.ARP); render(900); ex.web_buttons(0); render(400);   // (held: off)
 ex.web_buttons(1 << B.HOME); render(100); turn(EN.ALGO, 1); ex.web_buttons(0); render(300);
 turn(EN.PRESETS, 19); turn(EN.ALGO, 1); turn(EN.PRESETS, 1); turn(EN.ALGO, 1); turn(EN.PRESETS, 13); render(300); shot("name");   // S A M

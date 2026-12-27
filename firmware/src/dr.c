@@ -587,6 +587,28 @@ static const struct { const char *name; uint8_t lo, hi, step; } DRA_K[DRA_N] = {
 };
 #define DRA_NGRP (DRA_N / 4u)
 static const char *const DRA_GROUP[DRA_NGRP] = {"ARP: NOTES", "ARP: RHYTHM", "ARP: CHANGE", "ARP: FEEL"};
+/* the arp's guide (ENV): what each setting does, lines split at '|'; a group has nine lines, each at most
+ * DRA_GUIDE_W px of AF_S (dr_text_check) */
+#define DRA_GUIDE_W 166
+#define DRA_GUIDE_LINES 9u
+static const char *const DRA_GUIDE[DRA_N] = {
+    "The way it goes: UP, DOWN,|BOUNCE up and back, WALK|in small steps, JUMP about.",
+    "How fast. 1/8 is slow, 1/32|is quick. T: in threes.",
+    "How many octaves it climbs.",
+    "How long each note lasts:|short and dry, or smooth.",
+    "How many steps before it|starts over: the dots above.",
+    "How many of them play.|Try 3 hits in 8 steps.",
+    "The chance a hit plays.|Less leaves more gaps.",
+    "The chance a note stutters,|two or three times, fast.",
+    "KEYS: what you hold. HOLD:|after you let go, too. AUTO:|it plays by itself.",
+    "Lets in some notes you|aren't holding.",
+    "Repeats the last 4 to 16|notes. OFF: always new.",
+    "How often a looped note|changes. 0: never.",
+    "Every other step comes|late, so it bounces.",
+    "Like hands: a little late,|a little louder or softer.",
+    "Leans on the first beat|and softens the rest.",
+    "The chance a note jumps|an octave up or down.",
+};
 
 /* setting k's value v as the card shows it */
 static void dra_text(uint32_t k, uint32_t v, char *s)
@@ -692,7 +714,7 @@ static void dr_load(uint32_t k)
 /* ------------------------------------------------------------- the mode --- */
 /* Double Rainbow's own screen, from power-on: the character on track 1 (keys play it as always: seq.c
  * keyboard_block reads the keys in the audio ISR), its four knobs, EDIT held for what they move, SCL for its
- * codex. HOME and SAVE held 3 s together: full Melodee, as it would have started (until the next power-on).
+ * codex. ENV: the arp's guide (dr_draw_guide). HOME and SAVE held 3 s together: full Melodee, as it would have started (until the next power-on).
  *   main.c: dr_boot() after project_boot(); each pass, dr_frame() instead of Melodee's UI while it returns 1. */
 #include "dr_art.h"                          /* DR_SPRITES (tools/art/gen_dr_art.py) */
 #define DR_BG DR_RGB(16, 11, 34)
@@ -752,6 +774,7 @@ static const char *dr_tx(uint32_t k, uint32_t j)
 
 static struct {
     uint8_t on, codex, page, under, dirty;   /* dirty: DR_D_* */
+    uint8_t guide;                           /* the codex is open on the arp's guide (ENV): a page for each agrp */
     uint8_t sounding;                        /* the horizon is tracing the wave (and needs one more flat redraw) */
     uint8_t drum;                            /* a drum character: the lane last struck + 1 (Melodee's live notes skip drums) */
     uint32_t wave_ms, sweep_t0;              /* sweep_t0: Shard's light began (0 = none) */
@@ -1595,7 +1618,7 @@ static void dr_draw_line(void)
     cv_begin(240, 16, DR_BG);
     if (drm.msg[0])
         t = drm.msg, c = DR_TEAL;
-    else if (drm.codex)
+    else if (drm.codex && !drm.guide)
         t = "CODEX", c = DR_TEAL;
     else if (drm.agrp) {                                 /* the arp's group, and its steps: hits filled, now gold */
         uint32_t k, n = dra.p[DRA_STEPS], h = dra.p[DRA_HITS], x0 = 232u - n * 7u;
@@ -1627,6 +1650,16 @@ static void dr_under_lines(const char *u, char *a, char *b)
 
 /* every text Double Rainbow draws, measured in its font against its room: how many do not fit (0 = all do;
  * web/emu/dr_test.mjs checks it) */
+/* the guide's next line (up to '|') into s (40 bytes); what follows it */
+static const char *dra_guide_line(const char *t, char *s)
+{
+    uint32_t n = 0;
+    while (*t && *t != '|' && n < 39u)
+        s[n++] = *t++;
+    s[n] = 0;
+    return *t == '|' ? t + 1 : t;
+}
+
 static uint32_t dr_text_check(void)
 {
     uint32_t k, i, bad = 0;
@@ -1661,8 +1694,19 @@ static uint32_t dr_text_check(void)
             bad += text_w(text_w(&AF_M, a) > 47 ? &AF_S : &AF_M, a) > 47;
         }
     }
-    for (k = 0; k < DRA_NGRP; k++)
+    for (k = 0; k < DRA_NGRP; k++) {
+        uint32_t lines = 0;
         bad += text_w(&AF_S, DRA_GROUP[k]) > 100;
+        for (i = k * 4u; i < k * 4u + 4u; i++) {         /* .. and their guide */
+            const char *t = DRA_GUIDE[i];
+            char ln[40];
+            for (; *t; lines++) {
+                t = dra_guide_line(t, ln);
+                bad += text_w(&AF_S, ln) > DRA_GUIDE_W;
+            }
+        }
+        bad += lines > DRA_GUIDE_LINES;
+    }
     for (k = 0; k < DR_NSONGS; k++)                      /* TRACE: the titles on the line, who wrote them */
         bad += text_w(&AF_S, DR_SONGS[k].title) > 224 || text_w(&AF_S, DR_SONGS[k].who) > 224;
     for (k = 0; k < 13u; k++)                            /* SCRY: its answers in the chip (left of "SCRY"), on the line */
@@ -1754,6 +1798,32 @@ static void dr_draw_codex(void)
     cv_blit(0, DR_Y_SCENE + 100);
 }
 
+/* the arp's guide: the group on the cards (they stay, to turn while reading), its four settings explained */
+static void dr_draw_guide(void)
+{
+    char pg[24] = "PRESETS: page 1/4";
+    uint32_t strip, k;
+    pg[14] = (char)('0' + drm.agrp);
+    for (strip = 0; strip < 2u; strip++) {               /* (160 rows, in two halves) */
+        int32_t y = 2 - (int32_t)strip * 80;
+        cv_begin(240, 80, DR_BG);
+        for (k = (drm.agrp - 1u) * 4u; k < drm.agrp * 4u; k++) {
+            const char *t = DRA_GUIDE[k];
+            cv_text_on(8, y, &AF_S, DRA_K[k].name, DR_GOLD, DR_BG);
+            while (*t) {
+                char ln[40];
+                t = dra_guide_line(t, ln);
+                cv_text_on(66, y, &AF_S, ln, DR_TEXT, DR_BG);
+                y += 15;
+            }
+            y += 2;
+        }
+        cv_text_on(8, 144 - (int32_t)strip * 80, &AF_S, pg, DR_DIM, DR_BG);
+        cv_text_r(232, 144 - (int32_t)strip * 80, &AF_S, "ENV: close", DR_DIM, DR_BG);
+        cv_blit(0, DR_Y_SCENE + strip * 80u);
+    }
+}
+
 static void dr_say(const char *s)
 {
     str_cpy(drm.msg, s, sizeof drm.msg);
@@ -1765,7 +1835,7 @@ static void dr_say(const char *s)
  * EDIT while held, OCT- / OCT+ while the keys are shifted */
 static void dr_leds(void)
 {
-    static const uint8_t USED[] = {B_SCL, B_EDIT, B_GLO, B_HOME, B_SAVE, B_OCTDN, B_OCTUP, B_PLAY, B_SEQ, B_REC, B_ARP};
+    static const uint8_t USED[] = {B_SCL, B_EDIT, B_GLO, B_HOME, B_SAVE, B_OCTDN, B_OCTUP, B_PLAY, B_SEQ, B_REC, B_ARP, B_ENV};
     uint8_t nl[FM1_NCOL] = {0}, nd[FM1_NCOL] = {0}, nb[FM1_NCOL] = {0};
     uint32_t k, c, guide = 0, blink = (fm1_ms / 160u) & 1u;
     if (dr_kmode == DRK_SCRY) {                           /* SCRY: the home note or the first note lit, the hint blinking */
@@ -1790,7 +1860,8 @@ static void dr_leds(void)
     led_put(nl, panel.btn[B_REC], drb.on ? beat_pos < seq_beat_samples() / 6u     /* REC: the beat, or the tap */
                                          : drb.tap_t && fm1_ms - drb.tap_t < 120u);
     led_put(nl, panel.btn[B_ARP], dra.on);
-    led_put(nl, panel.btn[B_SCL], drm.codex);
+    led_put(nl, panel.btn[B_SCL], drm.codex && !drm.guide);
+    led_put(nl, panel.btn[B_ENV], drm.guide);
     led_put(nl, panel.btn[B_EDIT], drm.under);
     led_put(nl, panel.btn[B_OCTDN], song.octave < 0);
     led_put(nl, panel.btn[B_OCTUP], song.octave > 0);
@@ -2197,13 +2268,15 @@ static void dr_leave(void)
 /* one main-loop pass while Double Rainbow is on: input, the LEDs, what changed on the screen. 0: Melodee's UI */
 static int dr_frame(void)
 {
-    uint32_t released, pressed, notes, both, sig, i;
+    uint32_t released, pressed, notes, both, sig, i, guide, agrp;   /* guide, agrp: as the pass began */
     int32_t s;
     char b[8];
     if (!drm.on)
         return 0;
     kb_mask = perf_mask = 0;                             /* every key plays, whatever is held */
     song.grid = 0;
+    guide = drm.guide;
+    agrp = drm.agrp;
     pressed = fm1_input_edges(&released);
     notes = fm1_input_note_edges();
     if (drm.name_on) {                                   /* YOUR NAME: its own controls and screen */
@@ -2239,10 +2312,20 @@ static int dr_frame(void)
         drm.dirty |= DR_D_LINE;
     }
     if (pressed & (1u << panel.btn[B_SCL])) {            /* the codex, open and close */
-        drm.codex ^= 1u;
+        drm.codex = drm.guide || !drm.codex;             /* (from the arp's guide: to the character's pages) */
+        drm.guide = 0;
         drm.page = 0;
         drm.dirty = DR_D_ALL;
     }
+    if (pressed & (1u << panel.btn[B_ENV])) {            /* ENV: the arp's guide, open and close */
+        drm.guide ^= 1u;
+        drm.codex = drm.guide;
+        drm.dirty = DR_D_ALL;
+        if (drm.guide && !dra.on)
+            dr_say(dr_kmode >= DRK_SCRY ? "THE ARP: IN SOLO, WEAVE OR CAST" : "PRESS ARP TO HEAR IT");
+    }
+    if (!drm.guide && guide && !dra.on)
+        drm.agrp = 0;                                    /* (closed with the arp off: the character's knobs) */
     if (((fm1_in.buttons >> panel.btn[B_EDIT]) & 1u) != drm.under) {   /* EDIT held: what the knobs move */
         drm.under ^= 1u;
         drm.dirty |= DR_D_CARDS;
@@ -2266,7 +2349,9 @@ static int dr_frame(void)
         }
     }
     if ((s = fm1_enc_take(panel.enc[EN_PRESET]) * panel.dir[EN_PRESET]) != 0) {
-        if (drm.codex) {                                 /* the codex: its pages */
+        if (drm.guide)                                   /* the arp's guide: its groups */
+            drm.agrp = (uint8_t)clamp((int32_t)drm.agrp + (s > 0 ? 1 : -1), 1, (int32_t)DRA_NGRP);
+        else if (drm.codex) {                            /* the codex: its pages */
             drm.page = (uint8_t)clamp((int32_t)drm.page + (s > 0 ? 1 : -1), 0, 2);
             drm.dirty = DR_D_ALL;
         } else {                                         /* the next or the previous character (GLO held: five) */
@@ -2331,10 +2416,14 @@ static int dr_frame(void)
                 drm.agrp = 1;
             } else
                 drm.agrp = (uint8_t)((drm.agrp + 1u) % (DRA_NGRP + 1u));
-            dr_say(drm.agrp ? "" : "ARP ON. HOLD ARP: OFF");
+            dr_say(drm.agrp || drm.guide ? "" : "ARP ON. HOLD ARP: OFF");
             drm.dirty |= DR_D_CARDS | DR_D_LINE;
         }
     }
+    if (drm.guide && !drm.agrp)
+        drm.agrp = 1;                                    /* (the guide always has a group open) */
+    if (drm.guide && drm.agrp != agrp)
+        drm.dirty |= DR_D_LINE | DR_D_SCENE | DR_D_CARDS;
     if (drm.agrp && dra.step != drm.astep) {             /* (the step just played lights on the line) */
         drm.astep = dra.step;
         if (!drm.msg[0])
@@ -2529,8 +2618,12 @@ static int dr_frame(void)
     if (drm.dirty & DR_D_LINE)
         dr_draw_line();
     if (drm.codex) {
-        if (drm.dirty & DR_D_SCENE)
-            dr_draw_codex();
+        if (drm.dirty & DR_D_SCENE) {
+            if (drm.guide)
+                dr_draw_guide();
+            else
+                dr_draw_codex();
+        }
     } else {
         if (drm.dirty & DR_D_SCENE) {
             dr_draw_note();
@@ -2541,7 +2634,7 @@ static int dr_frame(void)
         } else if (drm.dirty & DR_D_NOTE)
             dr_draw_note();
     }
-    if ((drm.dirty & DR_D_CARDS) && !drm.codex)          /* (the codex covers the cards' rows) */
+    if ((drm.dirty & DR_D_CARDS) && (!drm.codex || drm.guide))   /* (the codex covers the cards' rows, the guide not) */
         dr_draw_cards();
     drm.dirty = 0;
     return 1;

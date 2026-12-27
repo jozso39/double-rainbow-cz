@@ -261,6 +261,7 @@ The FM-1 starts in Double Rainbow every time it powers on.
 | REC | Tap the tempo: tap along and from the second tap the beat follows (the average of the last three gaps; a two second pause starts over). While a beat plays the header shows its tempo, with a dot that ticks on each beat (gold on the one), and REC blinks on the beat. |
 | EDIT held | The cards show what each knob really moves. |
 | SCL | The codex: the Keeper's ledger, the engine's story, then something to try (PRESETS turns the pages). SCL again closes it. |
+| ENV | The arp's guide (this fork's addition): what each arp setting does, a page for each group, with the cards still there to turn. PRESETS or ARP turns the pages, ENV closes it. |
 | OCT- / OCT+ | The keys an octave down or up (two each way). In SCRY: the drill. In TRACE: the song. |
 | (the header's right) | The battery, as one of the Keeper's jars beside the character's tag. Its glow is the charge, from the same reading as the full Melodee's battery: three bars gold and smiling, two teal, one pink and sleepy, none an empty jar that blinks pink. On USB power the glow keeps filling up and a sparkle twinkles over the cork. A small lightning bolt beside it, in the glow's colour, says what it is. Asked for by u/SillyMe2079 (December 2026). `dr.c` dr_draw_jar. |
 | HOME + SAVE held 3 s | The full Melodee, as it would have started (track 1 gets its own sound back; nothing is saved). Double Rainbow comes back at the next power-on. |
@@ -401,6 +402,9 @@ dim for a rest, gold for the step playing.
 | | HUMAN | Humanize: each note a little late and a little louder or softer, at random, as hands play |
 | | ACCENT | Leans on the bar's first step and softens the rest |
 | | LEAP | The chance a note jumps an octave up or down |
+
+ENV explains all this on the screen (`DRA_GUIDE` in `dr.c`): the group on the cards, its four settings in a line or
+three each, and the cards underneath, so you can read, turn and listen at once. It opens with the arp on or off.
 
 Murk, the Rabbit, Top, Gloam and Hollow start on AUTO, so they play by themselves once the arp is on. The rest wait for
 keys. Humanize was left out at first to save room, then put back as HUMAN in a fourth group, FEEL. The arp plays

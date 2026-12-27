@@ -17,7 +17,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 ENC = "cp1250"
-CODEX_LINES = {"lore": (6, 224), "body": (6, 224), "tip": (4, 216)}
+CODEX_LINES = {"lore": (6, 224), "body": (6, 224), "tip": (4, 216), "guide": (9, 166)}   # guide: dr.c DRA_GUIDE_W
+KNOB = re.compile(r'^        \{"([^"]+)", "([^"]+)", (?=\d+, \{\{DR_)', re.M)      # a knob in dr.c's cast
 LINE_MAX = 39                            # dr.c dr_tx's buffer, less the 0
 
 
@@ -33,13 +34,21 @@ def lang():
     return m
 
 
+@lru_cache(None)
+def names():
+    """a character's four knobs and the synth on the codex's second page: names, the same in every language"""
+    import gen_dr_text
+    knobs = [k[0] for k in KNOB.findall((ROOT / "firmware" / "src" / "dr.c").read_text())]
+    return [(knobs[4 * i:4 * i + 4], page[8].decode("ascii")) for i, page in enumerate(gen_dr_text.english())]
+
+
 def titles(m):
     """what AF_L (sparse, capitals) draws in this language"""
-    return [c[6] for c in m.CAST] + re.findall(r'"([^"]*)"', next(new for old, new in m.CODE if old == '"YOUR NAME"'))
+    return [t for _, t in names()] + re.findall(r'"([^"]*)"', next(new for old, new in m.CODE if old == '"YOUR NAME"'))
 
 
 def texts(m):
-    out = [s for c in m.CAST for s in (*c[:2], *c[2], *c[3:])] + [*m.UNDER.values(), *m.BEATS.values()]
+    out = [s for c in m.CAST for s in c] + [*m.BEATS.values(), *m.GUIDE]
     return out + [s for pair in m.SONGS for s in pair] + [new for _, new in m.CODE]
 
 
@@ -86,10 +95,19 @@ def wrap(text, kind):
     return lines + [""] * (n - len(lines))
 
 
+def guide():
+    """as dr.c DRA_GUIDE: the arp's settings explained, lines joined with '|', at most nine for a group's four"""
+    out = [[ln for ln in wrap(t, "guide") if ln] for t in lang().GUIDE]
+    for g in range(0, len(out), 4):
+        if sum(map(len, out[g:g + 4])) > CODEX_LINES["guide"][0]:
+            raise SystemExit(f"dr lang: the arp's guide, group {g // 4 + 1}: too many lines: {out[g:g + 4]}")
+    return ["|".join(x) for x in out]
+
+
 def codex():
     """as dr_codex.inc: twenty lines a character"""
     out = []
-    for name, _, knobs, entry, when, lore, title, sub, body, tip in lang().CAST:
+    for (_, _, entry, when, lore, sub, body, tip), (knobs, title) in zip(lang().CAST, names(), strict=True):
         out.append([entry, when, *wrap(lore, "lore"), title, sub, *wrap(body, "body"), *wrap(tip.format(*knobs), "tip")])
     return out
 
@@ -110,13 +128,8 @@ def check(m, src):
     for c, tag, page in zip(m.CAST, tags, codex()):
         fit("M", c[0], 175 - width("S", tag) - 10 - 8 - 3)       # (up to the tag's chip: dr_draw_head)
         fit("S", c[1], 224)
-        for k in c[2]:
-            fit("S", k, 51)
         fit("M", page[0], 224), fit("S", page[1], 224), fit("L", page[8], 224), fit("S", page[9], 224)
         bad += [f"{s!r}: over {LINE_MAX} letters" for s in page if len(s) > LINE_MAX]
-    for u in m.UNDER.values():
-        for s in u.split("|"):
-            fit("S", s, 51)
     for title, who in m.SONGS:
         fit("S", title, 224), fit("S", who, 224)
     for _, new in m.CODE:                                         # dr_say's messages: a line of 39 letters, 224 px
@@ -131,14 +144,12 @@ def main():
     m, src = lang(), (ROOT / "firmware" / "src" / "dr.c").read_text()
     check(m, src)
     quote = lambda s: '"' + s + '"'
-    # the cast: a head "NAME", "TAG", "line", ENGI_ and its four knobs, in order
+    # the cast: a head "NAME", "TAG", "line", ENGI_, in order
     head = re.compile(r'^    \{"([A-Z]+)", ("[^"]+"), "[^"]+", (?=ENGI_)', re.M)
-    knob = re.compile(r'^        \{"([^"]+)", "([^"]+)", (?=\d+, \{\{DR_)', re.M)
     heads = list(head.finditer(src))
-    if len(heads) != len(m.CAST) or len(knob.findall(src)) != 4 * len(m.CAST):
-        raise SystemExit(f"dr lang: {len(heads)} characters, {len(knob.findall(src))} knobs in dr.c; {len(m.CAST)} here")
-    it, ks = iter(m.CAST), iter(k for c in m.CAST for k in c[2])
-    src = knob.sub(lambda x: f"        {{{quote(next(ks))}, {quote(m.UNDER.get(x[2], x[2]))}, ", src)
+    if len(heads) != len(m.CAST):
+        raise SystemExit(f"dr lang: {len(heads)} characters in dr.c; {len(m.CAST)} here")
+    it = iter(m.CAST)
 
     def one(x):
         c = next(it)
@@ -148,6 +159,10 @@ def main():
     if sorted(beat.findall(src)) != sorted(m.BEATS):
         raise SystemExit(f"dr lang: the beats differ: {set(beat.findall(src)) ^ set(m.BEATS)}")
     src = beat.sub(lambda x: "    {" + quote(m.BEATS[x[1]]), src)
+    table = re.compile(r"(DRA_GUIDE\[DRA_N\] = \{\n)(.*?)(\n\};)", re.S)
+    if len(m.GUIDE) != len(re.findall(r'^ +"', table.search(src)[2], re.M)):
+        raise SystemExit("dr lang: the arp's guide has a text for every setting")
+    src = table.sub(lambda x: x[1] + "\n".join(f"    {quote(t)}," for t in guide()) + x[3], src)
     for old, new in m.CODE:
         if old not in src:
             raise SystemExit(f"dr lang: not in dr.c: {old!r}")

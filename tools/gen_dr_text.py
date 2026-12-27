@@ -23,6 +23,10 @@ NLINE = 20
 def lines():
     if gen_dr_lang.lang():
         return [[s.encode(gen_dr_lang.ENC) for s in ch] for ch in gen_dr_lang.codex()]
+    return english()
+
+
+def english():
     src = (ROOT / "firmware" / "src" / "dr_codex.inc").read_text()
     src = re.sub(r"/\*.*?\*/", "", src, flags=re.S)
     strs = [s.encode("ascii") for s in re.findall(r'"((?:[^"\\]|\\.)*)"', src)]
