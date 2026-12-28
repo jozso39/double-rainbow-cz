@@ -4,15 +4,16 @@
 > firmware, the characters and the stories are the original author's work, and this fork isn't official. It changes the
 > language and the letters it needs, and adds one thing: ENV opens a guide to the arp's knobs. The translation is in the
 > [`czech`](https://github.com/jozso39/double-rainbow-cz/tree/czech) branch, with a
-> [guide in Czech](https://github.com/jozso39/double-rainbow-cz/blob/czech/landing/navod/index.html) (download it and
-> open it in a browser). The links below go to the original, in English.
+> [guide in Czech](https://jozso39.github.io/double-rainbow-cz/). There is also an unofficial
+> [manual for Melodee 0.13.1](https://jozso39.github.io/double-rainbow-cz/melodee/), the synth underneath, in English.
+> The links below go to the original, in English.
 >
 > **Tohle je jen český překlad firmwaru [Double Rainbow](https://github.com/joshbartlettband-web/Double-Rainbow).**
 > Firmware, postavy i příběhy jsou dílem původního autora. Tento neoficiální fork mění jazyk, přidává česká písmena a
 > jednu novinku: tlačítko ENV otevře průvodce knoflíky arpu. Překlad je ve větvi
 > [`czech`](https://github.com/jozso39/double-rainbow-cz/tree/czech) a je v ní i
-> [český návod](https://github.com/jozso39/double-rainbow-cz/blob/czech/landing/navod/index.html) (stáhni ho a otevři
-> v prohlížeči). Odkazy níže vedou na anglický originál.
+> [český návod](https://jozso39.github.io/double-rainbow-cz/). K syntezátoru Melodee, který je pod tím, je
+> [návod v angličtině](https://jozso39.github.io/double-rainbow-cz/melodee/). Odkazy níže vedou na anglický originál.
 
 ![Double Rainbow's startup screen](landing/screen-splash.png)
 
