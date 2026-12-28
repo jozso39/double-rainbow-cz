@@ -1,0 +1,412 @@
+<body>
+<div class="bow"></div>
+<main>
+  <a class="back" href="@SITE@/guide/">&larr; How to play Double Rainbow</a>
+  <h1>How to play Melodee<small>THE FULL SYNTH UNDER DOUBLE RAINBOW, ON THE M-VAVE FM-1</small></h1>
+  <p class="lede">Hold two buttons for three seconds and the characters go away. Underneath is Melodee, a whole synthesizer: eight ways of making sound, four tracks that play together, a drum machine and a sequencer that remembers what you played.</p>
+  <p>It has a lot more pages than Double Rainbow, and nobody needs all of them. Chapters 1 to 6 get you to a finished little song. The rest is there when you get curious.</p>
+  <p class="note"><b>Which version is this?</b> Double Rainbow carries Melodee 0.13.1, from October 2026, and this manual is about that one. Melodee itself has moved on and works differently now. If you install the newest Melodee on its own, read <a href="https://keremimo.github.io/melodee/webapp/manual/">its official manual</a> instead.</p>
+  <p class="print"><a href="#" onclick="window.print(); return false;">Print this manual</a></p>
+
+  <nav class="toc" aria-label="Contents">
+    <b>What's in here</b>
+    <ol>
+      <li><a href="#in">Getting in and out</a></li>
+      <li><a href="#map">Every button on one picture</a></li>
+      <li><a href="#screen">How to read the screen</a></li>
+      <li><a href="#sound">Pick a sound</a></li>
+      <li><a href="#song">Make your first song</a></li>
+      <li><a href="#save">Save it</a></li>
+      <li><a href="#fx">Mess with it while it plays</a></li>
+      <li><a href="#notes">Fix a wrong note</a></li>
+      <li><a href="#scales">Scales and one-finger chords</a></li>
+      <li><a href="#arp">The arp</a></li>
+      <li><a href="#patterns">Patterns and longer songs</a></li>
+      <li><a href="#engines">The eight engines</a></li>
+      <li><a href="#shape">Shape your own sound</a></li>
+      <li><a href="#mix">Volume, tempo and tuning</a></li>
+      <li><a href="#menu">The menu</a></li>
+      <li><a href="#computer">Computers and other synths</a></li>
+      <li><a href="#cheat">The cheat sheet</a></li>
+      <li><a href="#help">When something goes wrong</a></li>
+    </ol>
+  </nav>
+
+  <h2 id="in"><span class="n">1</span>Getting in and out</h2>
+  <p>Hold HOME and SAVE together and keep holding. The screen counts down from 3, and then you're in Melodee.</p>
+  <p>To get back, switch the FM-1 off and on. It always starts in Double Rainbow. The two don't touch each other's things, so whatever you save in Melodee is still there the next time you open it.</p>
+  <p>Melodee doesn't save by itself, though. If you switch off without saving (chapter 6), the song is gone.</p>
+
+  <h2 id="map"><span class="n">2</span>Every button on one picture</h2>
+  <p>Most buttons do two jobs. A tap opens a page, and another tap turns to the next page. Holding the button does something else, and that's where the fun ones are.</p>
+  <img class="panel" src="@panel@" width="1400" height="874" alt="The FM-1 from above with gold numbers: 1 PRESETS, 2 the keys, 3 KNOB 1 to 4, 4 ALGORITHM, 5 SELECT, 6 MASTER, 7 OCT- and OCT+, 8 SEL, 9 EDIT, 10 GLO, 11 HOME, 12 SAVE, 13 ARP, 14 SEQ, 15 PLAY, 16 REC, 17 ENV, 18 FX, 19 LFO.">
+  <ul class="controls">
+    <li><span class="n">1</span><div><b>PRESETS</b> <span>picks the sound, when you're on the HOME screen.</span></div></li>
+    <li><span class="n">2</span><div><b>The keys</b> <span>play the track you're on. Sometimes they pick things instead, and the screen shows which key does what.</span></div></li>
+    <li><span class="n">3</span><div><b>KNOB 1 to 4</b> <span>change the four boxes at the top of the screen, from left to right.</span></div></li>
+    <li><span class="n">4</span><div><b>ALGORITHM</b> <span>picks the track, 1 to 4. It works on every page.</span></div></li>
+    <li><span class="n">5</span><div><b>SELECT</b> <span>turns the pages of the section you're in, both ways.</span></div></li>
+    <li><span class="n">6</span><div><b>MASTER</b> <span>is the volume.</span></div></li>
+    <li><span class="n">7</span><div><b>OCT- and OCT+</b> <span>move the keys down or up an octave, three at most. Press both to go back to the middle. When the screen asks something, OCT+ means yes and OCT- means no.</span></div></li>
+    <li><span class="n">8</span><div><b>SEL</b> <span>is scales and chords. Melodee writes it as SCL on the screen; it's the same button.</span></div></li>
+    <li><span class="n">9</span><div><b>EDIT</b> <span>opens the insides of the sound. Hold it to pick an engine.</span></div></li>
+    <li><span class="n">10</span><div><b>GLO</b> <span>is the mixer. Hold it to mute tracks and tap the tempo.</span></div></li>
+    <li><span class="n">11</span><div><b>HOME</b> <span>takes you back to the main screen. Hold it for the menu.</span></div></li>
+    <li><span class="n">12</span><div><b>SAVE</b> <span>is for saving and loading. Hold it to undo the last sound or phrase you loaded.</span></div></li>
+    <li><span class="n">13</span><div><b>ARP</b> <span>plays held keys one after another.</span></div></li>
+    <li><span class="n">14</span><div><b>SEQ</b> <span>shows the notes in the track. Hold it to switch patterns.</span></div></li>
+    <li><span class="n">15</span><div><b>PLAY</b> <span>starts and stops all four tracks.</span></div></li>
+    <li><span class="n">16</span><div><b>REC</b> <span>gets the track ready to record.</span></div></li>
+    <li><span class="n">17</span><div><b>ENV</b> <span>is how a note starts and ends.</span></div></li>
+    <li><span class="n">18</span><div><b>FX</b> <span>is chorus, reverb and dirt. Hold it for live effects on the keys.</span></div></li>
+    <li><span class="n">19</span><div><b>LFO</b> <span>makes a sound wobble by itself.</span></div></li>
+  </ul>
+
+  <h2 id="screen"><span class="n">3</span>How to read the screen</h2>
+  <div class="row">
+    <div>
+      <p>The top line shows a square when stopped or a triangle when playing. Then comes the tempo (120), the pattern (PAT 1), the track in a green circle (I, II, III or IV) and the battery.</p>
+      <p>Under it are four boxes, one for each knob. Turn KNOB 1 and the first box changes.</p>
+      <p>The middle shows the sound as a wave, and names what you play. Hold C, E and G and it says C, because that's a C chord.</p>
+      <p>The 16 little dashes are the steps of your pattern. The bottom line has the engine, the name of the sound and the page you're on. "ENV 1/2" means page 1 of 2.</p>
+      <p class="tip">hold three keys at once and see if you can find a chord with a letter and an "m" after it.</p>
+    </div>
+    <figure class="shot"><img src="@chord@" width="480" height="480" alt="The HOME screen with CUT, RES, ATK and REL at the top, the chord C with C4 E4 G4 under it, a wave, and ANALOG ACID at the bottom."><figcaption>HOME, with a C chord held on track 1.</figcaption></figure>
+  </div>
+
+  <h2 id="sound"><span class="n">4</span>Pick a sound</h2>
+  <div class="row">
+    <div>
+      <p>Press HOME and turn PRESETS. There are 68 sounds in one long list. Vesper is near the start (yes, the same moth) and the drums are at the end. Play a few keys on each.</p>
+      <p>To see the list, press SAVE until the bottom line says PRESETS, and turn PRESETS there. KNOB 3 marks a favorite.</p>
+      <p>To jump, hold EDIT. The first eight white keys each pick an engine, which is a different way of making sound. The ninth gives you a plain starting sound, INIT.</p>
+      <p>If you lose a sound you liked, hold SAVE for a second. It comes back.</p>
+    </div>
+    <figure class="shot"><img src="@presets@" width="480" height="480" alt="The PRESETS list: BELL, FM BASS, BRASS, PAD selected, MARIMBA, ORGAN and PLUCK, all FM6."><figcaption>SAVE &gt; PRESETS, the whole list.</figcaption></figure>
+  </div>
+  <div class="row flip">
+    <div>
+      <p>You have four tracks, like four players in a band. ALGORITHM moves between them. When you open Melodee they already hold a bass (1), a soft pad (2), a buzzy lead (3) and drums (4). Any track can have any sound.</p>
+    </div>
+    <figure class="shot"><img src="@no2@" width="480" height="480" alt="The screen while EDIT is held: PROPHET, FM6, PHASE, CZ-1, LOFI, VOICE, NOISE, DRUM and INIT, with FM6 lit."><figcaption>EDIT held: a white key picks the engine.</figcaption></figure>
+  </div>
+
+  <h2 id="song"><span class="n">5</span>Make your first song</h2>
+  <p>Drums, then a bass, then a tune of your own. It takes a few minutes, and you can start with an empty FM-1.</p>
+  <h3>The drums</h3>
+  <div class="row">
+    <div>
+      <p>Turn ALGORITHM to track 4 and press SEQ. This grid is the drum machine. Each row is a drum, and each column is one step in time.</p>
+      <p>The 16 white keys are the 16 steps. The first eight black keys pick the drum. So for a beat:</p>
+      <ol>
+        <li>Press white keys 1, 5, 9 and 13. That's the kick (BD).</li>
+        <li>Press the 2nd black key for the snare (SD), then white keys 5 and 13.</li>
+        <li>Press the 4th black key for the hi-hat (CH), then white keys 1, 3, 5, 7, 9, 11, 13 and 15.</li>
+        <li>Press PLAY.</li>
+      </ol>
+      <p>Press a step again to take it out. You can change things while it plays.</p>
+    </div>
+    <figure class="shot"><img src="@grid@" width="480" height="480" alt="The drum grid: BD on steps 1, 5, 9 and 13, SD on 5 and 13, CH on every other step."><figcaption>The beat from the steps on the left.</figcaption></figure>
+  </div>
+  <div class="scroll"><table>
+    <tr><th>Black key</th><th>On screen</th><th>Drum</th></tr>
+    <tr><td>1</td><td>BD</td><td>Kick (bass drum)</td></tr>
+    <tr><td>2</td><td>SD</td><td>Snare</td></tr>
+    <tr><td>3</td><td>CP</td><td>Clap</td></tr>
+    <tr><td>4</td><td>CH</td><td>Closed hi-hat, short</td></tr>
+    <tr><td>5</td><td>OH</td><td>Open hi-hat, long</td></tr>
+    <tr><td>6</td><td>TM</td><td>Tom</td></tr>
+    <tr><td>7</td><td>RS</td><td>Rim, a click</td></tr>
+    <tr><td>8</td><td>CB</td><td>Cowbell</td></tr>
+    <tr><td>9</td><td>ACC</td><td>Hold it and press a step to make that hit louder</td></tr>
+  </table></div>
+
+  <h3>The bass</h3>
+  <div class="row flip">
+    <div>
+      <p>Turn ALGORITHM back to track 1. Press SEQ until the bottom line says PHRASES. These are 13 ready-made patterns.</p>
+      <p>ACID is already picked, so press OCT+ to load it. The bass joins in. KNOB 1 picks a different one. If the track already has notes, Melodee asks before it replaces them.</p>
+    </div>
+    <figure class="shot"><img src="@phrases@" width="480" height="480" alt="The PHRASES list: ACID selected, then OFFBEAT, MELODY, LEAD, PAD, KEYS and BELL."><figcaption>SEQ &gt; PHRASES.</figcaption></figure>
+  </div>
+
+  <h3>Your tune</h3>
+  <div class="row">
+    <div>
+      <p>First, a trick so no key sounds wrong. Go to track 3. Press SEL, turn KNOB 2 until the list says Minor pentatonic, KNOB 3 to A and KNOB 4 to WHITE. Now every white key fits the bass.</p>
+      <p>Press HOME. Hold REC and press PLAY, so a red dot appears. Play something. The pattern goes round, and each time you can add more on top. Press REC when you're happy.</p>
+      <p>That's three tracks playing together. Track 2, the soft pad, is still empty if you want a fourth.</p>
+    </div>
+    <figure class="shot"><img src="@scales@" width="480" height="480" alt="The SCALES page: family WEST, scale MPEN, root A, QNT WHITE, with Minor pentatonic selected in the list."><figcaption>SEL &gt; SCALES, set for the ACID bass.</figcaption></figure>
+  </div>
+  <div class="shots three">
+    <figure class="shot"><img src="@playing@" width="480" height="480" alt="Track 1 playing: a wave, and yellow and green blocks on the steps that have notes."><figcaption>The bass playing. Blocks are steps with notes.</figcaption></figure>
+    <figure class="shot"><img src="@rec@" width="480" height="480" alt="Track 3 recording, with a red dot next to the play triangle."><figcaption>The red dot means it's recording.</figcaption></figure>
+    <figure class="shot"><img src="@roll@" width="480" height="480" alt="The NOTES page: recorded notes as yellow bars, one of them green, and a green line moving across."><figcaption>What you played, on SEQ &gt; NOTES.</figcaption></figure>
+  </div>
+
+  <h2 id="save"><span class="n">6</span>Save it</h2>
+  <div class="row">
+    <div>
+      <p>Hold SAVE and tap REC. The music stops and the PROJECT page opens. A project is everything: four tracks, their sounds and all the patterns. There's room for four of them, A to D.</p>
+      <ol>
+        <li>Press OCT+ to save into the empty slot it picked.</li>
+        <li>Type a name. The keys are letters now: one tap on NO gives N, a second quick tap gives O. Or skip the name.</li>
+        <li>Press OCT+ again.</li>
+      </ol>
+      <p>From then on, SAVE and REC saves over the same project straight away.</p>
+      <p>Turn KNOB 2 (BOOT) to A if you want project A to open by itself every time you enter Melodee.</p>
+    </div>
+    <figure class="shot"><img src="@name@" width="480" height="480" alt="The naming screen with SONG typed, letters on the white keys, and arrows, SPACE, DEL and 123 on the black keys."><figcaption>Typing SONG on the piano keys.</figcaption></figure>
+  </div>
+  <div class="row flip">
+    <div>
+      <p>To open an old project, stop the music, press SAVE until you see PROJECT, and turn KNOB 1 to the one you want. Turn KNOB 3 so LOAD lights up, then press OCT+. It replaces whatever you have open.</p>
+      <p>You can also save just a sound. Press SAVE once for the USER page, turn KNOB 1 to an empty slot, press OCT+, name it, press OCT+ again. Your sounds join the big list from chapter 4.</p>
+    </div>
+    <figure class="shot"><img src="@load@" width="480" height="480" alt="The PROJECT page: slot A holds SONG, and LOAD is lit with OCT+."><figcaption>Ready to load project A.</figcaption></figure>
+  </div>
+
+  <h2 id="fx"><span class="n">7</span>Mess with it while it plays</h2>
+  <div class="row">
+    <div>
+      <p>This is the best part. With the song playing, hold FX and press white keys. Each effect lasts as long as you hold its key:</p>
+      <div class="scroll"><table>
+        <tr><th>White key</th><th>What happens</th></tr>
+        <tr><td>1 (F)</td><td>Repeats a short bit, 1/8 note</td></tr>
+        <tr><td>2 (G)</td><td>A shorter bit, 1/16</td></tr>
+        <tr><td>3 (A)</td><td>Shorter still, 1/32, like a buzz</td></tr>
+        <tr><td>4 (B)</td><td>Plays backward</td></tr>
+        <tr><td>5 (C)</td><td>Low-pass filter, muffled</td></tr>
+        <tr><td>6 (D)</td><td>High-pass filter, thin. (The two filter pictures look swapped. Trust your ears.)</td></tr>
+        <tr><td>7 (E)</td><td>Tape stop, slows to nothing</td></tr>
+        <tr><td>8 (F)</td><td>Freeze</td></tr>
+        <tr><td>9 (G)</td><td>An octave up</td></tr>
+        <tr><td>10 (A)</td><td>An octave down</td></tr>
+      </table></div>
+      <p>The first four black keys silence tracks 1 to 4 while you hold them. KNOB 1 to 3 add a filter, crunch and extra reverb. KNOB 4 sets how strong the effects are.</p>
+      <p>Below 81 BPM the first key and the backward one don't work. There isn't enough memory for such long bits.</p>
+    </div>
+    <figure class="shot"><img src="@hold_fx@" width="480" height="480" alt="The FX HOLD screen: a picture for each white key, with G 1/16 lit, and the mute keys F# G# A# C# below."><figcaption>FX held, with the 1/16 repeat pressed.</figcaption></figure>
+  </div>
+  <div class="row flip">
+    <div>
+      <p>Now hold GLO. The first four black keys mute tracks here too, but they stay muted when you let go. The first four white keys (F, G, A, B) play one track alone while held. The 5th, C, turns everything back on.</p>
+      <p>The 8th white key (the second F) sets the tempo. Tap it in time, and from the third tap the song follows you. The four knobs are the volume of the four tracks.</p>
+      <p class="tip">mute everything except the drums, wait, then bring the bass back. Every dance record does this.</p>
+    </div>
+    <figure class="shot"><img src="@hold_glo@" width="480" height="480" alt="The GLO SET screen: four levels, SOLO on F G A B, ALL on C, TAP on the second F, and mutes on the black keys with track 4 muted."><figcaption>GLO held, with the drums muted.</figcaption></figure>
+  </div>
+
+  <h2 id="notes"><span class="n">8</span>Fix a wrong note</h2>
+  <div class="row">
+    <div>
+      <p>Press SEQ until you see NOTES, or a page of yellow bars. Time goes left to right, and higher bars are higher notes.</p>
+      <p>Turn SELECT to walk from note to note. The chosen one turns green. If you're recording, press REC first to stop that. Then:</p>
+      <ul>
+        <li>KNOB 2 changes its pitch, KNOB 3 its length, KNOB 4 how hard it's played.</li>
+        <li>EDIT deletes it.</li>
+        <li>Hold SEL and turn SELECT to move it earlier or later.</li>
+        <li>Hold SAVE to undo. It remembers up to eight changes.</li>
+      </ul>
+      <p>You can also write a tune here with the music stopped. Play a key and the note goes in, then the cursor moves on by itself. OCT- and OCT+ move the cursor.</p>
+      <p>At the bottom of this page, "SEL NOTE" means the SELECT knob and "SCL MOVE" means the SEL button. Nobody said synths were tidy.</p>
+    </div>
+    <figure class="shot"><img src="@roll@" width="480" height="480" alt="The NOTES page with STEP, PITCH, LENGTH and VEL at the top and a D5 selected in green."><figcaption>SEQ &gt; NOTES. The green note is a D5.</figcaption></figure>
+  </div>
+  <div class="row flip">
+    <div>
+      <p>To empty the whole track, press SAVE until you see TOOLS, turn KNOB 1 and press OCT+. It asks, so press OCT+ once more. KNOB 2 there gives the track a plain sound, and KNOB 3 and 4 delete a song row or the whole song.</p>
+    </div>
+    <figure class="shot"><img src="@tools@" width="480" height="480" alt="The TOOLS page with PAT, SOUND, ROW and SONG. PAT is lit and OCT+ means CLEAR."><figcaption>SAVE &gt; TOOLS, about to clear the pattern.</figcaption></figure>
+  </div>
+
+  <h2 id="scales"><span class="n">9</span>Scales and one-finger chords</h2>
+  <div class="row">
+    <div>
+      <p>A scale is a set of notes that sound good together. Hold SEL and the screen shows 16 of them. Press a key to pick the home note (ROOT), turn KNOB 2 to pick the scale.</p>
+      <p>There are 70 in all: 16 Western ones and 54 microtonal ones, with notes that sit between the piano keys. Tap SEL and turn KNOB 1 (FAMILY) to find those.</p>
+      <p>QNT, on that same page, decides what the keys do about it:</p>
+      <ul>
+        <li>OFF: the keys play as usual.</li>
+        <li>SNAP: a key outside the scale plays the nearest scale note below it.</li>
+        <li>WHITE: the white keys play the scale in order, so nothing is wrong.</li>
+      </ul>
+    </div>
+    <figure class="shot"><img src="@hold_sel@" width="480" height="480" alt="The SCL SET screen with ROOT A, scale MPEN lit among 16 scales, CHRD OFF and VOIC CLOSE."><figcaption>SEL held.</figcaption></figure>
+  </div>
+  <div class="row flip">
+    <div>
+      <p>For chords, press SEL until the bottom line says CHORD. Turn KNOB 1 (CHRD) one click, to DIA3. Now one finger plays three notes, and they always fit the scale. KNOB 2 (VOIC) spreads them out.</p>
+      <p>MAJ, MIN, DOM7 and the others play that one kind of chord on every key.</p>
+      <p class="tip">DIA3 on track 2, the pad. Press C, then G, then A, then F. You have heard this in a hundred songs.</p>
+    </div>
+    <figure class="shot"><img src="@chordkeys@" width="480" height="480" alt="The CHORD page: CHRD DIA3, VOIC CLOSE, and a keyboard with C, E and G lit."><figcaption>One key pressed, three notes played.</figcaption></figure>
+  </div>
+
+  <h2 id="arp"><span class="n">10</span>The arp</h2>
+  <div class="row">
+    <div>
+      <p>Press ARP and turn KNOB 1 away from OFF. Hold a chord, and the arp plays its notes one at a time.</p>
+      <div class="scroll"><table>
+        <tr><th>Knob</th><th>What it does</th></tr>
+        <tr><td>1 MODE</td><td>UP, DN (down), UPDN (both ways), RND (random), ORD (the order set on page 2), REPEAT (only the last key)</td></tr>
+        <tr><td>2 RATE</td><td>How fast. 1/16 is faster than 1/8.</td></tr>
+        <tr><td>3 OCT</td><td>How many octaves it climbs, 1 to 4</td></tr>
+        <tr><td>4 GATE</td><td>Short and pecky, or long and smooth</td></tr>
+      </table></div>
+      <p>Press ARP again for page 2. SWG makes it bounce. PROB skips some notes by chance. HOLD keeps it going after you let go. ORD picks between low to high and the order you pressed the keys.</p>
+      <p>If you record while the arp runs, the notes it plays are recorded.</p>
+    </div>
+    <figure class="shot"><img src="@arp@" width="480" height="480" alt="The ARP page with MODE UP, RATE 1/16, OCT 1, GATE 50 percent, and a jagged wave."><figcaption>The arp running on a held chord.</figcaption></figure>
+  </div>
+
+  <h2 id="patterns"><span class="n">11</span>Patterns and longer songs</h2>
+  <p>Each track has eight patterns, so a song can have a quiet part and a loud part. Hold SEQ and press one of the first eight white keys to switch. If the music is playing, the change waits until the loop comes round.</p>
+  <p>To copy a pattern, hold SEQ, hold the white key you're copying from, and press the one you're copying to. Then change the copy a little.</p>
+  <p>A pattern is 16 steps to begin with. On SEQ &gt; PATTERN, KNOB 1 makes it anything from 1 to 64.</p>
+  <div class="row">
+    <div>
+      <p>Hold SEQ for a second to open SONG. A song is a list of rows, and each row says which pattern every track plays.</p>
+      <ul>
+        <li>KNOB 1 picks the row.</li>
+        <li>KNOB 2 on an empty row adds it. On a full one, it picks the pattern for the track you're on. ALGORITHM moves between tracks.</li>
+        <li>KNOB 3 is how many times the row plays.</li>
+        <li>PLAY plays the list and stops at the end.</li>
+      </ul>
+      <p>You can have 16 rows, each played up to 16 times.</p>
+    </div>
+    <figure class="shot"><img src="@song@" width="480" height="480" alt="The SONG page: row 1 plays patterns 1 1 2 1 four times, row 2 plays 1 1 3 1 twice."><figcaption>A song with two rows. Track 3 changes its tune, the rest stay.</figcaption></figure>
+  </div>
+  <p>The other SEQ pages are for later. CHANCE lets a step play only sometimes, MOTION is for knob moves, and TIMING tidies up recorded notes that weren't quite on the beat.</p>
+
+  <h2 id="engines"><span class="n">12</span>The eight engines</h2>
+  <p>An engine is a way of making sound. Hold EDIT and press a white key to try each one. On HOME, the four knobs change the things that matter most for that engine.</p>
+  <div class="scroll"><table>
+    <tr><th>Key</th><th>Engine</th><th>What it is</th><th>Presets</th></tr>
+    <tr><td>1 (F)</td><td>PROPHET</td><td>Modeled on the Prophet-5, built by Sequential in 1978. Warm and big. Up to five notes at once.</td><td>7</td></tr>
+    <tr><td>2 (G)</td><td>FM6</td><td>Six waves shaking each other, the way the Yamaha DX7 did it in 1983. Bells, electric pianos, glassy pads.</td><td>24</td></tr>
+    <tr><td>3 (A)</td><td>PHASE</td><td>Bends a smooth wave until it buzzes. A simple cousin of the CZ-1.</td><td>6</td></tr>
+    <tr><td>4 (B)</td><td>CZ-1</td><td>Modeled on Casio's CZ-1 from 1986. Brass, strings, a music box.</td><td>17</td></tr>
+    <tr><td>5 (C)</td><td>LOFI</td><td>An old game console.</td><td>5</td></tr>
+    <tr><td>6 (D)</td><td>VOICE</td><td>Sings vowels: aah, ooh, wow.</td><td>4</td></tr>
+    <tr><td>7 (E)</td><td>NOISE</td><td>Wind, rain and metal.</td><td>4</td></tr>
+    <tr><td>8 (F)</td><td>DRUM</td><td>Drums after Roland's TR-808 from 1980.</td><td>1</td></tr>
+  </table></div>
+  <p>Track 1 starts with a ninth one, ANALOG. It isn't in the list any more. If you change the sound on track 1 and want it back, hold SAVE right away.</p>
+  <div class="shots three">
+    <figure class="shot"><img src="@eng5@" width="480" height="480" alt="LOFI, PULSE LD, with WAVE, DUTY, CRSH and REL."><figcaption>LOFI. Turn WAVE to go through its five kinds of buzz.</figcaption></figure>
+    <figure class="shot"><img src="@eng6@" width="480" height="480" alt="VOICE, CHOIR AAH, with VOWL, BUZZ, BRTH and TALK."><figcaption>VOICE. VOWL changes the mouth, BRTH adds breath.</figcaption></figure>
+    <figure class="shot"><img src="@eng7@" width="480" height="480" alt="NOISE, WIND, with FREQ, RES, COLR and REL."><figcaption>NOISE. Turn FREQ slowly for a storm.</figcaption></figure>
+  </div>
+  <p class="tip">on VOICE, hold a key and turn KNOB 1. Then try TALK, which slides from one vowel to another.</p>
+
+  <h2 id="shape"><span class="n">13</span>Shape your own sound</h2>
+  <p>Start from a preset and change one thing at a time. If it gets ugly, turn PRESETS away and back.</p>
+  <div class="row">
+    <div>
+      <h3 style="margin-top:0">ENV: how a note starts and ends</h3>
+      <p>ATK is how slowly it fades in. DEC is how fast it drops, down to the level SUS. REL is how long it rings after you let go. A drum has everything short. A pad has a long ATK and REL. FM6, PROPHET and CZ-1 also have envelopes of their own, under EDIT.</p>
+      <p>Page 2 lets the same curve push the filter, the pitch or the shape of the sound.</p>
+    </div>
+    <figure class="shot"><img src="@env@" width="480" height="480" alt="The ENV page: ATK, DEC, SUS and REL, with the curve drawn below."><figcaption>ENV draws the curve as you turn.</figcaption></figure>
+  </div>
+  <div class="row flip">
+    <div>
+      <h3 style="margin-top:0">LFO: a hand that never stops turning</h3>
+      <p>The LFO is a slow wave you don't hear directly. It turns a knob for you. RATE is its speed.</p>
+      <p>Page 2 says what it moves: PIT is vibrato, FLT opens and closes the filter, AMP makes the volume pulse. Everything there starts at 0, so turn one up or nothing happens. Page 3, MOD, connects more things to each other.</p>
+    </div>
+    <figure class="shot"><img src="@lfo@" width="480" height="480" alt="The LFO page: RATE 1.18 Hz, WAVE SIN, PHS and FADE, with a sine wave drawn below."><figcaption>LFO, page 1.</figcaption></figure>
+  </div>
+  <div class="row">
+    <div>
+      <h3 style="margin-top:0">FX: the room around it</h3>
+      <p>Tap FX (don't hold). DST is distortion, CHO is chorus, which makes one sound like many, and REV is reverb, the echo of a room.</p>
+      <p>Press FX again for SLICER. Turn KNOB 1 to GATE and it chops the sound into a rhythm. KNOB 2 picks one of 16 rhythms. It works best on a long, held chord.</p>
+    </div>
+    <figure class="shot"><img src="@slicer@" width="480" height="480" alt="The SLICER page: GATE, pattern 1, rate 1/16, depth 100 percent, with bars showing the rhythm."><figcaption>FX &gt; SLICER chopping.</figcaption></figure>
+  </div>
+  <p>EDIT goes deeper. Its first pages belong to the engine, and FM6, PROPHET and CZ-1 have many. The VOICE pages at the end have two good ones: VCE set to MONO plays one note at a time, and GLD makes notes slide into each other.</p>
+
+  <h2 id="mix"><span class="n">14</span>Volume, tempo and tuning</h2>
+  <div class="row">
+    <div>
+      <p>Tap GLO for the mixer. The knobs set the volume, left or right, reverb and mute of the track you're on. ALGORITHM moves to the next track.</p>
+      <p>The next page is GLOBAL. A4 tunes the whole synth, from 400 to 480 Hz; leave it on 440 to play along with other instruments.</p>
+      <p>The tempo is on SEQ &gt; TEMPO, from 40 to 240 BPM. SWG next to it gives everything a swing.</p>
+    </div>
+    <figure class="shot"><img src="@mixer@" width="480" height="480" alt="The MIXER: ACID, PAD, PULSE LD and 808 KIT, each with a level, pan and reverb dial."><figcaption>GLO &gt; MIXER.</figcaption></figure>
+  </div>
+
+  <h2 id="menu"><span class="n">15</span>The menu</h2>
+  <div class="row">
+    <div>
+      <p>Hold HOME. PRESETS moves up and down, KNOB 1 changes the line you're on, OCT- leaves.</p>
+      <ul>
+        <li>COLOR has eight sets of colors. These pictures use MOON.</li>
+        <li>SPEAKER helps the small built-in speaker. LOWCUT removes bass it can't play, and BASS+ fakes some back. Leave it OFF with headphones.</li>
+        <li>HOLD is how long a button must be held, 0.3 to 0.6 seconds.</li>
+        <li>LIGHTS is how bright the keys glow.</li>
+        <li>USB AUDIO is about sound to and from a computer.</li>
+        <li>CALIBRATION is best left alone.</li>
+      </ul>
+    </div>
+    <figure class="shot"><img src="@menu@" width="480" height="480" alt="The MENU: COLOR MOON, SPEAKER OFF, HOLD 0.4 s, LIGHTS MID, CALIBRATION, ABOUT and BACK."><figcaption>The menu, from the browser version. The real FM-1 also has USB AUDIO.</figcaption></figure>
+  </div>
+
+  <h2 id="computer"><span class="n">16</span>Computers and other synths</h2>
+  <p>This chapter comes from Melodee's own README. The songs, saving and pictures in this manual were tried in the browser version of the FM-1. That has no USB, so nothing here was.</p>
+  <p>Over USB, the FM-1 is a MIDI keyboard and a sound card, with no driver. "Melodee Out" plays the computer's sound through the FM-1. "Melodee In" records the four tracks into a music program. MIDI channels 1 to 4 play tracks 1 to 4, and channel 10 plays the drums.</p>
+  <p>If two machines should play in time, set CLK on GLO &gt; GLOBAL to USB or TRS. Then the other machine keeps the tempo.</p>
+  <p>Melodee also has a <a href="https://keremimo.github.io/melodee/webapp/editor/">web editor</a>. The one online today is made for newer versions, so it may not get along with 0.13.1.</p>
+
+  <h2 id="cheat"><span class="n">17</span>The cheat sheet</h2>
+  <div class="scroll"><table>
+    <tr><th>Button</th><th>Tap</th><th>Hold</th></tr>
+    <tr><td>FX</td><td>Distortion, chorus, reverb, slicer</td><td>Live effects on the keys</td></tr>
+    <tr><td>SEL</td><td>Scales and chords</td><td>Pick root, scale and chord</td></tr>
+    <tr><td>ENV</td><td>How a note starts and ends</td><td></td></tr>
+    <tr><td>LFO</td><td>Wobble</td><td></td></tr>
+    <tr><td>EDIT</td><td>The engine's insides. On NOTES: delete</td><td>Pick an engine</td></tr>
+    <tr><td>GLO</td><td>Mixer, tuning, MIDI</td><td>Mute, solo, tap tempo</td></tr>
+    <tr><td>HOME</td><td>The main screen</td><td>Menu</td></tr>
+    <tr><td>SAVE</td><td>Sounds, projects, tools, preset list</td><td>Undo</td></tr>
+    <tr><td>ARP</td><td>The arp</td><td></td></tr>
+    <tr><td>SEQ</td><td>Notes, patterns, tempo, phrases, song</td><td>Pick a pattern; keep holding for SONG</td></tr>
+    <tr><td>PLAY</td><td>Start and stop</td><td></td></tr>
+    <tr><td>REC</td><td>Record on or off</td><td>Mixer</td></tr>
+  </table></div>
+  <div class="scroll"><table>
+    <tr><th>Together</th><th>What it does</th></tr>
+    <tr><td>HOME + SAVE, 3 seconds</td><td>From Double Rainbow into Melodee</td></tr>
+    <tr><td>REC + PLAY</td><td>Record right away</td></tr>
+    <tr><td>SAVE + REC</td><td>Save the project</td></tr>
+    <tr><td>SEQ + white key 1 to 8</td><td>Switch the pattern</td></tr>
+    <tr><td>GLO + PLAY</td><td>Start again from the first step</td></tr>
+    <tr><td>OCT- + OCT+, a quick press</td><td>Octave back to the middle</td></tr>
+  </table></div>
+
+  <h2 id="help"><span class="n">18</span>When something goes wrong</h2>
+  <h3>It counts down and says LET GO TO CANCEL</h3>
+  <p>You're holding OCT- and OCT+ together. After 5 seconds the FM-1 goes into update mode, which is for installing firmware. Let go before that and nothing happens.</p>
+  <h3>No sound</h3>
+  <p>Turn MASTER up. Then hold GLO and press the 5th white key (C), which unmutes every track.</p>
+  <h3>The keys play strange notes</h3>
+  <p>Press both OCT buttons quickly. If that isn't it, tap SEL and turn KNOB 4 (QNT) to OFF, then check that CHRD on the CHORD page is OFF too.</p>
+  <h3>The arp won't stop</h3>
+  <p>HOLD is on. Press ARP until you see HOLD and turn KNOB 3 back, or turn MODE to OFF.</p>
+  <h3>STOP TO SAVE</h3>
+  <p>Saving needs the music stopped. Press PLAY and try again.</p>
+  <h3>My project isn't there</h3>
+  <p>It doesn't open by itself unless BOOT is set. Load it from SAVE &gt; PROJECT (chapter 6).</p>
+  <h3>I'm lost</h3>
+  <p>Press HOME. If that isn't enough, switch it off and on.</p>
+
+  <footer>
+    <p>Melodee is free and open source, by <a href="https://github.com/keremimo/melodee">Kerem Kilic (Ellic Studio)</a>. It's built on <a href="https://github.com/hugelton/Felucca">Felucca</a> by Leo Kuroshita, Hügelton Instruments. <a href="@SITE@/">Double Rainbow</a>, by Josh, is built on Melodee. This is an unofficial manual, so please don't send them its mistakes.</p>
+    <p>The pictures come straight from the firmware. There is also a <a href="../">manual for the Czech Double Rainbow</a>, in Czech.</p>
+  </footer>
+</main>
+</body>
+</html>

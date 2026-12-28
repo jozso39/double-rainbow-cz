@@ -1,0 +1,138 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// The Melodee manual's screenshots (landing/melodee/), from the browser build, playing what the manual tells the reader
+// to play; it stops with an error where the firmware does something else than the manual says:
+//   node tools/landing/melodee_shots.mjs build/emu/melodee.wasm OUT_DIR    -> OUT_DIR/*.raw (240 x 240 RGB565)
+// tools/landing/make_melodee.py puts them into the page.
+import fs from "fs";
+const [wasm, out] = process.argv.slice(2);
+const code = fs.readFileSync(wasm);
+const L = ["FX", "SEL", "ENV", "LFO", "EDIT", "GLO", "HOME", "SAVE", "ARP", "SEQ", "PLAY", "REC", "OCT-", "OCT+"];
+const ROLE = ["SELECT", "ALGORITHM", "PRESETS", "K1", "K2", "K3", "K4"];
+const check = (ok, what) => { if (!ok) throw new Error("the manual is wrong here: " + what); };
+const white = (n) => [0, 2, 4, 6, 7, 9, 11, 12, 14, 16, 18, 19, 21, 23, 24, 26][n - 1];   // the n-th white key, from F
+const black = (n) => [1, 3, 5, 8, 10, 13, 15, 17, 20, 22, 25][n - 1];
+let ex, mem, held = 0;
+
+async function on(nor) {                                    // power on, with the flash of the last time
+  const { instance } = await WebAssembly.instantiate(code, {});
+  ex = instance.exports; mem = ex.memory; held = 0;
+  ex._initialize(); ex.web_nor_erase();
+  if (nor) new Uint8Array(mem.buffer, ex.web_nor(), ex.web_nor_size()).set(nor);
+  ex.web_master(1023); ex.web_boot(); render(2500);
+  down("HOME", "SAVE"); render(3400); up("HOME", "SAVE");   // into Melodee
+  check(!ex.web_dr_on(), "HOME + SAVE held 3 s opens Melodee");
+}
+const flash = () => new Uint8Array(mem.buffer, ex.web_nor(), ex.web_nor_size()).slice();
+const render = (ms) => { const n = Math.round(ms * 44.1); for (let k = 0; k < n; k += 128) ex.web_render(Math.min(128, n - k)); };
+const bits = (b) => b.reduce((m, x) => { check(L.includes(x), x); return m | 1 << L.indexOf(x); }, 0);
+const down = (...b) => { held |= bits(b); ex.web_buttons(held); render(80); };
+const up = (...b) => { held &= ~bits(b); ex.web_buttons(held); render(200); };
+const tap = (...b) => { for (const x of b) { down(x); up(x); } };
+const turn = (r, n) => { for (let i = 0; i < Math.abs(n); i++) { ex.web_enc(ROLE.indexOf(r), Math.sign(n)); render(20); } render(200); };
+const keys = (...k) => ex.web_keys(k.reduce((m, x) => m | 1 << x, 0));
+const press = (k, ms = 80) => { keys(k); render(ms); keys(); render(80); };
+const pixels = () => new Uint16Array(mem.buffer, ex.web_screen(), 57600).slice();
+const shot = (name) => fs.writeFileSync(`${out}/${name}.raw`, Buffer.from(pixels().buffer));
+const roll = () => pixels().slice(240 * 80, 240 * 200).join();   // (the notes as drawn)
+const quiet = () => render(2600);                          // (the messages in the header go)
+const steps = (t) => Array.from({ length: 16 }, (_, i) => ex.web_step_note(t, i));
+
+await on();
+check(!!(ex.web_bpm() === 120), "120 BPM at the start");
+// ---- looking around
+shot("home");
+keys(7, 11, 14); render(450); shot("chord"); keys(); render(800);
+const eng = [];
+turn("PRESETS", 1); quiet(); shot("prophet");
+for (let e = 1; e <= 8; e++) {                              // hold EDIT, a white key: the engine
+  down("EDIT"); press(white(e)); render(300); quiet(); shot("no" + e);
+  up("EDIT"); quiet(); eng.push(ex.web_engine(0)); keys(7, 11, 14); render(450); shot("eng" + e); keys(); render(900);
+}
+check(eng.join() === "19,12,2,15,3,5,11,10", "EDIT + white key picks the engine: " + eng);
+await on();
+// ---- a first song: the drums
+turn("ALGORITHM", 3); check(ex.web_engine(3) === 10, "track 4 is the drums");
+tap("SEQ"); quiet(); shot("grid0");
+for (const s of [1, 5, 9, 13]) press(white(s));
+press(black(2)); for (const s of [5, 13]) press(white(s));
+press(black(4)); for (const s of [1, 3, 5, 7, 9, 11, 13, 15]) press(white(s));
+quiet(); shot("grid"); tap("PLAY"); render(900); check(ex.web_playing(), "PLAY plays");
+// .. the bass
+turn("ALGORITHM", -3); tap("HOME", "SEQ", "SEQ", "SEQ", "SEQ"); quiet(); shot("phrases");
+tap("OCT+"); render(200); check(steps(0).join() === "45,45,57,45,0,48,45,55,45,0,57,52,45,48,0,50", "OCT+ loads ACID: " + steps(0));
+tap("SEQ"); tap("HOME"); render(1500); shot("playing");
+// .. a tune over it
+turn("ALGORITHM", 2); down("SEL"); press(4); turn("K2", 6); render(300); quiet(); shot("hold_sel"); up("SEL");
+tap("SEL"); turn("K4", 2); quiet(); shot("scales");
+tap("HOME"); down("REC"); tap("PLAY"); up("REC"); render(600); shot("rec");
+const n0 = steps(2).filter(Boolean).length; check(n0 === 0, "track 3 starts empty");
+for (const w of [5, 7, 8, 7, 10, 8, 7, 5, 4, 5]) press(white(w), 170);
+render(1500); tap("REC"); render(300); const n1 = steps(2).filter(Boolean).length; check(n1 > 3, "REC + PLAY records the keys");
+tap("SEQ", "SEQ", "SEQ", "SEQ", "SEQ"); turn("SELECT", 5); quiet(); shot("roll");      // (SEQ remembers its last page: on to NOTES)
+tap("PLAY"); quiet(); const r0 = roll(); tap("EDIT"); quiet();
+check(roll() !== r0, "EDIT deletes the note"); down("SAVE"); render(900); up("SAVE"); quiet(); check(roll() === r0, "SAVE held undoes it"); tap("PLAY");
+// ---- effects held, the layers
+tap("HOME"); down("FX"); render(900); keys(white(2)); render(400); shot("hold_fx"); keys(); render(200); up("FX");
+down("GLO"); render(900); press(black(4)); render(200); shot("hold_glo"); press(black(4)); up("GLO");
+down("GLO"); for (let i = 0; i < 4; i++) { press(white(8), 60); render(340); } render(100); const bpm = ex.web_bpm();
+check(bpm > 120 && bpm < 130, "GLO + F taps the tempo: " + bpm); tap("OCT-"); up("GLO"); check(ex.web_bpm() === 120, "OCT- puts it back");
+// ---- the project: SAVE + REC, a name, and it is there after power-off
+down("SAVE"); down("REC"); up("REC"); up("SAVE"); render(600); check(!ex.web_playing(), "SAVE + REC stops first");
+quiet(); shot("project"); tap("OCT+"); render(400);
+press(white(9)); press(white(9)); press(white(7)); press(white(7)); render(1000); press(white(7)); press(white(4)); render(1000); shot("name");
+tap("OCT+"); render(500); quiet(); shot("saved");
+turn("K2", 1); quiet(); shot("boot"); const saved = [steps(0).join(), steps(2).join()], keep = flash();
+tap("HOME"); turn("ALGORITHM", -2); tap("SEQ"); tap("SEQ", "SEQ", "SEQ"); turn("K1", 1); tap("OCT+"); tap("OCT+"); render(300);
+const b2 = steps(0).join(); check(b2 !== saved[0], "another phrase"); down("SAVE"); down("REC"); up("REC"); up("SAVE"); render(800);
+await on(flash()); check(steps(0).join() === b2, "SAVE + REC saves over the same project"); await on(keep);
+// ---- patterns and the song
+tap("HOME"); down("SEQ"); render(200); press(white(2)); up("SEQ"); render(300); check(!steps(2).some(Boolean), "SEQ + white key 2: an empty pattern 2");
+down("SEQ"); press(white(1)); up("SEQ"); render(300); check(steps(2).some(Boolean), "SEQ + white key 1: back");
+down("SEQ"); keys(white(1)); render(100); keys(white(1), white(2)); render(100); keys(); render(200); up("SEQ"); quiet();
+down("SEQ"); press(white(2)); up("SEQ"); render(300); check(steps(2).join() === saved[1], "SEQ + key 1, then key 2: copied");
+down("SEQ"); render(1000); up("SEQ"); quiet();
+turn("K2", 0); turn("K2", 1); turn("K3", 3); turn("K1", 1); turn("K2", 1); turn("K2", 1); turn("K3", 1); quiet(); shot("song");
+tap("PLAY"); render(9000); check(ex.web_playing(), "the song plays"); render(6000); check(!ex.web_playing(), "it stops after its last row");
+await on(keep);
+check(steps(0).join() === saved[0] && steps(2).join() === saved[1], "BOOT A brings the project back");
+turn("K2", 0); const off = async () => { await on(keep); tap("SAVE", "SAVE"); turn("K2", -1); quiet(); await on(flash()); };
+await off(); check(!steps(0).some(Boolean), "BOOT OFF: a new project");
+tap("SAVE", "SAVE"); quiet(); turn("K1", -1); turn("K3", 1); quiet(); shot("load"); tap("OCT+"); render(600);
+check(steps(0).join() === saved[0], "SAVE > PROJECT, KNOB 1 to it, KNOB 3, OCT+ loads it");
+tap("SAVE"); turn("ALGORITHM", -3); turn("K1", 1); quiet(); shot("tools"); tap("OCT+"); quiet(); shot("ask"); tap("OCT+"); quiet(); tap("HOME"); quiet();
+const bar = () => pixels().slice(240 * 200, 240 * 218).join(), empty = bar(); down("SAVE"); render(900); up("SAVE"); quiet(); check(bar() !== empty, "TOOLS, KNOB 1, OCT+ twice clears; SAVE held brings it back");
+turn("ALGORITHM", 3); tap("SEQ"); quiet(); keys(black(9)); render(200); keys(black(9), white(5)); render(80); keys(black(9)); render(80); keys(); quiet(); shot("accent");
+// ---- the arp, chords, the pages
+await on();
+turn("PRESETS", 5); check(ex.web_engine(0) === 19, "PRESETS"); down("SAVE"); render(900); up("SAVE"); check(ex.web_engine(0) === 0, "SAVE held brings ACID back");
+turn("PRESETS", 1); tap("ARP"); turn("K1", 1); keys(7, 11, 14); render(900); shot("arp"); turn("K3", 1); render(400); keys(); tap("ARP"); turn("K3", 1); quiet(); shot("arp2");
+turn("K3", -1); tap("ARP"); turn("K1", -1);
+down("SEL"); turn("K2", 1); up("SEL"); tap("SEL", "SEL", "SEL"); turn("K1", 1); keys(7); render(500); shot("chordkeys"); keys(); turn("K1", -1);
+await on();
+turn("ALGORITHM", 2); tap("ENV"); turn("K1", 50); turn("K2", 40); turn("K3", -20); turn("K4", 60); quiet(); shot("env"); turn("ALGORITHM", -1); tap("LFO"); quiet(); shot("lfo"); tap("LFO"); quiet(); shot("lfodest");
+tap("LFO"); turn("K2", 1); turn("K3", 2); turn("K4", 20); quiet(); shot("mod");
+tap("FX"); quiet(); shot("fx"); tap("FX"); turn("K1", 1); quiet(); shot("slicer");
+tap("GLO"); quiet(); shot("mixer"); tap("SAVE"); quiet(); shot("user"); tap("OCT+"); render(400); shot("name_sound"); tap("OCT+"); render(500);
+quiet(); shot("user2");
+tap("SAVE", "SAVE", "SAVE"); quiet(); shot("presets");
+tap("SEQ"); tap("SEQ"); quiet(); shot("pattern"); tap("SEQ"); quiet(); shot("tempo");
+down("REC"); render(900); up("REC"); quiet(); check(!ex.web_playing(), "REC held does not record"); shot("mixer2");
+down("HOME"); render(900); up("HOME"); render(300); shot("menu"); turn("K1", 1); render(300); shot("menu2"); tap("OCT-");
+// ---- the rest of what the manual says, without a picture
+const area = (a, b) => pixels().slice(240 * a, 240 * b).join();
+await on(); turn("ALGORITHM", 3); tap("SEQ"); quiet(); const g0 = area(80, 200); press(white(1)); press(white(1)); quiet(); const g1 = area(80, 200);
+press(white(1)); quiet(); check(area(80, 200) !== g0, "a white key sets a step");
+for (let i = 0; i < 1; i++) press(white(1)); quiet(); check(area(80, 200) === g1, "and takes it out again");
+await on(); turn("ALGORITHM", 2); tap("SEL"); turn("K2", 6); turn("K3", 9); turn("K4", 2); quiet(); shot("scales_tap");
+await on(); turn("ALGORITHM", 1); tap("SEQ"); quiet(); press(white(5), 150); press(white(7), 150); press(white(9), 150); quiet(); shot("written");
+check(steps(1).filter(Boolean).length === 3, "keys write notes with the music stopped: " + steps(1));
+tap("HOME", "SAVE", "OCT+"); render(400); tap("OCT+"); render(600); tap("HOME", "SAVE"); quiet(); shot("user_again"); turn("K1", 1); quiet(); shot("user_next");
+await on(); tap("GLO", "GLO"); quiet(); shot("global"); tap("GLO"); quiet(); shot("system");
+await on(); tap("ARP"); turn("K1", 5); quiet(); shot("arp_ord"); await on(); tap("EDIT"); quiet(); shot("edit1");
+// (which key is which filter, by ear: zero crossings of the drums)
+const bright = (k) => { keys(k); render(1200); let z = 0, n = 0, last = 0;
+  for (let b = 0; b < 700; b++) { ex.web_render(128); for (const v of new Float32Array(mem.buffer, ex.web_out_l(), 128)) { if (Math.abs(v) > 1e-4) { n++; if (v * last < 0) z++; last = v; } } }
+  keys(); render(600); return z / n; };
+await on(keep); tap("PLAY"); render(500); down("FX"); render(900); const lo = bright(white(5)), hi = bright(white(6)); up("FX"); tap("PLAY");
+check(lo * 3 < hi, `FX + C is low-pass, D high-pass: ${lo} ${hi}`);
+console.log("melodee shots:", fs.readdirSync(out).length);
