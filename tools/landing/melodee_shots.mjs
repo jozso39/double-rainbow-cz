@@ -135,4 +135,14 @@ const bright = (k) => { keys(k); render(1200); let z = 0, n = 0, last = 0;
   keys(); render(600); return z / n; };
 await on(keep); tap("PLAY"); render(500); down("FX"); render(900); const lo = bright(white(5)), hi = bright(white(6)); up("FX"); tap("PLAY");
 check(lo * 3 < hi, `FX + C is low-pass, D high-pass: ${lo} ${hi}`);
+// ---- the same with the first button held for long, as a person may
+const slow = async (...b) => { await on(keep); tap("HOME"); down(...b); render(1500); };
+await slow("SAVE"); tap("REC"); up("SAVE"); render(900); check(steps(0).join() === saved[0], "SAVE held long + REC, nothing loaded: nothing undone");
+await on(); turn("PRESETS", 1); down("SAVE"); render(1500); tap("REC"); up("SAVE"); render(600); check(ex.web_engine(0) === 0, "SAVE held long undoes the last sound");
+quiet(); tap("HOME"); down("SAVE"); render(900); up("SAVE"); check(ex.web_engine(0) === 19, "SAVE held again brings it back");
+await on(keep); tap("HOME", "PLAY"); render(800); const red = () => pixels().slice(0, 240 * 30).map((c) => c >> 8 | c << 8).filter((c) => c >> 11 > 26 && (c >> 5 & 63) < 24).length;
+check(!red(), "no red dot"); tap("REC"); render(300); check(ex.web_playing() && red(), "REC tapped while playing records");
+await slow("SEQ"); press(white(2)); up("SEQ"); render(300); check(!steps(2).some(Boolean), "SEQ held long + white key 2");
+down("SEQ"); render(1500); press(white(1)); keys(white(1)); render(900); keys(white(1), white(2)); render(300); keys(); render(200); up("SEQ"); render(300);
+down("SEQ"); press(white(2)); up("SEQ"); render(300); check(steps(2).join() === saved[1], "copied, held long");
 console.log("melodee shots:", fs.readdirSync(out).length);
