@@ -154,4 +154,41 @@ turn("ALGORITHM", 3); tap("SAVE", "SAVE", "SAVE"); turn("K1", 1); tap("OCT+"); r
 check(blocks() === 0, "TOOLS, KNOB 1, OCT+ twice clears the drum track");
 check(ex.web_playing() && ex.web_engine(3) === 10 && steps(0).join() === bass, "the music plays on, the drum sound and the bass stay");
 down("SAVE"); render(900); up("SAVE"); quiet(); check(blocks() === beat, `SAVE held brings the beat back: ${blocks()} ${beat}`);
+// ---- the other tips, each from power-on, and what the arp makes of a chord
+// (what is heard: the strongest of the notes lo..hi, in n windows of ms)
+const heard = (n, ms = 125, lo = 48, hi = 84) => Array.from({ length: n }, () => { const x = [];
+  for (let b = 0; b < Math.round(ms * 44.1 / 128); b++) { ex.web_render(128); x.push(...new Float32Array(mem.buffer, ex.web_out_l(), 128)); }
+  const power = (m) => { const w = 2 * Math.PI * 440 * 2 ** ((m - 69) / 12) / 44100; let c = 0, s = 0; x.forEach((v, i) => { c += v * Math.cos(w * i); s += v * Math.sin(w * i); }); return c * c + s * s; };
+  let best = lo; for (let m = lo, e = -1; m <= hi; m++) { const p = power(m); if (p > e) { e = p; best = m; } } return best; });
+const level = (ms) => { let e = 0, n = 0; for (let b = 0; b < ms * 44.1 / 128; b++) { ex.web_render(128); for (const v of new Float32Array(mem.buffer, ex.web_out_l(), 128)) { e += v * v; n++; } } return Math.sqrt(e / n); };
+const hears = (want, what, ...a) => { const got = heard(...a).join(); check(got === want, `${what}: ${got}`); };
+const [KC, KE, KF, KG, KA] = [7, 11, 12, 14, 16];           // (C4, E4, F4, G4, A4)
+await on(); turn("ALGORITHM", 1); for (const p of ["MARIMBA", "ORGAN", "PLUCK"]) { turn("PRESETS", 1); quiet(); check(ex.web_engine(1) === 12, p + " is FM6"); }
+await on(); turn("ALGORITHM", 3); tap("SEQ"); press(black(4)); press(white(3)); press(black(1)); for (const s of [1, 5, 13, 11]) press(white(s)); quiet(); const bounce = area(80, 200);
+await on(); turn("ALGORITHM", 3); tap("SEQ"); for (const s of [1, 5, 9, 13]) press(white(s)); press(black(4)); press(white(3)); press(black(1)); press(white(9)); press(white(11)); quiet(); check(area(80, 200) === bounce, "1st black key, 9 out, 11 in");
+tap("PLAY"); render(600); const full = level(500); down("FX"); keys(white(7)); render(1000); check(level(300) < full / 50, "FX + E: tape stop"); keys(); up("FX"); check(level(500) > full / 2, "and back");
+// .. patterns: the drums copied, the copy without its kicks
+tap("PLAY"); await on(); turn("ALGORITHM", 3); tap("SEQ"); press(black(4)); press(white(3)); press(black(1)); for (const s of [5, 9, 13, 1]) press(white(s)); quiet(); const g1st = area(80, 200);
+down("SEQ"); keys(white(1)); render(100); keys(white(1), white(2)); render(100); keys(); render(100); press(white(2)); up("SEQ"); quiet(); check(area(80, 200) === g1st, "the drums copied, on the same page");
+for (const s of [1, 5, 9, 13]) press(white(s)); quiet(); check(area(80, 200) !== g1st, "no kicks in 2"); tap("PLAY"); render(500); down("SEQ"); press(white(1)); up("SEQ"); render(2500); tap("PLAY"); quiet(); check(area(80, 200) === g1st, "1 has them");
+// .. an octave, on NOTES
+await on(); turn("ALGORITHM", 2); tap("SEQ"); quiet(); press(white(5), 150); press(white(7), 150); turn("SELECT", -1); quiet(); const o0 = steps(2); turn("K2", 12); const o1 = steps(2);
+check(o1.map((v, i) => v - o0[i]).filter(Boolean).join() === "12", `KNOB 2, twelve clicks: ${o0} ${o1}`);
+await on(); down("GLO"); for (let i = 0; i < 4; i++) { press(white(8), 60); render(340); } up("GLO"); tap("PLAY"); check(ex.web_bpm() > 120 && ex.web_playing(), "GLO + F four times, stopped: the tempo");
+// .. two scales on the same keys, vibrato
+await on(); turn("ALGORITHM", 1); tap("SEL"); turn("K4", 2); const eight = () => { let r = []; for (let k = 5; k < 13; k++) { keys(white(k)); r.push(heard(1, 150)[0]); keys(); render(1200); } return r.join(); };
+turn("K2", 1); check(eight() === "60,62,64,65,67,69,71,72", "WHITE, Major"); turn("K2", 1); check(eight() === "60,62,63,65,67,68,70,72", "one more click: Natural minor");
+await on(); turn("ALGORITHM", 2); tap("LFO", "LFO"); quiet(); const swing = () => { keys(KC); render(300); const h = heard(60, 40, 36, 96); keys(); render(500); return Math.max(...h) - Math.min(...h); };
+check(swing() === 0, "LFO at 0"); turn("K1", 2); check(swing() <= 2, "PIT, two clicks: a little"); turn("K1", 40); check(swing() > 12, "further: a siren");
+// .. the arp: three fingers on track 3; one finger with a chord on track 2, not on 1 and 3 until POLY
+await on(); turn("ALGORITHM", 2); tap("ARP"); turn("K1", 1); turn("K2", 1); keys(KC, KE, KG); hears("60,64,67,60,64,67", "three fingers, 1/32", 6, 62.5); keys();
+for (const t of [0, 2]) { await on(); turn("ALGORITHM", t); tap("SEL", "SEL", "SEL"); turn("K1", 1); tap("ARP"); turn("K1", 1); keys(KC); hears("60,60,60,60", "tracks 1 and 3: the root only", 4); keys(); render(300);
+  tap("EDIT", "EDIT", "EDIT"); turn("K1", -2); tap("ARP"); keys(KC); hears("60,64,67,60,64,67", "VCE POLY: the chord", 6); keys(); }
+const one = async (chrd, voic, want, what, set = () => {}, ...a) => { await on(); tap("HOME"); turn("ALGORITHM", 1); turn("PRESETS", 1); tap("SEL", "SEL", "SEL"); turn("K1", chrd); turn("K2", voic); tap("ARP"); turn("K1", 1); set(); if (want) { keys(KC); hears(want, what, want.split(",").length, ...a); keys(); render(500); } };
+await one(2, 0, "60,64,67,71,60,64,67,71", "DIA7"); await one(2, 0, "60,64,67,71,60,64,67,71", "DIA7 on Major", () => { tap("SEL"); tap("SEL"); turn("K2", 1); }); await one(1, 1, "60,67,76,60,67,76", "OPEN"); await one(1, 4, "48,60,64,67,48,60,64,67", "+OCT"); await one(9, 0, "60,67,72,60,67,72", "POW");
+await one(1, 0, "60,64,67,60,64,67", "8T: three in a beat", () => turn("K2", 2), 500 / 3); await one(1, 0, "60,64,67,72,76,79,60", "OCT 2", () => turn("K3", 1));
+await one(1, 0, "60,64,67,60,64,67", "DIA3"); for (const [k, w] of [[KG, "67,71,74,67,71,74"], [KA, "69,72,76,69,72,76"], [KF, "65,69,72,65,69,72"]]) { keys(k); hears(w, "DIA3, the next key", 6); keys(); render(500); }
+tap("ARP"); turn("K3", 1); press(KC); render(700); const same = (want) => { const h = heard(12, 62.5); check([...new Set(h)].sort().join() === want, `HOLD: ${h}`); }; same("60,64,67"); quiet(); shot("arp_hold"); press(KG); render(300); same("67,71,74"); turn("ALGORITHM", 1); same("67,71,74");
+await one(1, 0); down("REC"); tap("PLAY"); up("REC"); keys(KC); render(2300); keys(); render(200); tap("REC"); turn("K1", -1); const line = steps(1); check(line.every((v) => [60, 64, 67].includes(v)), "the arp is recorded: " + line);
+tap("PLAY"); render(800); tap("PLAY"); check(level(1000) > 0.001 && steps(1).join() === line.join(), "MODE OFF: the track plays it");
 console.log("melodee shots:", fs.readdirSync(out).length);
