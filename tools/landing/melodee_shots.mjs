@@ -145,4 +145,13 @@ check(!red(), "no red dot"); tap("REC"); render(300); check(ex.web_playing() && 
 await slow("SEQ"); press(white(2)); up("SEQ"); render(300); check(!steps(2).some(Boolean), "SEQ held long + white key 2");
 down("SEQ"); render(1500); press(white(1)); keys(white(1)); render(900); keys(white(1), white(2)); render(300); keys(); render(200); up("SEQ"); render(300);
 down("SEQ"); press(white(2)); up("SEQ"); render(300); check(steps(2).join() === saved[1], "copied, held long");
+// ---- the first song's tip: a track emptied while the song plays, the others and the sounds as they were
+const blocks = () => { tap("HOME"); quiet(); return pixels().slice(240 * 200, 240 * 218).map((c) => c >> 8 | c << 8).filter((c) => c >> 11 > 28 && (c >> 5 & 63) > 40 && (c & 31) < 20).length; };   // (HOME's strip of steps: the yellow)
+await on(); turn("ALGORITHM", 3); check(blocks() === 0, "no beat yet"); tap("SEQ"); quiet(); for (const s of [1, 5, 9, 13]) press(white(s)); quiet(); const beat = blocks();
+turn("ALGORITHM", -3); tap("HOME", "SEQ", "SEQ", "SEQ", "SEQ"); quiet(); tap("OCT+"); render(300); const bass = steps(0).join();
+check(beat > 0 && steps(0).some(Boolean), "a beat to clear, a bass to keep"); tap("HOME", "PLAY"); render(900);
+turn("ALGORITHM", 3); tap("SAVE", "SAVE", "SAVE"); turn("K1", 1); tap("OCT+"); render(300); tap("OCT+"); quiet();
+check(blocks() === 0, "TOOLS, KNOB 1, OCT+ twice clears the drum track");
+check(ex.web_playing() && ex.web_engine(3) === 10 && steps(0).join() === bass, "the music plays on, the drum sound and the bass stay");
+down("SAVE"); render(900); up("SAVE"); quiet(); check(blocks() === beat, `SAVE held brings the beat back: ${blocks()} ${beat}`);
 console.log("melodee shots:", fs.readdirSync(out).length);
