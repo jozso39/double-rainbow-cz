@@ -277,7 +277,13 @@ GUIDE = [
 # Where the code counts letters (m + 7, pg[14], a size) the count is in the piece.
 CODE = [
  ('"HELLO") / 2, 14, &AF_M, "HELLO"', '"AHOJ") / 2, 14, &AF_M, "AHOJ"'),
- ('"BUILT ON MELODEE"', '"ZÁKLAD: MELODEE"'),
+ # the startup screen's title: this version is called Duha+, and says whose work it comes from
+ ('''cv_text_c(120, 156 - 120, &AF_L, "DOUBLE", DR_RGB(255, 205, 96), DR_GROUND);
+            cv_text_c(120, 186 - 120, &AF_L, "RAINBOW", DR_RGB(255, 205, 96), DR_GROUND);
+            cv_text_c(120, 221 - 120, &AF_S, "BUILT ON MELODEE", DR_RGB(156, 140, 180), DR_GROUND);''',
+  '''cv_text_c(120, 160 - 120, &AF_L, "DUHA+", DR_RGB(255, 205, 96), DR_GROUND);
+            cv_text_c(120, 201 - 120, &AF_S, "PODLE DOUBLE RAINBOW", DR_RGB(156, 140, 180), DR_GROUND);
+            cv_text_c(120, 221 - 120, &AF_S, "ZÁKLAD: MELODEE", DR_RGB(156, 140, 180), DR_GROUND);'''),
  ('{"SOLO", "WEAVE", "CAST", "SCRY", "TRACE"}', '{"SÓLO", "TKANÍ", "KOUZLO", "VĚŠTBA", "STOPA"}'),
  ('"SOLO: every key plays its note"', '"SÓLO: co klávesa, to tón"'),
  ('"WEAVE: black keys pick, white strum"', '"TKANÍ: černá vybere, bílé brnkají"'),

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-only
-"""The Czech guide, one file with its pictures inside: landing/navod/index.html
+"""The guide of Duha+, in Czech, one file with its pictures inside: landing/navod/index.html
   node tools/landing/guide_shots.mjs build/emu/melodee.wasm RAW_DIR     (a browser build with DR_LANG=cs)
   python3 tools/landing/make_navod.py RAW_DIR
 Its text is tools/landing/navod.html (@name@: a screen of RAW_DIR, @SITE@: the original's site); the head and the
@@ -80,11 +80,11 @@ def main():
     shots = {r.stem: screen(r) for r in Path(sys.argv[1]).glob("*.raw")}
     body = page("navod.html", shots, SEL_ENV)
     top = head((('<html lang="en">', '<html lang="cs">'),
-                ("<title>How to play Double Rainbow</title>", "<title>Jak se hraje na Double Rainbow</title>"),
+                ("<title>How to play Double Rainbow</title>", "<title>Jak se hraje na Duhu+</title>"),
                 ('"From the Keeper\'s ledger"', '"Ze Strážcovy knihy"'), ('"Try this: "', '"Zkus tohle: "')),
-               "Jak hrát na Double Rainbow na M-VAVE FM-1, tlačítko po tlačítku, "
+               "Jak hrát na Duhu+ na M-VAVE FM-1, tlačítko po tlačítku, "
                "s obrázky a poznámkami Strážce. Pro hráče asi od deseti let.",
-               "The Czech translation of " + SITE + "/guide/, made by tools/landing/make_navod.py.")
+               "The guide of Duha+, after " + SITE + "/guide/, made by tools/landing/make_navod.py.")
     out = ROOT / "landing" / "navod" / "index.html"
     out.parent.mkdir(exist_ok=True)
     out.write_text(top + body)

@@ -1,63 +1,83 @@
-# Double Rainbow
+# Duha+
 
-> **This is only a Czech translation of [Double Rainbow](https://github.com/joshbartlettband-web/Double-Rainbow).** The
-> firmware, the characters and the stories are the original author's work, and this fork isn't official. It changes the
-> language and the letters it needs, and adds one thing: ENV opens a guide to the arp's knobs. The translation is in the
-> [`czech`](https://github.com/jozso39/double-rainbow-cz/tree/czech) branch, with a
-> [guide in Czech](https://jozso39.github.io/double-rainbow-cz/). There is also an unofficial
-> [manual for Melodee 0.13.1](https://jozso39.github.io/double-rainbow-cz/melodee/), the synth underneath, in English.
-> The links below go to the original, in English.
->
-> **Tohle je jen český překlad firmwaru [Double Rainbow](https://github.com/joshbartlettband-web/Double-Rainbow).**
-> Firmware, postavy i příběhy jsou dílem původního autora. Tento neoficiální fork mění jazyk, přidává česká písmena a
-> jednu novinku: tlačítko ENV otevře průvodce knoflíky arpu. Překlad je ve větvi
-> [`czech`](https://github.com/jozso39/double-rainbow-cz/tree/czech) a je v ní i
-> [český návod](https://jozso39.github.io/double-rainbow-cz/). K syntezátoru Melodee, který je pod tím, je
-> [návod v angličtině](https://jozso39.github.io/double-rainbow-cz/melodee/). Odkazy níže vedou na anglický originál.
+![Úvodní obrazovka Duhy+, STOPA s písničkou Kočka leze dírou a průvodce arpem](https://raw.githubusercontent.com/jozso39/double-rainbow-cz/czech/landing/duha.png)
 
-![Double Rainbow's startup screen](landing/screen-splash.png)
+Duha+ je firmware pro kapesní syntezátor M-VAVE FM-1, celý v češtině, pro hráče asi od deseti let. Vychází z
+[Double Rainbow](https://github.com/joshbartlettband-web/Double-Rainbow) od Joshe a přidává české písničky, jejich
+dlouhé verze a průvodce arpem. Je to neoficiální osobní projekt. *([In English](#in-english))*
 
-Double Rainbow is free firmware for the M-VAVE FM-1, for players about ten and up. Thirty-seven sounds have gotten out of
-the Keeper's jars. Each one is a character, and each one is a real synth engine you learn by playing: Vesper runs on a
-Prophet-5, Shard is FM like a DX7, Tock is an 808.
+Ze Strážcových sklenic uteklo 37 zvuků. Každý je postava a zároveň opravdový druh syntezátoru, na který se naučíš
+hrát: Vesper běží na Prophetu-5, Střep je FM jako DX7 a Tiktak je bicí automat 808.
 
-- Play it in your browser: <https://joshbartlettband-web.github.io/Double-Rainbow/webapp/try/>
-- Put it on an FM-1: <https://joshbartlettband-web.github.io/Double-Rainbow/webapp/installer/> (Chrome or Edge, a
-  USB cable, about a minute)
-- How to play, for players and parents: <https://joshbartlettband-web.github.io/Double-Rainbow/guide/>
-- Everything else: <https://joshbartlettband-web.github.io/Double-Rainbow/>
+- **[Návod v češtině](https://jozso39.github.io/double-rainbow-cz/)**, tlačítko po tlačítku a s obrázky
+- [Návod k Melodee](https://jozso39.github.io/double-rainbow-cz/melodee/), celému syntezátoru pod tím (anglicky)
 
-The installer backs up your FM-1 first. Using RemoteFM1 or m-flasher instead? Take the `.fwsc` from the newest
-[release](https://github.com/joshbartlettband-web/Double-Rainbow/releases).
+## Co je tu navíc oproti Double Rainbow
 
-## What's in it
+- **Čeština.** Postavy, kodex, názvy efektů i hlášky. Tlačítka, nastavení arpu a jména syntezátorů zůstaly anglicky,
+  aby seděly s tím, co je napsané na FM-1. Tóny se jmenují česky, tedy H a B.
+- **Dvacet písniček ve STOPĚ**, seřazených od lehkých po těžké. Svítí klávesa, která je na řadě, a ty hraješ, jak
+  rychle chceš. PLAY ti písničku nejdřív přehraje.
+- **Krátká a dlouhá verze** každé písničky. Přepíná je tlačítko SEQ.
+- **Průvodce arpem.** Tlačítko ENV vysvětlí, co dělá který knoflík arpu.
+- **Tvoje jméno** zůstane na úvodní obrazovce dvě sekundy, takže se dá stihnout přečíst.
 
-Every character has four knobs with names like GLOW, BITE and HOWL; hold EDIT and you see the real settings under
-them. SCL opens the codex, three pages a character. Each one has its own beat and its own arp. SCRY trains your ear,
-TRACE teaches 20 songs, short or long, one lit key at a time, and chords show their names and Roman numerals as you play.
+| Odkud | Písničky ve STOPĚ |
+| --- | --- |
+| České lidové | Kočka leze dírou · Ovčáci, čtveráci |
+| Smetana | Vltava · Proč bychom se netěšili |
+| Dvořák | Largo z Novosvětské · Humoreska |
+| Škroup a Fučík | Kde domov můj · Vjezd gladiátorů |
+| Ze světa | La Cucaracha · Korobejniki (hudba z Tetrisu) · Greensleeves · Carol of the Bells |
+| Klasika | Óda na radost · Pro Elišku · Malá noční hudba · Turecký pochod · Jitro · Ve sluji krále hor · Na krásném modrém Dunaji · Toreador |
 
-Hold HOME and SAVE for 3 seconds and you're in the full Melodee firmware underneath, every engine and all.
+## Jak ji dostat do FM-1
 
-## Where it comes from
+Webový instalátor Double Rainbow nahraje anglický originál, Duha+ v něm není. Tu nahraješ z počítače:
 
-Double Rainbow is built on [Melodee](https://github.com/keremimo/melodee) by keremimo, which is built on
-[Felucca](https://github.com/hugelton/Felucca) by Leo Kuroshita (Hügelton Instruments). The engines, the sequencer,
-the editor and the installer are theirs. The characters, the Keeper's codex, SCRY and TRACE are new here, and so are the CZ-1 tones and Prophet programs
-the characters play (`tools/own_sounds.py`). Melodee ships Casio's CZ-1 tones and Sequential's Prophet-5 programs;
-Double Rainbow leaves them out.
-It's the older sibling of [Rainbow mode](https://github.com/joshbartlettband-web/felucca-rainbow), a toy I made on
-Felucca for my four-year-old.
+1. Jestli máš na FM-1 něco vlastního, nejdřív si to zazálohuj. Skript v kroku 4 zálohu nedělá.
+2. Otevři [poslední zelený běh](https://github.com/jozso39/double-rainbow-cz/actions/workflows/czech.yml), stáhni si
+   dole `firmware-cs` a rozbal ho. GitHub k tomu chce přihlášení a staré soubory časem maže.
+3. Stáhni si tenhle repozitář (větev `czech`) a nainstaluj, co skript potřebuje: `pip install mido python-rtmidi`.
+4. Připoj FM-1 přes USB a spusť `python3 tools/fm1_install.py cesta/k/duha-plus-1.3.fwsc`. Během zápisu kabel
+   neodpojuj.
 
-Melodee's own README is in [MELODEE.md](MELODEE.md). The plan and the notes behind every character are in
-[DOUBLE-RAINBOW.md](DOUBLE-RAINBOW.md).
+Jak si firmware sestavit, popisuje [BUILDING.md](BUILDING.md). Duhu+ sestaví `DR_LANG=cs ./build.sh`, bez `DR_LANG`
+vznikne anglická verze.
 
-## Releases
+## Kde co je
 
-GitHub builds the firmware on every push to `main`. To release a new version, change the number in `VERSION`
-(1.0 to 1.1, say) and push; the build makes the GitHub release with the `.fwsc` attached. Its identity is FM-1_696 and
-the version's digits, so 1.0 is FM-1_69610. Building it yourself: [BUILDING.md](BUILDING.md).
+Duha+ je ve větvi [`czech`](https://github.com/jozso39/double-rainbow-cz/tree/czech). Ve větvi `main` je kód anglického
+originálu, jen s tímhle README.
 
-## License
+| Soubor | Co v něm je |
+| --- | --- |
+| [tools/lang/cs.py](https://github.com/jozso39/double-rainbow-cz/blob/czech/tools/lang/cs.py) | všechny české texty |
+| [tools/gen_dr_songs.py](https://github.com/jozso39/double-rainbow-cz/blob/czech/tools/gen_dr_songs.py) | písničky, čitelně po notách, a odkud jsou opsané |
+| [tools/landing/navod.html](https://github.com/jozso39/double-rainbow-cz/blob/czech/tools/landing/navod.html) | text návodu |
+| [DOUBLE-RAINBOW.md](DOUBLE-RAINBOW.md) | plán a poznámky k originálu (anglicky) |
+| [MELODEE.md](MELODEE.md) | původní README Melodee (anglicky) |
 
-GPL-3.0, like Melodee and Felucca. The package also carries three files from JieLi's AC79 SDK (Apache-2.0).
-[LICENSING.md](LICENSING.md) lists every part and whose it is.
+## Odkud to je
+
+Postavy, Strážcův kodex, VĚŠTBA, STOPA a většina kódu pocházejí z Double Rainbow. To stojí na
+[Melodee](https://github.com/keremimo/melodee) od keremimo a Melodee na
+[Felucca](https://github.com/hugelton/Felucca) od Lea Kuroshity (Hügelton Instruments). Odtud jsou syntezátory,
+sekvencer, editor a instalátor. TKANÍ je nápad u/veecheech, VĚŠTBA a STOPA jsou nápady u/nutty_cartoon z r/MVaveFM1.
+
+## Licence
+
+GPL-3.0, stejně jako Double Rainbow, Melodee a Felucca. V balíčku jsou i tři soubory z JieLi AC79 SDK (Apache-2.0).
+Co je čí, vypisuje [LICENSING.md](LICENSING.md).
+
+## In English
+
+Duha+ ("Rainbow+") is unofficial firmware for the M-VAVE FM-1, made from Josh's
+[Double Rainbow](https://github.com/joshbartlettband-web/Double-Rainbow) and all in Czech. The characters, the stories
+and most of the code are the original's. New here: 20 songs in TRACE, 11 of them not in the original, each short or long
+(SEQ switches), a guide to the arp's knobs on ENV, and a startup screen that shows your name for two seconds.
+
+The code is in the [`czech`](https://github.com/jozso39/double-rainbow-cz/tree/czech) branch; `main` holds the English
+original. If you don't read Czech, you want the [original](https://joshbartlettband-web.github.io/Double-Rainbow/), which
+has a web installer and a version for your browser. The
+[Melodee 0.13.1 manual](https://jozso39.github.io/double-rainbow-cz/melodee/) here is in English and works for both.

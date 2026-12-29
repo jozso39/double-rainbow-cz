@@ -1,4 +1,4 @@
-# Double Rainbow in Czech (tools/lang/cs.py): the FM-1 package and the browser version, as downloads of the run.
+# Duha+, Double Rainbow in Czech with more songs (tools/lang/cs.py): the FM-1 package and the browser version, as downloads of the run.
 # Publishes nothing. The jobs are double-rainbow.yml's own: English tested first, unchanged, then Czech.
 name: czech
 
@@ -96,7 +96,7 @@ jobs:
           rel="${{ steps.ver.outputs.release }}"
           DR_LANG=cs ./build.sh --release "$rel" 2>&1 | tee build.log
           mkdir -p out
-          cp "build/melodee-$rel.fwsc" "out/double-rainbow-cs-${{ steps.ver.outputs.version }}.fwsc"
+          cp "build/melodee-$rel.fwsc" "out/duha-plus-${{ steps.ver.outputs.version }}.fwsc"
           cp -r "build/release-$rel/LICENSES" build/release-$rel/LICENSE build/release-$rel/LICENSING.md out/
 
       - name: How full the app slot is

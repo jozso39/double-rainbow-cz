@@ -1,5 +1,8 @@
 # Double Rainbow
 
+> The original's plan and notes. Duha+ (this fork, [README.md](README.md)) follows them, with its own songs in TRACE, a
+> guide to the arp on ENV and Czech texts.
+
 Double Rainbow is a firmware for the M-VAVE FM-1, built on [Melodee](https://github.com/keremimo/melodee). It turns the
 FM-1 into a game-like instrument for ages 10 to 14 and up, and for grown-ups who like the same things they do. Think of the
 taste of a good YA novel: a little dark, a little funny, never babyish.
