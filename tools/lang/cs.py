@@ -248,7 +248,9 @@ SONGS = [("KOROBEJNIKI", "Lidová (hudba z Tetrisu)"), ("PRO ELIŠKU", "Beethove
          ("CAROL OF THE BELLS", "Leontovyč, 1914"), ("ÓDA NA RADOST", "Beethoven, 1824"),
          ("KÁNON D DUR", "Pachelbel, asi 1680"), ("MALÁ NOČNÍ HUDBA", "Mozart, 1787"),
          ("TURECKÝ POCHOD", "Mozart, 1783"), ("JITRO", "Grieg, 1875"),
-         ("GYMNOPÉDIE Č. 1", "Satie, 1888"), ("HABANERA", "Bizet, 1875")]
+         ("GYMNOPÉDIE Č. 1", "Satie, 1888"), ("HABANERA", "Bizet, 1875"),
+         ("KOČKA LEZE DÍROU", "Česká lidová"), ("OVČÁCI, ČTVERÁCI", "Česká lidová"),
+         ("VLTAVA", "Smetana, 1874")]
 
 # the arp's guide (ENV): what each setting does, in dr.c DRA_GUIDE's order (nine lines a group)
 GUIDE = [
@@ -313,6 +315,8 @@ CODE = [
  ('str_cpy(a, "THE END", 24)', 'str_cpy(a, "KONEC", 24)'),
  ('"NEXT  "', '"DALŠÍ  "'),
  ('"NOTE "', '"TÓN "'),
+ ('DR_LEN_NAME[2] = {"SHORT", "LONG"}', 'DR_LEN_NAME[2] = {"KRÁTKÁ", "DLOUHÁ"}'),
+ ('" NOTES", 7)', '" TÓNŮ", 6)'),
  ('" OF ", 5)', '" Z ", 4)'),
  ('t = "CODEX"', 't = "KODEX"'),
  ('char pg[24] = "PRESETS: page 1/3"', 'char pg[24] = "PRESETS: list 1/3"'),

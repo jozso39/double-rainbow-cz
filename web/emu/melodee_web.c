@@ -462,11 +462,13 @@ EXPORT uint32_t web_dr_scry(uint32_t f)
     return f < 11u ? v[f] : 0;
 }
 /* TRACE: 0 the song, 1 the place in it, 2 the end, 3 the demonstration, 4 the key lit (-1 none), 5 the demo's place,
- * 6 the song's length (notes and rests) */
+ * 6 the song's length (notes and rests), 7 how many songs, 8 long, 9 the line (1 the title, 2 who, 0 the title to stay),
+ * 10 its notes */
 EXPORT int32_t web_dr_trace(uint32_t f)
 {
-    const int32_t v[7] = {drt.song, drt.pos, drt.done, drt.demo, dr_trace_key(), drt.dpos, DR_SONGS[drt.song % DR_NSONGS].n};
-    return f < 7u ? v[f] : 0;
+    const int32_t v[11] = {drt.song, drt.pos, drt.done, drt.demo, dr_trace_key(), drt.dpos, dr_trace_tune()->n,
+                           DR_NSONGS, drt.len, drt.intro, (int32_t)dr_trace_count(255)};
+    return f < 11u ? v[f] : 0;
 }
 EXPORT uint32_t web_kb_note(uint32_t k) { return kb_note[k % 27u]; }    /* what key k is playing (seq.c) */
 EXPORT uint32_t web_p5_field(uint32_t id) { return p5_patch_of(&trk[0])->raw[id % P5_RAW_MAX]; }

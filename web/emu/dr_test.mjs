@@ -11,7 +11,8 @@
 // The spellbook modes on ALGORITHM: WEAVE (a black key picks the chord, the white keys strum its notes from C3 up),
 // CAST (a black key holds its chord, four notes for a seventh, under the tune), SCRY (the ear game: a question heard,
 // answered on the keys, the pool growing, the hint after two misses, OCT the drill, PLAY again) and TRACE (a song
-// followed key by key to its end and round again, OCT and SELECT the song, PLAY the demonstration).
+// followed key by key to its end and round again, OCT and SELECT the song, its title and who wrote it, SEQ short or long,
+// every song through both ways, PLAY the demonstration).
 import fs from "fs";
 
 const bytes = fs.readFileSync(process.argv[2] || "build/emu/melodee.wasm");
@@ -331,8 +332,9 @@ function scry() {
 function trace() {
   const T = (f) => ex.web_dr_trace(f);
   const press = (k) => { ex.web_keys(1 << k); render(70); ex.web_keys(0); render(30); };
-  check(`TRACE: the first song, its first key lit (${T(4)})`, ex.web_dr_kmode() === 4 && T(0) === 0 && T(1) === 0 &&
-        ((ex.web_lit_keys() >> T(4)) & 1) === 1);
+  const line = () => rows(screen(), 23, 39), lit = (k) => ((ex.web_lit_keys() >> k) & 1) === 1;
+  const seqLit = () => ((ex.web_lit_buttons() >> B.SEQ) & 1) === 1;
+  check(`TRACE: the first song, its first key lit (${T(4)})`, ex.web_dr_kmode() === 4 && T(0) === 0 && T(1) === 0 && lit(T(4)));
   press((T(4) + 2) % 27);
   check("a wrong key changes nothing", T(1) === 0);
   let n = 0;
@@ -341,11 +343,91 @@ function trace() {
   tap(B.OCTUP);
   check("OCT+: the next song", T(0) === 1);
   turn(EN.SELECT, -2);
-  check("SELECT back past the first: the last song", T(0) === 13);
+  check("SELECT back past the first: the last song", T(0) === T(7) - 1);
   turn(EN.SELECT, 1);
+
+  // a new song's line: its title, once who wrote it, its title again to stay
+  ex.web_enc(EN.SELECT, 1); render(120);
+  const title = line();
+  const first = T(9);
+  render(1500);
+  const who = line();
+  const second = T(9);
+  render(1500);
+  const again = line();
+  render(6000);
+  check("a new song: the title, who wrote it, the title, and there it stays",
+        first === 1 && second === 2 && T(9) === 0 && who !== title && again === title && line() === title);
+  ex.web_enc(EN.SELECT, -1); render(1700);                 // (who wrote the first song is on the line)
+  const mid = T(9);
+  ex.web_enc(EN.SELECT, 1); render(120);
+  check("another song while the author shows: its title at once", mid === 2 && T(9) === 1 && line() === title);
+  let titled = true;
+  for (let i = 0; i < 7; i++) { ex.web_enc(EN.SELECT, 1); render(60); titled = titled && T(9) === 1; }
+  check("SELECT turned fast: a title a song, no author between", titled && T(0) === 8);
+  turn(EN.SELECT, -8);
+  render(3500);
+
+  // SEQ: short, long
+  const short = T(10), l0 = line(), chip0 = rows(screen(), 43, 80);
+  press(T(4)); press(T(4)); press(T(4));
+  const at = T(1);
+  tap(B.SEQ);
+  check(`SEQ in the middle of a song: long (${short}, then ${T(10)} notes), from the top, SEQ lit, the screen says so`,
+        at === 3 && T(8) === 1 && T(1) === 0 && T(10) > short && lit(T(4)) && seqLit() && line() !== l0 && rows(screen(), 43, 80) !== chip0);
+  render(2500);
+  check("its message gone, the title back", line() === l0);
+  ex.web_buttons(1 << B.SEQ); render(60); ex.web_enc(EN.SELECT, 1); render(60); ex.web_buttons(0); render(120);
+  ex.web_buttons(1 << B.SEQ); render(60); ex.web_enc(EN.SELECT, -1); render(60); ex.web_buttons(0); render(120);
+  check("SEQ held with SELECT (the tempo): still long, still the same song", T(8) === 1 && T(0) === 0);
+  tap(B.PLAY); render(1500);
+  const played = T(3);
+  tap(B.SEQ);
+  check("SEQ while it plays: stopped, short again, SEQ dark", played === 1 && T(3) === 0 && T(8) === 0 && T(10) === short && !seqLit());
+
+  // every song, short and long, as a player follows it: the lit key, a wrong key here and there, the end, the top again
+  const bad = [], counts = [];
+  let longer = 0;
+  for (let s = 0; s < T(7); s++) {
+    const got = [];
+    for (const len of [0, 1]) {
+      let keys = 0, ok = T(0) === s && T(8) === len && T(1) === 0;
+      while (!T(2) && keys < 300) {
+        const k = T(4), p = T(1);
+        ok = ok && k >= 0 && k < 27 && lit(k);
+        if (keys % 9 === 0) { press((k + 5) % 27); ok = ok && T(1) === p && !T(2); }
+        press(k); keys++;
+        ok = ok && (T(2) === 1 || T(1) > p);
+      }
+      ok = ok && T(2) === 1 && keys === T(10);
+      render(2800);
+      if (!(ok && T(2) === 0 && T(1) === 0)) bad.push(`${s + 1}${len ? " long" : ""}`);
+      got.push(keys);
+      tap(B.SEQ);
+    }
+    longer += got[1] > got[0];
+    counts.push(got.join("/"));
+    ex.web_enc(EN.SELECT, 1); render(100);
+  }
+  check(`all ${T(7)} songs followed, short and long, wrong keys ignored ${bad.join(", ")}`, bad.length === 0 && T(0) === 0);
+  check(`every long one is longer (${counts.join(" ")})`, longer === T(7));
+  const cut = [];                                          // .. and PLAY plays each to its end
+  for (let s = 0; s < T(7); s++) {
+    for (const len of [0, 1]) {
+      tap(B.PLAY);
+      let t = 0, top = 0;
+      while (T(3) && t < 150) { render(1000); t++; top = Math.max(top, T(5)); }
+      if (T(3) || top + 9 < T(6) || T(8) !== len) cut.push(`${s + 1}${len ? " long" : ""}`);
+      tap(B.SEQ);
+    }
+    ex.web_enc(EN.SELECT, 1); render(100);
+  }
+  check(`PLAY: every song played to its end, short and long ${cut.join(", ")}`, cut.length === 0 && T(0) === 0 && T(8) === 0);
+  render(1500);
+
   const demo = level(() => { tap(B.PLAY); render(2500); });
   check(`PLAY: the song played (peak ${demo.peak.toFixed(3)}), its key lit as it goes`,
-        T(3) === 1 && T(5) > 2 && demo.peak > 0.02 && ((ex.web_lit_keys() >> T(4)) & 1) === 1 && T(0) === 0);
+        T(3) === 1 && T(5) > 2 && demo.peak > 0.02 && lit(T(4)) && T(0) === 0);
   tap(B.PLAY);
   render(2500);
   check("PLAY again: stopped, silent", T(3) === 0 && ex.web_voices(0) === 0 && T(1) === 0);

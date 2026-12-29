@@ -1282,21 +1282,28 @@ static void dr_scry_answer(uint32_t k)        /* key k pressed during a question
 }
 
 /* TRACE: a song to learn at your own pace; the next key lights, a wrong key changes nothing. OCT- / OCT+ the song,
- * PLAY hears it (any key stops it). At the end, a moment, then from the top. */
+ * PLAY hears it (any key stops it), SEQ its short version or its long one. At the end, a moment, then from the top.
+ * A new song says its title, once who wrote it, and its title again to stay (intro: 1 the title, 2 who, 0 the title). */
+#define DR_INTRO_MS 1500u
 static struct {
-    uint8_t song, pos, done, demo, dpos;
-    uint32_t done_ms, dnext;
+    uint8_t song, pos, done, demo, dpos, len, intro;     /* len: 0 short, 1 long (dr_tune_t) */
+    uint32_t done_ms, dnext, intro_ms;
 } drt DR_POOL;
+static const char *const DR_LEN_NAME[2] = {"SHORT", "LONG"};
+static const dr_tune_t *dr_trace_tune(void)
+{
+    return &DR_SONGS[drt.song % DR_NSONGS].tune[drt.len];
+}
 static uint32_t dr_trace_skip(uint32_t pos)   /* the next note from pos, past rests (n: the end) */
 {
-    const dr_song_t *sg = &DR_SONGS[drt.song % DR_NSONGS];
+    const dr_tune_t *sg = dr_trace_tune();
     while (pos < sg->n && !sg->nd[2u * pos])
         pos++;
     return pos;
 }
 static int32_t dr_trace_key(void)             /* the key of the next note, -1 none */
 {
-    const dr_song_t *sg = &DR_SONGS[drt.song % DR_NSONGS];
+    const dr_tune_t *sg = dr_trace_tune();
     if (drt.demo)
         return drt.dpos && sg->nd[2u * (drt.dpos - 1u)] ? (int32_t)sg->nd[2u * (drt.dpos - 1u)] - 53 : -1;
     return drt.pos < sg->n ? (int32_t)sg->nd[2u * drt.pos] - 53 : -1;
@@ -1309,9 +1316,35 @@ static void dr_trace_start(uint32_t song)
     drt.done = drt.demo = 0;
     drm.dirty |= DR_D_NOTE | DR_D_LINE;
 }
+static void dr_trace_turn(int32_t by)         /* the next song or the one before, introduced */
+{
+    dr_trace_start(drt.song + (by > 0 ? 1u : DR_NSONGS - 1u));
+    drt.intro = 1;
+    drt.intro_ms = fm1_ms;
+    dr_say("");                                          /* (its title over whatever was said) */
+}
+static uint32_t dr_trace_count(uint32_t to)   /* the notes before place to, rests not counted */
+{
+    const dr_tune_t *sg = dr_trace_tune();
+    uint32_t i, c = 0;
+    for (i = 0; i < to && i < sg->n; i++)
+        c += sg->nd[2u * i] != 0;
+    return c;
+}
+static void dr_trace_len(void)                /* short or long, from the top: "LONG: 76 NOTES" */
+{
+    char m[24];
+    drt.len ^= 1u;
+    dr_trace_start(drt.song);
+    str_cpy(m, DR_LEN_NAME[drt.len], 10);
+    str_cpy(m + str_len(m), ": ", 3);
+    fmt_int(m + str_len(m), (int32_t)dr_trace_count(255));
+    str_cpy(m + str_len(m), " NOTES", 7);
+    dr_say(m);
+}
 static void dr_trace_press(uint32_t k)
 {
-    const dr_song_t *sg = &DR_SONGS[drt.song % DR_NSONGS];
+    const dr_tune_t *sg = dr_trace_tune();
     if (drt.demo) {                                      /* a key stops the demonstration */
         drt.demo = 0;
         dr_play_stop();
@@ -1330,11 +1363,16 @@ static void dr_trace_press(uint32_t k)
 }
 static void dr_trace_poll(void)
 {
-    const dr_song_t *sg = &DR_SONGS[drt.song % DR_NSONGS];
+    const dr_tune_t *sg = dr_trace_tune();
+    if (drt.intro && fm1_ms - drt.intro_ms > DR_INTRO_MS) {
+        drt.intro = (uint8_t)((drt.intro + 1u) % 3u);
+        drt.intro_ms = fm1_ms;
+        drm.dirty |= DR_D_LINE;
+    }
     if (drt.done && fm1_ms - drt.done_ms > 2600u)
         dr_trace_start(drt.song);
     if (drt.demo && (int32_t)(fm1_ms - drt.dnext) >= 0) {   /* the demonstration: a note at a time */
-        uint32_t eighth = 30000u / sg->bpm, len;
+        uint32_t eighth = 30000u / DR_SONGS[drt.song % DR_NSONGS].bpm, len;
         if (drt.dpos >= sg->n) {
             drt.demo = 0;
             drm.dirty |= DR_D_NOTE;
@@ -1354,7 +1392,7 @@ static void dr_kmode_set(uint32_t m)
 {
     dr_play_stop();
     dr_castkeys = 0;
-    drt.demo = 0;
+    drt.demo = drt.intro = 0;
     dr_kmode = (uint8_t)m;
     if (m == DRK_SCRY || m == DRK_TRACE) {
         dra_set(0);                                      /* (the arp too: these modes play their own notes) */
@@ -1451,7 +1489,7 @@ static void dr_quiz_lines(char *a, char *b)
     } else {
         const dr_song_t *sg = &DR_SONGS[drt.song % DR_NSONGS];
         int32_t k = dr_trace_key();
-        uint32_t i, at = 0, all = 0;
+        uint32_t at = dr_trace_count(drt.demo ? drt.dpos : drt.pos), all = dr_trace_count(255);
         if (drt.demo)
             str_cpy(a, "LISTEN", 24);
         else if (drt.done || k < 0)
@@ -1460,15 +1498,25 @@ static void dr_quiz_lines(char *a, char *b)
             str_cpy(a, "NEXT  ", 24);
             str_cpy(a + str_len(a), (sg->flats ? DR_FLAT : DR_SHARP)[(53u + (uint32_t)k) % 12u], 3);
         }
-        for (i = 0; i < sg->n; i++)                      /* (rests not counted) */
-            if (sg->nd[2u * i]) {
-                all++;
-                at += i < (drt.demo ? drt.dpos : drt.pos);
-            }
         str_cpy(b, "NOTE ", 24);
         fmt_int(b + str_len(b), (int32_t)(at + (at < all && !drt.demo)));
         str_cpy(b + str_len(b), " OF ", 5);
         fmt_int(b + str_len(b), (int32_t)all);
+    }
+}
+
+static void dr_mode_text(char *m)             /* 20 bytes: "WEAVE  G", "TRACE  3/17", "SCRY" (its drill on the line) */
+{
+    str_cpy(m, DR_KMODE_NAME[dr_kmode % 5u], 8);
+    if (dr_kmode == DRK_SCRY)
+        return;
+    str_cpy(m + str_len(m), "  ", 3);
+    if (dr_kmode == DRK_TRACE) {
+        fmt_int(m + str_len(m), drt.song + 1);
+        str_cpy(m + str_len(m), "/", 2);
+        fmt_int(m + str_len(m), (int32_t)DR_NSONGS);
+    } else {
+        str_cpy(m + str_len(m), dr_pc_name(dr_key), 3);
     }
 }
 
@@ -1497,24 +1545,15 @@ static void dr_draw_note(void)
         if (rn)
             cv_text_on(w + 8, 13, &AF_M, rn, DR_TEAL, DR_SURF);
     }
-    if (dr_kmode != DRK_SOLO) {                           /* the mode and its key: "WEAVE  G" */
+    if (dr_kmode != DRK_SOLO) {                           /* the mode and its key */
         char m[20];
         int32_t w;
-        str_cpy(m, DR_KMODE_NAME[dr_kmode % 5u], 8);
-        if (dr_kmode == DRK_SCRY)                        /* "SCRY" (its drill on the line), "TRACE  3/14", "WEAVE  G" */
-            ;
-        else if (dr_kmode == DRK_TRACE) {
-            str_cpy(m + str_len(m), "  ", 3);
-            fmt_int(m + str_len(m), drt.song + 1);
-            str_cpy(m + str_len(m), "/", 2);
-            fmt_int(m + str_len(m), (int32_t)DR_NSONGS);
-        } else {
-            str_cpy(m + str_len(m), "  ", 3);
-            str_cpy(m + str_len(m), dr_pc_name(dr_key), 3);
-        }
+        dr_mode_text(m);
         w = text_w(&AF_S, m) + 12;
-        cv_rrect(234 - w, 4, w, 18, 5, DR_SURF, DR_BG);
+        cv_rrect(234 - w, 4, w, dr_kmode == DRK_TRACE ? 33 : 18, 5, DR_SURF, DR_BG);
         cv_text_on(240 - w, 5, &AF_S, m, DR_TEAL, DR_SURF);
+        if (dr_kmode == DRK_TRACE)                       /* (and under it, SHORT or LONG) */
+            cv_text_on(240 - w, 20, &AF_S, DR_LEN_NAME[drt.len], drt.len ? DR_GOLD : DR_TEXT, DR_SURF);
     }
     cv_blit(0, DR_Y_SCENE);
 }
@@ -1630,7 +1669,7 @@ static void dr_draw_line(void)
     else if (dr_kmode == DRK_SCRY)
         t = DR_SCRY_LINE[drs.drill % 3u];
     else if (dr_kmode == DRK_TRACE)
-        t = DR_SONGS[drt.song % DR_NSONGS].title;
+        t = drt.intro == 2u ? DR_SONGS[drt.song % DR_NSONGS].who : DR_SONGS[drt.song % DR_NSONGS].title;
     else
         t = DR_CAST[dr.ch].line;
     if (t)
@@ -1660,10 +1699,43 @@ static const char *dra_guide_line(const char *t, char *s)
     return *t == '|' ? t + 1 : t;
 }
 
+/* TRACE's songs: title and author on one line, and the chips left and right of the scene's top, never into each other */
+static uint32_t dr_trace_check(void)
+{
+    const uint8_t mode = dr_kmode, song0 = drt.song, len = drt.len, pos = drt.pos, demo = drt.demo, done = drt.done;
+    uint32_t i, bad = 0;
+    char a[24], b[24], m[20];
+    dr_kmode = DRK_TRACE;
+    drt.done = 0;
+    for (i = 0; i < DR_NSONGS * 4u; i++) {               /* each at its last note, short and long, followed and played */
+        int32_t wl, wr;
+        drt.song = (uint8_t)(i / 4u);
+        drt.len = i & 1u;
+        drt.demo = (i >> 1) & 1u;
+        drt.pos = drt.dpos = (uint8_t)(dr_trace_tune()->n - 1u);
+        dr_quiz_lines(a, b);
+        dr_mode_text(m);
+        wl = text_w(&AF_M, a) > text_w(&AF_S, b) ? text_w(&AF_M, a) : text_w(&AF_S, b);
+        wr = text_w(&AF_S, m) > text_w(&AF_S, DR_LEN_NAME[drt.len]) ? text_w(&AF_S, m) : text_w(&AF_S, DR_LEN_NAME[drt.len]);
+        bad += 6 + wl + 14 + 4 > 234 - wr - 12;
+        bad += text_w(&AF_S, DR_SONGS[drt.song].title) > 224;
+        bad += text_w(&AF_S, DR_SONGS[drt.song].who) > 224;
+    }
+    dr_kmode = mode;
+    drt.song = song0;
+    drt.len = len;
+    drt.pos = pos;
+    drt.dpos = 0;
+    drt.demo = demo;
+    drt.done = done;
+    return bad;
+}
+
 static uint32_t dr_text_check(void)
 {
     uint32_t k, i, bad = 0;
     char a[16], b[16];
+    bad += dr_trace_check();
     for (k = 0; k < DR_NCHAR; k++) {
         const dr_char_t *c = &DR_CAST[k];
         bad += text_w(&AF_M, c->name) > 150;
@@ -1857,6 +1929,7 @@ static void dr_leds(void)
     for (k = 0; k < NELEM(USED); k++)
         led_put(nb, panel.btn[USED[k]], 1);
     led_put(nl, panel.btn[B_PLAY], (dr_kmode == DRK_TRACE && drt.demo) || drb.on);   /* (the beat, or TRACE's demo) */
+    led_put(nl, panel.btn[B_SEQ], dr_kmode == DRK_TRACE && drt.len);   /* (TRACE's long songs) */
     led_put(nl, panel.btn[B_REC], drb.on ? beat_pos < seq_beat_samples() / 6u     /* REC: the beat, or the tap */
                                          : drb.tap_t && fm1_ms - drb.tap_t < 120u);
     led_put(nl, panel.btn[B_ARP], dra.on);
@@ -2337,8 +2410,7 @@ static int dr_frame(void)
             dr_kmode_set(DRK_SCRY);
             dr_say(DR_DRILL[drs.drill]);
         } else if ((pressed & (1u << panel.btn[bt])) && dr_kmode == DRK_TRACE) {   /* TRACE: the song */
-            dr_trace_start(drt.song + (i ? 1u : DR_NSONGS - 1u));
-            dr_say(DR_SONGS[drt.song].who);
+            dr_trace_turn(i ? 1 : -1);
         } else if (pressed & (1u << panel.btn[bt])) {
             song.octave += i ? (song.octave < 2 ? 1 : 0) : (song.octave > -2 ? -1 : 0);
             str_cpy(b, "OCT ", 5);
@@ -2447,7 +2519,9 @@ static int dr_frame(void)
         dr_tap();
     if (pressed & (1u << panel.btn[B_SEQ]))
         drb.seq_turned = 0;
-    if ((released & (1u << panel.btn[B_SEQ])) && !drb.seq_turned && dr_kmode != DRK_SCRY && dr_kmode != DRK_TRACE) {
+    if ((released & (1u << panel.btn[B_SEQ])) && !drb.seq_turned && dr_kmode == DRK_TRACE)
+        dr_trace_len();                                  /* SEQ in TRACE: short or long */
+    else if ((released & (1u << panel.btn[B_SEQ])) && !drb.seq_turned && dr_kmode != DRK_SCRY) {
         dr_beat_load((drb.beat + 1u) % DR_NCHAR);        /* SEQ: the next beat (heard at once if playing) */
         if (!drb.on)
             dr_beat_play(1);
@@ -2458,8 +2532,7 @@ static int dr_frame(void)
         drb.seq_turned = 1;
         s = 0;
     } else if ((s = fm1_enc_take(panel.enc[EN_SELECT]) * panel.dir[EN_SELECT]) != 0 && dr_kmode == DRK_TRACE) {
-        dr_trace_start(drt.song + (s > 0 ? 1u : DR_NSONGS - 1u));   /* SELECT in TRACE: the song */
-        dr_say(DR_SONGS[drt.song].who);
+        dr_trace_turn(s);                                /* SELECT in TRACE: the song */
     } else if (s) {                                      /* SELECT: the key, by fifths */
         char m[24] = "KEY: ";
         dr_fifth = (uint8_t)((dr_fifth + (s > 0 ? 1u : 11u)) % 12u);

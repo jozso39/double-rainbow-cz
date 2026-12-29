@@ -34,7 +34,7 @@ The installer backs up your FM-1 first. Using RemoteFM1 or m-flasher instead? Ta
 
 Every character has four knobs with names like GLOW, BITE and HOWL; hold EDIT and you see the real settings under
 them. SCL opens the codex, three pages a character. Each one has its own beat and its own arp. SCRY trains your ear,
-TRACE teaches 14 songs one lit key at a time, and chords show their names and Roman numerals as you play.
+TRACE teaches 17 songs, short or long, one lit key at a time, and chords show their names and Roman numerals as you play.
 
 Hold HOME and SAVE for 3 seconds and you're in the full Melodee firmware underneath, every engine and all.
 

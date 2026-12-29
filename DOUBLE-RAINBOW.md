@@ -257,7 +257,7 @@ The FM-1 starts in Double Rainbow every time it powers on.
 | SELECT | The key for WEAVE, CAST and SCRY, a fifth at a time. In TRACE: the song. |
 | PLAY | SOLO, WEAVE, CAST: the character's beat, on and off (below). SCRY: hear the question again. TRACE: hear the song (PLAY or any key stops it). |
 | GLO held | PRESETS jumps five characters a detent (twenty is a long way round one at a time). |
-| SEQ | The next beat (it starts if it was off). Held, with SELECT: the tempo, 4 BPM a detent. |
+| SEQ | The next beat (it starts if it was off). Held, with SELECT: the tempo, 4 BPM a detent. In TRACE: the song short or long (lit while long). |
 | REC | Tap the tempo: tap along and from the second tap the beat follows (the average of the last three gaps; a two second pause starts over). While a beat plays the header shows its tempo, with a dot that ticks on each beat (gold on the one), and REC blinks on the beat. |
 | EDIT held | The cards show what each knob really moves. |
 | SCL | The codex: the Keeper's ledger, the engine's story, then something to try (PRESETS turns the pages). SCL again closes it. |
@@ -312,7 +312,9 @@ blinks. The chip shows the streak and the best. SELECT moves NOTES and CHORDS to
 **TRACE.** The next key lights and the chip says its name and where you are ("NEXT  A", "NOTE 7 OF 37"). A wrong key
 changes nothing, so you go at your own pace. At the end it starts again from the top. PLAY plays the song with the keys
 lighting as it goes. The songs are written readably in `tools/gen_dr_songs.py` (the build checks they fit the keys);
-14 songs take about 1.3 KB.
+17 songs, each short and long, take about 4 KB. A new song shows its title, then who wrote it, then its title again,
+which stays. SEQ switches between the short version and the long one and starts the song again; the chip at the top
+right says which it is. It holds for every song until SEQ or power off.
 
 ## A kid's name (built)
 
@@ -427,8 +429,9 @@ a quiet GLASS PAD, Ants with a STRINGS bed. Every core costs voices, so keep the
 The melody of a current pop song is copyrighted on its own, separately from any recording. Shipping one in a public
 firmware could get the repository taken down. So there are two routes.
 
-**1. Public-domain tunes people will recognize.** We use the old melody, never a modern arrangement. Built (the
-opening phrase or two of each, to fit the keys at OCT 0):
+**1. Public-domain tunes people will recognize.** We use the old melody, never a modern arrangement. Built (short:
+the opening phrase or two; long: more of the piece, both fitted to the keys at OCT 0; `tools/gen_dr_songs.py` names the
+score each one comes from):
 
 - Korobeiniki (the Tetris theme, a Russian folk song)
 - Für Elise (Beethoven)
@@ -442,6 +445,8 @@ opening phrase or two of each, to fit the keys at OCT 0):
 - Eine kleine Nachtmusik and the Turkish March (Mozart)
 - Gymnopédie No. 1 (Satie; it sounds like lofi)
 - Habanera (Bizet, from Carmen)
+- Kočka leze dírou and Ovčáci, čtveráci (Czech folk songs)
+- The Moldau (Smetana, 1874; the river's theme)
 
 Still to add: Wellerman, Danse Macabre, Night on Bald Mountain, Funeral March of a Marionette (Hitchcock's TV theme),
 Mars from The Planets (check its US status first), Moonlight Sonata, Clair de lune, House of the Rising Sun.
