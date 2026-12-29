@@ -23,14 +23,29 @@ LINE_MAX = 39                            # dr.c dr_tx's buffer, less the 0
 
 
 @lru_cache(None)
+def extra_songs():
+    """TRACE songs of one's own, kept outside the repository: DR_SONGS_EXTRA=FILE.py in the environment, its
+    EXTRA = [(place in the list, (title, who) for the language, a song as in gen_dr_songs.py SONGS)]"""
+    path = os.environ.get("DR_SONGS_EXTRA")
+    return load("dr_songs_extra", path).EXTRA if path else []
+
+
+def load(name, path):
+    spec = importlib.util.spec_from_file_location(name, path)
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
+
+
+@lru_cache(None)
 def lang():
     """the language's module, None for English"""
     ll = os.environ.get("DR_LANG")
     if not ll:
         return None
-    spec = importlib.util.spec_from_file_location("dr_lang_" + ll, ROOT / "tools" / "lang" / (ll + ".py"))
-    m = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(m)
+    m = load("dr_lang_" + ll, ROOT / "tools" / "lang" / (ll + ".py"))
+    for place, titles, _ in extra_songs():
+        m.SONGS.insert(place, titles)
     return m
 
 

@@ -8,6 +8,7 @@ copyright: the old melody, never a modern arrangement), a tempo (quarter notes a
 smaller unit at a faster tempo (HUMORESQUE: 1/32; TOREADOR: 1/12 of a quarter, for its triplets). Every song is here
 twice: SHORT, its opening, and LONG, more of the piece (SEQ in TRACE changes over). A LONG that begins with "+" goes
 on where SHORT ends; else it is written whole. Above each song: the score LONG was taken from.
+Songs of one's own stay outside the repository: DR_SONGS_EXTRA (gen_dr_lang.py extra_songs).
 The order is the order on the FM-1: easy ones people know first.
 Every note must lie on the FM-1's keys at OCT 0, F3 .. G5 (MIDI 53 .. 79): the build stops if not.
 Stored as two bytes a note (MIDI note, 0 a rest; length in eighths). A song written mostly in flats has its notes named
@@ -202,6 +203,8 @@ def tune(title, text):
 
 
 def main():
+    for place, _, song in gen_dr_lang.extra_songs():
+        SONGS.insert(place, song)
     if gen_dr_lang.lang():
         named = gen_dr_lang.lang().SONGS
         if len(named) != len(SONGS):
