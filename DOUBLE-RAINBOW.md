@@ -312,7 +312,7 @@ blinks. The chip shows the streak and the best. SELECT moves NOTES and CHORDS to
 **TRACE.** The next key lights and the chip says its name and where you are ("NEXT  A", "NOTE 7 OF 37"). A wrong key
 changes nothing, so you go at your own pace. At the end it starts again from the top. PLAY plays the song with the keys
 lighting as it goes. The songs are written readably in `tools/gen_dr_songs.py` (the build checks they fit the keys);
-21 songs, each short and long, take about 5.3 KB. A new song shows its title, then who wrote it, then its title again,
+21 songs, each short and long, take about 5.5 KB. A new song shows its title, then who wrote it, then its title again,
 which stays. SEQ switches between the short version and the long one and starts the song again; the chip at the top
 right says which it is. It holds for every song until SEQ or power off.
 

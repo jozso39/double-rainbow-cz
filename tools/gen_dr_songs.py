@@ -38,8 +38,8 @@ SONGS = [
      "D4/2 C4/2 C4/2 D4/2 E4/2 D4/3 C4/1 C4/4",
      "+ D4/2 D4/2 E4/2 C4/2 D4/2 E4/1 F4/1 E4/2 C4/2 D4/2 E4/1 F4/1 E4/2 D4/2 C4/2 D4/2 G3/2 E4/4 E4/2 F4/2 G4/2 "
      "G4/2 F4/2 E4/2 D4/2 C4/2 C4/2 D4/2 E4/2 D4/3 C4/1 C4/4"),
-    # Jack Campin's Nine-Note Tunebook and musicaviva.com, the same tune; its notes agree with Wikipedia's score. The
-    # chorus, the verse, the chorus
+    # Jack Campin's Nine-Note Tunebook and musicaviva.com, the same tune in 4/4 (Wikipedia's score has these notes in
+    # 3/4). The chorus, the verse, the chorus
     ("LA CUCARACHA", "Mexican folk song", 144,
      "C4/1 C4/1 C4/1 F4/3 A4/1 r/1 C4/1 C4/1 C4/1 F4/3 A4/1 r/4 r/1 F4/2 F4/1 E4/1 E4/1 D4/1 D4/1 C4/4 r/1 C4/1 C4/1 "
      "C4/1 E4/3 G4/1 r/1 C4/1 C4/1 C4/1 E4/3 G4/1 r/4 r/1 C5/2 D5/1 C5/1 Bb4/1 A4/1 G4/1 F4/4",
@@ -134,12 +134,13 @@ SONGS = [
      "D5/2 E5/3 F5/1 E5/2 D5/4 B4/2 G4/3 A4/1 B4/2 C5/3 B4/1 A4/2 G#4/3 F#4/1 G#4/2 A4/6",
      "+ r/6 G5/6 G5/3 F#5/1 E5/2 D5/4 B4/2 G4/3 A4/1 B4/2 C5/4 A4/2 A4/3 G#4/1 A4/2 B4/4 G#4/2 E4/4 r/2 G5/6 G5/3 "
      "F5/1 E5/2 D5/4 B4/2 G4/3 A4/1 B4/2 C5/3 B4/1 A4/2 G#4/3 F#4/1 G#4/2 A4/6 A4/4"),
-    # Mutopia (the first waltz), from C to G: the melody and the answers above it
+    # Mutopia's easy piano version of the first waltz, from C to G: the melody and the answers above it, those as
+    # short as in Wikipedia's score
     ("THE BLUE DANUBE", "Strauss, 1867", 168,
-     "G3/2 G3/2 B3/2 D4/2 D4/4 D5/2 D5/4 B4/2 B4/4 G3/2 G3/2 B3/2 D4/2 D4/4 D5/2 D5/4 C5/2 C5/4 F#3/2 F#3/2 A3/2 "
-     "E4/2 E4/4 E5/2 E5/4 C5/2 C5/4 F#3/2 F#3/2 A3/2 E4/2 E4/4 E5/2 E5/4 B4/2 B4/4",
-     "+ G3/2 G3/2 B3/2 D4/2 G4/4 G5/2 G5/4 D5/2 D5/4 G3/2 G3/2 B3/2 D4/2 G4/4 G5/2 G5/4 E5/2 E5/4 A3/2 A3/2 C4/2 "
-     "E4/2 E4/8 C#4/2 D4/2 B4/8 G4/2 B3/2 B3/4 A3/2 E4/4 D4/2 G3/3 G4/1 G4/2 G4/4"),
+     "G3/2 G3/2 B3/2 D4/2 D4/4 D5/2 D5/2 r/2 B4/2 B4/2 r/2 G3/2 G3/2 B3/2 D4/2 D4/4 D5/2 D5/2 r/2 C5/2 C5/2 r/2 "
+     "F#3/2 F#3/2 A3/2 E4/2 E4/4 E5/2 E5/2 r/2 C5/2 C5/2 r/2 F#3/2 F#3/2 A3/2 E4/2 E4/4 E5/2 E5/2 r/2 B4/2 B4/2",
+     "+ r/2 G3/2 G3/2 B3/2 D4/2 G4/4 G5/2 G5/2 r/2 D5/2 D5/2 r/2 G3/2 G3/2 B3/2 D4/2 G4/4 G5/2 G5/2 r/2 E5/2 E5/2 "
+     "r/2 A3/2 A3/2 C4/2 E4/2 E4/8 C#4/2 D4/2 B4/8 G4/2 B3/2 B3/4 A3/2 E4/4 D4/2 G3/3 G4/1 G4/2 G4/4"),
     # flutetunes.com's flute part, from E minor to A minor: the theme, bars 10 to 17, the higher one, bars 26 to 33,
     # and the first again
     ("NEW WORLD, FINALE", "Dvorak, 1893", 456,
