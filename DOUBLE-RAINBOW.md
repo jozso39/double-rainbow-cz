@@ -312,7 +312,7 @@ blinks. The chip shows the streak and the best. SELECT moves NOTES and CHORDS to
 **TRACE.** The next key lights and the chip says its name and where you are ("NEXT  A", "NOTE 7 OF 37"). A wrong key
 changes nothing, so you go at your own pace. At the end it starts again from the top. PLAY plays the song with the keys
 lighting as it goes. The songs are written readably in `tools/gen_dr_songs.py` (the build checks they fit the keys);
-17 songs, each short and long, take about 4 KB. A new song shows its title, then who wrote it, then its title again,
+21 songs, each short and long, take about 5.3 KB. A new song shows its title, then who wrote it, then its title again,
 which stays. SEQ switches between the short version and the long one and starts the song again; the chip at the top
 right says which it is. It holds for every song until SEQ or power off.
 
@@ -434,19 +434,21 @@ the opening phrase or two; long: more of the piece, both fitted to the keys at O
 score each one comes from):
 
 - Korobeiniki (the Tetris theme, a Russian folk song)
-- Für Elise (Beethoven)
+- Für Elise and Ode to Joy (Beethoven)
 - In the Hall of the Mountain King and Morning Mood (Grieg)
-- Toccata in D minor (attributed to Bach)
-- Dies Irae (a medieval chant that film composers use for doom)
 - Greensleeves (English, 1500s)
 - Carol of the Bells (Leontovych, 1914; the melody, not the later English lyrics)
-- Ode to Joy (Beethoven)
-- Canon in D (Pachelbel)
 - Eine kleine Nachtmusik and the Turkish March (Mozart)
-- Gymnopédie No. 1 (Satie; it sounds like lofi)
-- Habanera (Bizet, from Carmen)
 - Kočka leze dírou and Ovčáci, čtveráci (Czech folk songs)
-- The Moldau (Smetana, 1874; the river's theme)
+- The Moldau (the river's theme) and the opening chorus of The Bartered Bride (Smetana)
+- The Largo and the finale of the New World Symphony, and the Humoresque (Dvořák)
+- Kde domov můj (Škroup; the Czech anthem)
+- The Blue Danube (Johann Strauss II)
+- Toreador (Bizet, from Carmen)
+- Entry of the Gladiators (Fučík; the circus march)
+- La Cucaracha (a Mexican folk song)
+
+Taken out again: the Toccata in D minor, Dies Irae, the Canon in D, Gymnopédie No. 1 and the Habanera.
 
 Still to add: Wellerman, Danse Macabre, Night on Bald Mountain, Funeral March of a Marionette (Hitchcock's TV theme),
 Mars from The Planets (check its US status first), Moonlight Sonata, Clair de lune, House of the Rising Sun.

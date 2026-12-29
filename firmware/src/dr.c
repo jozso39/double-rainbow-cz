@@ -1382,7 +1382,7 @@ static void dr_trace_poll(void)
         if (sg->nd[2u * drt.dpos])
             dr_play(sg->nd[2u * drt.dpos], 0, len * 9u / 10u);
         drt.dpos++;
-        drt.dnext = fm1_ms + len;
+        drt.dnext += len;                                /* (from when it was due: the beat never drifts) */
         drm.dirty |= DR_D_NOTE;
     }
 }

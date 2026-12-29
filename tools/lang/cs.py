@@ -242,15 +242,16 @@ BEATS = {"VELVET": "SAMET", "GLASS": "SKLO", "STORM": "BOUŘKA", "JITTERS": "TR�
          "MIDNIGHT": "PŮLNOC", "CIRCUIT": "OBVOD", "SHUFFLE": "SHUFFLE"}
 
 # TRACE's songs, in gen_dr_songs.py's order: the title, who and when
-SONGS = [("KOROBEJNIKI", "Lidová (hudba z Tetrisu)"), ("PRO ELIŠKU", "Beethoven, 1810"),
-         ("VE SLUJI KRÁLE HOR", "Grieg, 1875"), ("TOCCATA A FUGA", "Bach (?), asi 1704"),
-         ("DIES IRAE", "Chorál, 13. století"), ("GREENSLEEVES", "Anglická, 16. století"),
-         ("CAROL OF THE BELLS", "Leontovyč, 1914"), ("ÓDA NA RADOST", "Beethoven, 1824"),
-         ("KÁNON D DUR", "Pachelbel, asi 1680"), ("MALÁ NOČNÍ HUDBA", "Mozart, 1787"),
-         ("TURECKÝ POCHOD", "Mozart, 1783"), ("JITRO", "Grieg, 1875"),
-         ("GYMNOPÉDIE Č. 1", "Satie, 1888"), ("HABANERA", "Bizet, 1875"),
-         ("KOČKA LEZE DÍROU", "Česká lidová"), ("OVČÁCI, ČTVERÁCI", "Česká lidová"),
-         ("VLTAVA", "Smetana, 1874")]
+SONGS = [("KOČKA LEZE DÍROU", "Česká lidová"), ("OVČÁCI, ČTVERÁCI", "Česká lidová"),
+         ("ÓDA NA RADOST", "Beethoven, 1824"), ("LA CUCARACHA", "Mexická lidová"),
+         ("KOROBEJNIKI", "Lidová (hudba z Tetrisu)"), ("PROČ BYCHOM SE NETĚŠILI", "Smetana, 1866"),
+         ("KDE DOMOV MŮJ", "Škroup, 1834"), ("VLTAVA", "Smetana, 1874"),
+         ("NOVOSVĚTSKÁ, LARGO", "Dvořák, 1893"), ("HUMORESKA", "Dvořák, 1894"),
+         ("VE SLUJI KRÁLE HOR", "Grieg, 1875"), ("JITRO", "Grieg, 1875"),
+         ("CAROL OF THE BELLS", "Leontovyč, 1914"), ("GREENSLEEVES", "Anglická, 16. století"),
+         ("NA KRÁSNÉM MODRÉM DUNAJI", "Johann Strauss ml., 1867"), ("NOVOSVĚTSKÁ, FINÁLE", "Dvořák, 1893"),
+         ("TOREADOR", "Bizet, 1875"), ("MALÁ NOČNÍ HUDBA", "Mozart, 1787"), ("TURECKÝ POCHOD", "Mozart, 1783"),
+         ("PRO ELIŠKU", "Beethoven, 1810"), ("VJEZD GLADIÁTORŮ", "Fučík, 1897")]
 
 # the arp's guide (ENV): what each setting does, in dr.c DRA_GUIDE's order (nine lines a group)
 GUIDE = [
