@@ -125,6 +125,12 @@ static void dr_splash(void)
     lcd_sync();
 }
 
+static uint32_t dr_splash_ms(void)           /* how long it stays once all is ready (main.c): a kept name long enough to read */
+{
+    char name[DR_NAME_MAX + 1];
+    return dr_name_load(name) ? 2000u : 400u;
+}
+
 /* ------------------------------------------------------------------ the cast --- */
 /* A character is an engine and a sound, four named knobs (macros) that each move up to three real settings,
  * a name, the engine's tag and a line of personality. A knob runs 0..100; each of its routes maps that linearly

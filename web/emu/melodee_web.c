@@ -224,7 +224,7 @@ static void web_power_on(void)
     glo_restore();                                         /* main.c: CLK TUNE MIDI ROUT as last used, */
     project_boot();                                        /* then the BOOT project or the template */
     dr_boot();                                             /* main.c: Double Rainbow from power-on (dr.c) */
-    web_boot_ms = fm1_ms + 430u;                           /* main.c: 30 + 400 ms before the first frame */
+    web_boot_ms = fm1_ms + 30u + dr_splash_ms();           /* main.c: the startup screen before the first frame */
     web_booted = 1;
 }
 

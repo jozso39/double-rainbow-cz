@@ -249,7 +249,7 @@ SONGS = [("KOČKA LEZE DÍROU", "Česká lidová"), ("OVČÁCI, ČTVERÁCI", "Č
          ("NOVOSVĚTSKÁ, LARGO", "Dvořák, 1893"), ("HUMORESKA", "Dvořák, 1894"),
          ("VE SLUJI KRÁLE HOR", "Grieg, 1875"), ("JITRO", "Grieg, 1875"),
          ("CAROL OF THE BELLS", "Leontovyč, 1914"), ("GREENSLEEVES", "Anglická, 16. století"),
-         ("NA KRÁSNÉM MODRÉM DUNAJI", "Johann Strauss ml., 1867"), ("NOVOSVĚTSKÁ, FINÁLE", "Dvořák, 1893"),
+         ("NA KRÁSNÉM MODRÉM DUNAJI", "Johann Strauss ml., 1867"),
          ("TOREADOR", "Bizet, 1875"), ("MALÁ NOČNÍ HUDBA", "Mozart, 1787"), ("TURECKÝ POCHOD", "Mozart, 1783"),
          ("PRO ELIŠKU", "Beethoven, 1810"), ("VJEZD GLADIÁTORŮ", "Fučík, 1897")]
 

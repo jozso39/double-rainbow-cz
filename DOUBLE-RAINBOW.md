@@ -312,14 +312,15 @@ blinks. The chip shows the streak and the best. SELECT moves NOTES and CHORDS to
 **TRACE.** The next key lights and the chip says its name and where you are ("NEXT  A", "NOTE 7 OF 37"). A wrong key
 changes nothing, so you go at your own pace. At the end it starts again from the top. PLAY plays the song with the keys
 lighting as it goes. The songs are written readably in `tools/gen_dr_songs.py` (the build checks they fit the keys);
-21 songs, each short and long, take about 5.5 KB. A new song shows its title, then who wrote it, then its title again,
+20 songs, each short and long, take about 4.7 KB. A new song shows its title, then who wrote it, then its title again,
 which stays. SEQ switches between the short version and the long one and starts the song again; the chip at the top
 right says which it is. It holds for every song until SEQ or power off.
 
 ## A kid's name (built)
 
 The startup screen can say hello to a kid by name: HELLO, and the name in big letters over the bows (the line on
-the character screen says it too). Two ways to set it, both in Rainbow mode as well:
+the character screen says it too). With a name it stays 2 seconds, without one 0.4. Two ways to set it, both in
+Rainbow mode as well:
 
 - **On the FM-1:** HOME held, then ALGORITHM opens YOUR NAME. PRESETS picks a letter (a space, then A to Z),
   ALGORITHM the next of ten places, SAVE keeps it, HOME leaves it as it was. The beat stops while it is open
@@ -441,14 +442,15 @@ score each one comes from):
 - Eine kleine Nachtmusik and the Turkish March (Mozart)
 - Kočka leze dírou and Ovčáci, čtveráci (Czech folk songs)
 - The Moldau (the river's theme) and the opening chorus of The Bartered Bride (Smetana)
-- The Largo and the finale of the New World Symphony, and the Humoresque (Dvořák)
+- The Largo of the New World Symphony and the Humoresque (Dvořák)
 - Kde domov můj (Škroup; the Czech anthem)
 - The Blue Danube (Johann Strauss II)
 - Toreador (Bizet, from Carmen)
 - Entry of the Gladiators (Fučík; the circus march)
 - La Cucaracha (a Mexican folk song)
 
-Taken out again: the Toccata in D minor, Dies Irae, the Canon in D, Gymnopédie No. 1 and the Habanera.
+Taken out again: the Toccata in D minor, Dies Irae, the Canon in D, Gymnopédie No. 1, the Habanera and
+the New World Symphony's finale.
 
 Still to add: Wellerman, Danse Macabre, Night on Bald Mountain, Funeral March of a Marionette (Hitchcock's TV theme),
 Mars from The Planets (check its US status first), Moonlight Sonata, Clair de lune, House of the Rising Sun.

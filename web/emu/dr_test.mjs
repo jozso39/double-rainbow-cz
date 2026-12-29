@@ -530,6 +530,24 @@ function trace() {
   const named = splashTop(e2);
   const kept = [0, 1, 2].map((i) => String.fromCharCode(e2.web_dr_name(i))).join("");
   check(`after a power-off: still ${kept}, and the startup screen says hello (${named} gold px in the sky)`, kept === "JOD" && named > 150);
+  const stays = async (nor, during) => {                                              // ms the startup screen stays
+    const e = (await WebAssembly.instantiate(bytes, {})).instance.exports; e._initialize();
+    if (nor) new Uint8Array(e.memory.buffer, e.web_nor(), e.web_nor_size()).set(new Uint8Array(mem.buffer, ex.web_nor(), ex.web_nor_size()));
+    else e.web_nor_erase();
+    e.web_master(1023); e.web_boot();
+    const step = () => { e.web_render(441); return new Uint16Array(e.memory.buffer, e.web_screen(), 240 * 240); };
+    const sum = (s) => s.reduce((a, v) => (a * 31 + v) >>> 0, 0);
+    let ms = 10;
+    for (const at = sum(step()); sum(step()) === at && ms < 9000; ms += 10) if (during) during(e, ms);
+    e.web_keys(0); e.web_buttons(0);
+    for (let k = 0; k < 50; k++) step();
+    return { ms, e };
+  };
+  const plain = await stays(false), hello = await stays(true);
+  check(`the startup screen stays ${hello.ms} ms with a name, ${plain.ms} ms without`, hello.ms >= 2000 && hello.ms < 2200 && plain.ms > 300 && plain.ms < 600);
+  const hurried = await stays(true, (e, ms) => { e.web_keys(ms % 200 < 100 ? 1 << 7 : 0); e.web_buttons(ms > 500 && ms < 600 ? 1 << B.PLAY : 0); });
+  check(`keys and PLAY during it: it stays ${hurried.ms} ms all the same, and Double Rainbow starts`, hurried.ms === hello.ms &&
+        hurried.e.web_dr_on() === 1 && hurried.e.web_dr_char() === 0 && hurried.e.web_lit_keys() === 0);
   ex.web_buttons(1 << B.HOME); render(100); turn(EN.ALGO, 1); ex.web_buttons(0); render(200);
   turn(EN.PRESETS, -1); tap(B.HOME); render(300);                                     // HOME: left as it was
   check("HOME leaves YOUR NAME as it was", ex.web_dr_name_on() === 0 && ex.web_dr_name(0) === 74);

@@ -187,7 +187,8 @@ static void fm1_main(void)
     glo_restore();                            /* CLK TUNE MIDI ROUT as last used, */
     project_boot();                           /* then the BOOT project or the template (theirs win) */
     dr_boot();                                /* Double Rainbow from power-on (dr.c) */
-    fm1_delay_ms(400);
+    fm1_wdt_feed();                           /* (8 s from here) */
+    fm1_delay_ms(dr_splash_ms());
     lcd_fill(0, 0, 240, 240, T_BG);
 
     for (;;) {

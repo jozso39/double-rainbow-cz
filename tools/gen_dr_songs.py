@@ -22,16 +22,14 @@ import gen_dr_lang   # noqa: E402
 LO, HI = 53, 79
 LEN = 96                                                      # the longest note
 SONGS = [
-    # noticky.net; the second verse
+    # noticky.net; the whole verse, SHORT its first line
     ("KOCKA LEZE DIROU", "Czech folk song", 112,
-     "C4/1 D4/1 E4/1 F4/1 G4/2 G4/2 A4/2 A4/2 G4/4 A4/2 A4/2 G4/4 F4/1 F4/1 F4/1 F4/1 E4/2 E4/2 D4/2 D4/2 G4/4 F4/1 "
-     "F4/1 F4/1 F4/1 E4/2 E4/2 D4/2 D4/2 C4/4",
-     "+ C4/1 D4/1 E4/1 F4/1 G4/2 G4/2 A4/2 A4/2 G4/4 A4/2 A4/2 G4/4 F4/1 F4/1 F4/1 F4/1 E4/2 E4/2 D4/2 D4/2 G4/4 "
-     "F4/1 F4/1 F4/1 F4/1 E4/2 E4/2 D4/2 D4/2 C4/4"),
-    # klimes.mysteria.cz and prodeticokoliv.cz, the same notes; the second verse
+     "C4/1 D4/1 E4/1 F4/1 G4/2 G4/2 A4/2 A4/2 G4/4 A4/2 A4/2 G4/4",
+     "+ F4/1 F4/1 F4/1 F4/1 E4/2 E4/2 D4/2 D4/2 G4/4 F4/1 F4/1 F4/1 F4/1 E4/2 E4/2 D4/2 D4/2 C4/4"),
+    # klimes.mysteria.cz and prodeticokoliv.cz, the same notes; the whole verse, SHORT its first line
     ("OVCACI, CTVERACI", "Czech folk song", 100,
-     "C4/2 E4/2 G4/4 C4/2 E4/2 G4/4 E4/1 E4/1 D4/1 E4/1 F4/2 D4/2 E4/1 E4/1 D4/1 E4/1 F4/2 D4/2 E4/2 D4/2 C4/4",
-     "+ C4/2 E4/2 G4/4 C4/2 E4/2 G4/4 E4/1 E4/1 D4/1 E4/1 F4/2 D4/2 E4/1 E4/1 D4/1 E4/1 F4/2 D4/2 E4/2 D4/2 C4/4"),
+     "C4/2 E4/2 G4/4 C4/2 E4/2 G4/4",
+     "+ E4/1 E4/1 D4/1 E4/1 F4/2 D4/2 E4/1 E4/1 D4/1 E4/1 F4/2 D4/2 E4/2 D4/2 C4/4"),
     # Wikipedia, from G to C: the middle line, and the first again
     ("ODE TO JOY", "Beethoven, 1824", 120,
      "E4/2 E4/2 F4/2 G4/2 G4/2 F4/2 E4/2 D4/2 C4/2 C4/2 D4/2 E4/2 E4/3 D4/1 D4/4 E4/2 E4/2 F4/2 G4/2 G4/2 F4/2 E4/2 "
@@ -39,32 +37,24 @@ SONGS = [
      "+ D4/2 D4/2 E4/2 C4/2 D4/2 E4/1 F4/1 E4/2 C4/2 D4/2 E4/1 F4/1 E4/2 D4/2 C4/2 D4/2 G3/2 E4/4 E4/2 F4/2 G4/2 "
      "G4/2 F4/2 E4/2 D4/2 C4/2 C4/2 D4/2 E4/2 D4/3 C4/1 C4/4"),
     # Jack Campin's Nine-Note Tunebook and musicaviva.com, the same tune in 4/4 (Wikipedia's score has these notes in
-    # 3/4). The chorus, the verse, the chorus
+    # 3/4). The chorus and the verse
     ("LA CUCARACHA", "Mexican folk song", 144,
      "C4/1 C4/1 C4/1 F4/3 A4/1 r/1 C4/1 C4/1 C4/1 F4/3 A4/1 r/4 r/1 F4/2 F4/1 E4/1 E4/1 D4/1 D4/1 C4/4 r/1 C4/1 C4/1 "
      "C4/1 E4/3 G4/1 r/1 C4/1 C4/1 C4/1 E4/3 G4/1 r/4 r/1 C5/2 D5/1 C5/1 Bb4/1 A4/1 G4/1 F4/4",
      "+ r/4 r/1 C4/2 C4/1 F4/1 F4/1 A4/1 A4/1 C5/3 A4/3 r/2 r/1 C5/2 D5/1 C5/1 Bb4/1 A4/1 C5/1 Bb4/2 G4/2 r/4 r/1 "
-     "C4/2 C4/1 E4/1 E4/1 G4/1 G4/1 Bb4/3 G4/3 r/2 r/1 C5/2 D5/1 C5/1 Bb4/1 A4/1 G4/1 F4/4 r/1 C4/1 C4/1 C4/1 F4/3 "
-     "A4/1 r/1 C4/1 C4/1 C4/1 F4/3 A4/1 r/4 r/1 F4/2 F4/1 E4/1 E4/1 D4/1 D4/1 C4/4 r/1 C4/1 C4/1 C4/1 E4/3 G4/1 r/1 "
-     "C4/1 C4/1 C4/1 E4/3 G4/1 r/4 r/1 C5/2 D5/1 C5/1 Bb4/1 A4/1 G4/1 F4/4"),
-    # Wikipedia's score of the folk song: its second half twice. The slow part in the game is the game's own, so it
+     "C4/2 C4/1 E4/1 E4/1 G4/1 G4/1 Bb4/3 G4/3 r/2 r/1 C5/2 D5/1 C5/1 Bb4/1 A4/1 G4/1 F4/4"),
+    # Wikipedia's score of the folk song, SHORT its first half. The slow part in the game is the game's own, so it
     # stays out
     ("KOROBEINIKI", "Folk song (the Tetris theme)", 144,
-     "E4/2 B3/1 C4/1 D4/2 C4/1 B3/1 A3/2 A3/1 C4/1 E4/2 D4/1 C4/1 B3/3 C4/1 D4/2 E4/2 C4/2 A3/2 A3/4 D4/3 F4/1 A4/2 "
-     "G4/1 F4/1 E4/3 C4/1 E4/2 D4/1 C4/1 B3/2 B3/1 C4/1 D4/2 E4/2 C4/2 A3/2 A3/4",
+     "E4/2 B3/1 C4/1 D4/2 C4/1 B3/1 A3/2 A3/1 C4/1 E4/2 D4/1 C4/1 B3/3 C4/1 D4/2 E4/2 C4/2 A3/2 A3/4",
      "+ D4/3 F4/1 A4/2 G4/1 F4/1 E4/3 C4/1 E4/2 D4/1 C4/1 B3/2 B3/1 C4/1 D4/2 E4/2 C4/2 A3/2 A3/4"),
-    # the soprano of the Kytlice choir's score of the opening chorus: the first part, the second twice, the third, and
-    # the first again
+    # the soprano of the Kytlice choir's score of the opening chorus: its three parts, once each
     ("THE BARTERED BRIDE", "Smetana, 1866", 240,
      "G4/4 A4/4 B4/6 C5/2 B4/2 A4/2 A4/2 B4/2 A4/2 G4/2 G4/2 A4/2 B4/4 C5/4 D5/6 E5/2 D5/2 C5/2 C5/2 D5/2 C5/2 B4/2 "
      "B4/2 D5/2 G5/4 F#5/4 F#5/6 E5/2 E5/2 D5/2 D5/3 E5/1 D5/2 C5/2 C5/4 D5/4 C5/4 C5/6 B4/2 B4/2 A4/2 A4/4 E5/2 "
      "D5/2 D5/4 D5/4 C5/4 C5/6 B4/2 B4/2 A4/2 A4/3 B4/1 A4/2 G4/2 G4/4",
-     "+ E5/4 E5/4 E5/4 E5/4 F5/2 E5/2 E5/2 D5/2 D5/4 D5/4 E5/4 E5/4 E5/4 E5/4 D5/2 C5/2 C5/2 B4/2 B4/4 B4/4 E5/4 "
-     "E5/4 E5/4 E5/4 F5/2 E5/2 E5/2 D5/2 D5/4 D5/4 E5/4 E5/4 E5/4 E5/4 D5/2 C5/2 C5/2 B4/2 B4/4 B4/4 C5/4 C5/4 C5/4 "
-     "B4/4 B4/2 A4/2 A4/2 E5/2 E5/2 D5/2 D5/4 C5/4 C5/4 C5/4 B4/4 B4/2 A4/2 A4/2 B4/2 A4/2 G4/2 G4/4 G4/4 A4/4 B4/6 "
-     "C5/2 B4/2 A4/2 A4/2 B4/2 A4/2 G4/2 G4/2 A4/2 B4/4 C5/4 D5/6 E5/2 D5/2 C5/2 C5/2 D5/2 C5/2 B4/2 B4/2 D5/2 G5/4 "
-     "F#5/4 F#5/6 E5/2 E5/2 D5/2 D5/3 E5/1 D5/2 C5/2 C5/4 D5/4 C5/4 C5/6 B4/2 B4/2 A4/2 A4/4 E5/2 D5/2 D5/4 D5/4 "
-     "C5/4 C5/6 B4/2 B4/2 A4/2 A4/3 B4/1 A4/2 G4/2 G4/4"),
+     "+ E5/4 E5/4 E5/4 E5/4 F5/2 E5/2 E5/2 D5/2 D5/4 D5/4 E5/4 E5/4 E5/4 E5/4 D5/2 C5/2 C5/2 B4/2 B4/4 B4/4 C5/4 "
+     "C5/4 C5/4 B4/4 B4/2 A4/2 A4/2 E5/2 E5/2 D5/2 D5/4 C5/4 C5/4 C5/4 B4/4 B4/2 A4/2 A4/2 B4/2 A4/2 G4/2 G4/4"),
     # Wikimedia Commons' copy of the notes in the Czech law on state symbols, from E to C
     ("KDE DOMOV MUJ", "Skroup, 1834", 176,
      "G4/8 A4/2 G4/2 D4/4 F4/8 E4/2 D4/2 C4/8 r/4 C4/2 C4/2 C4/3 F4/1 F4/8 G4/2 A4/2 G4/2 E4/2 C4/4 r/4 C4/2 C4/2 "
@@ -72,23 +62,24 @@ SONGS = [
      "G4/2 F4/2 E4/8",
      "+ r/4 E4/2 E4/2 E4/6 E4/2 E4/4 F#4/2 G#4/2 G#4/2 A4/2 A4/4 r/4 A4/2 A4/2 A4/2 G4/2 G4/8 F4/2 G4/2 E4/4 C5/8 "
      "B4/2 A4/2 A4/4 G4/8 D4/2 E4/2 C4/8"),
-    # flutetunes.com (its first eight bars agree with Wikipedia's score), from E minor to A minor: the whole
-    # theme
+    # flutetunes.com (its first eight bars agree with Wikipedia's score), from E minor to A minor: the theme once, the
+    # middle, and the theme again as the score changes it there (G sharp, here C sharp); without that return it would
+    # stop on the fifth
     ("THE MOLDAU", "Smetana, 1874", 114,
      "E4/1 A4/2 B4/1 C5/2 D5/1 E5/2 E5/1 E5/3 F5/3 F5/3 E5/5 E5/1 D5/3 D5/2 D5/1 C5/2 D5/1 C5/2 C5/1 B4/3 B4/2 B4/1 "
      "A4/3",
-     "+ r/2 E4/1 A4/2 B4/1 C5/2 D5/1 E5/2 E5/1 E5/3 F5/3 F5/3 E5/5 E5/1 D5/3 D5/2 D5/1 C5/2 D5/1 C5/2 C5/1 B4/3 B4/2 "
-     "B4/1 A4/3 r/2 C4/1 F4/2 G4/1 A4/2 B4/1 C5/2 D5/1 E5/2 F5/1 G5/3 D5/2 F5/1 E5/4 r/1 A3/1 D4/2 E4/1 F4/2 G4/1 "
-     "A4/2 B4/1 C5/2 D5/1 E5/3 B4/2 D5/1 C5/5 C5/1 C5/3 A4/2 C5/1 E5/3 B4/2 B4/1 B4/3 A4/2 C5/1 E5/3 B4/2 B4/1 E5/3 "
-     "B4/2 B4/1 E5/5 E4/1 A4/2 B4/1 C#5/2 D5/1 E5/2 E5/1 E5/3 F5/3 F5/3 E5/5 E5/1 D5/3 D5/2 D5/1 C5/2 D5/1 C5/3 B4/3 "
-     "B4/2 B4/1 A4/6"),
-    # flutetunes.com's flute part (the English horn's theme), from D flat to C, without its closing arpeggio
+     "+ r/2 C4/1 F4/2 G4/1 A4/2 B4/1 C5/2 D5/1 E5/2 F5/1 G5/3 D5/2 F5/1 E5/4 r/1 A3/1 D4/2 E4/1 F4/2 G4/1 A4/2 B4/1 "
+     "C5/2 D5/1 E5/3 B4/2 D5/1 C5/5 C5/1 C5/3 A4/2 C5/1 E5/3 B4/2 B4/1 B4/3 A4/2 C5/1 E5/3 B4/2 B4/1 E5/3 B4/2 B4/1 "
+     "E5/5 E4/1 A4/2 B4/1 C#5/2 D5/1 E5/2 E5/1 E5/3 F5/3 F5/3 E5/5 E5/1 D5/3 D5/2 D5/1 C5/2 D5/1 C5/3 B4/3 B4/2 B4/1 "
+     "A4/6"),
+    # flutetunes.com's flute part (the English horn's theme), from D flat to C; its bars 5 and 6 once, no closing
+    # arpeggio. A violin lesson's ABC of it agrees
     ("NEW WORLD, LARGO", "Dvorak, 1893", 104,
      "E4/3 G4/1 G4/4 E4/3 D4/1 C4/4 D4/3 E4/1 G4/3 E4/1 D4/8 E4/3 G4/1 G4/4 E4/3 D4/1 C4/4 D4/2 E4/2 D4/3 C4/1 C4/8",
-     "+ A4/3 C5/1 C5/4 B4/2 G4/2 A4/4 A4/2 C5/2 B4/2 G4/2 A4/8 A4/3 C5/1 C5/4 B4/2 G4/2 A4/4 A4/2 C5/2 B4/2 G4/2 "
-     "A4/8 E4/3 G4/1 G4/4 E4/3 D4/1 C4/4 D4/3 E4/1 G4/3 E4/1 D4/8 E4/3 G4/1 G4/4 C5/3 D5/1 E5/4 D5/3 C5/1 D5/2 A4/2 "
-     "C5/8 D5/3 C5/1 D5/2 A4/2 C5/8 D5/6 C5/2 D5/4 A4/4 C5/16"),
-    # flutetunes.com's flute part, bars 1 to 24, from G to C, its rests as written, without the grace notes and trills
+     "+ A4/3 C5/1 C5/4 B4/2 G4/2 A4/4 A4/2 C5/2 B4/2 G4/2 A4/8 E4/3 G4/1 G4/4 E4/3 D4/1 C4/4 D4/3 E4/1 G4/3 E4/1 "
+     "D4/8 E4/3 G4/1 G4/4 C5/3 D5/1 E5/4 D5/3 C5/1 D5/2 A4/2 C5/8 D5/3 C5/1 D5/2 A4/2 C5/8 D5/6 C5/2 D5/4 A4/4 C5/16"),
+    # flutetunes.com's flute part, bars 1 to 16 and 21 to 24, from G to C, its rests as written, without the grace
+    # notes and trills
     ("HUMORESQUE", "Dvorak, 1894", 192,
      "C4/2 r/1 D4/1 C4/2 r/1 D4/1 E4/2 r/1 G4/1 A4/2 r/1 G4/1 C5/2 r/1 B4/1 D5/2 r/1 C5/1 B4/2 r/1 D5/1 C5/2 r/1 "
      "A4/1 G4/2 r/1 G4/1 A4/2 r/1 G4/1 C5/2 r/1 A4/1 G4/2 r/1 E4/1 D4/16 C4/2 r/1 D4/1 C4/2 r/1 D4/1 E4/2 r/1 G4/1 "
@@ -97,58 +88,51 @@ SONGS = [
      "+ r/4 E4/4 E5/2 r/1 D5/1 D5/4 C5/4 C5/4 B4/2 r/1 A4/1 A4/4 G4/4 G4/4 F4/2 A4/2 G4/4 F4/4 E4/2 D4/2 C4/8 C4/2 "
      "D4/2 E4/4 E5/2 r/1 D5/1 D5/4 C5/4 C5/4 B4/2 r/1 A4/1 A4/4 G4/4 G4/2 F4/2 G4/2 A4/2 E4/2 D4/2 E4/2 F4/2 E4/4 "
      "Eb4/8 D4/4 C4/2 r/1 D4/1 C4/2 r/1 D4/1 E4/2 r/1 G4/1 A4/2 r/1 G4/1 C5/2 r/1 B4/1 D5/2 r/1 C5/1 B4/2 r/1 D5/1 "
-     "C5/2 r/1 A4/1 G4/2 r/1 G4/1 A4/2 r/1 G4/1 C5/2 r/1 A4/1 G4/2 r/1 E4/1 D4/16 C4/2 r/1 D4/1 C4/2 r/1 D4/1 E4/2 "
-     "r/1 G4/1 A4/2 r/1 G4/1 C5/2 r/1 B4/1 D5/2 r/1 C5/1 B4/2 r/1 D5/1 C5/2 r/1 A4/1 G4/2 r/1 G4/1 Eb5/2 r/1 G4/1 "
-     "Gb4/2 r/1 Eb5/1 D5/2 r/1 A4/1 C5/16"),
-    # Mutopia (the composer's piano version): the tune, a fifth up, and home
+     "C5/2 r/1 A4/1 G4/2 r/1 G4/1 Eb5/2 r/1 G4/1 Gb4/2 r/1 Eb5/1 D5/2 r/1 A4/1 C5/16"),
+    # Mutopia (the composer's piano version): the tune twice, a fifth up twice, home, and the ending, its chords as
+    # their top note an octave down, its two empty bars as one
     ("HALL OF THE MOUNTAIN KING", "Grieg, 1875", 112,
      "B3/1 C#4/1 D4/1 E4/1 F#4/1 D4/1 F#4/2 F4/1 C#4/1 F4/2 E4/1 C4/1 E4/2 B3/1 C#4/1 D4/1 E4/1 F#4/1 D4/1 F#4/1 "
      "B4/1 A4/1 F#4/1 D4/1 F#4/1 A4/4",
-     "+ F#4/1 G#4/1 A#4/1 B4/1 C#5/1 A#4/1 C#5/2 D5/1 A#4/1 D5/2 C#5/1 A#4/1 C#5/2 F#4/1 G#4/1 A#4/1 B4/1 C#5/1 "
-     "A#4/1 C#5/2 D5/1 A#4/1 D5/2 C#5/4 B3/1 C#4/1 D4/1 E4/1 F#4/1 D4/1 F#4/2 F4/1 C#4/1 F4/2 E4/1 C4/1 E4/2 B3/1 "
-     "C#4/1 D4/1 E4/1 F#4/1 D4/1 F#4/1 B4/1 F#4/1 D4/1 F#4/1 B4/1 B3/4"),
-    # flutetunes.com's flute part, bars 1 to 16 and 56 to 59, an eighth counted as 10 for its small notes: G# A before
-    # the G# of the second bar as written, before the third bar only the A
-    ("MORNING MOOD", "Grieg, 1875", 870,
-     "B4/10 G#4/10 F#4/10 E4/10 F#4/10 G#4/10 B4/6 G#4/2 A4/2 G#4/10 F#4/10 E4/10 F#4/5 G#4/5 F#4/5 G#4/3 A4/2 B4/10 "
-     "G#4/10 B4/10 C#5/10 G#4/10 C#5/10 B4/10 G#4/10 F#4/10 E4/20",
-     "+ r/10 B4/10 G#4/10 F#4/10 E4/10 F#4/10 G#4/10 B4/6 G#4/2 A4/2 G#4/10 F#4/10 E4/10 F#4/5 G#4/5 F#4/5 G#4/3 "
-     "A4/2 B4/10 G#4/10 B4/10 C#5/10 G#4/10 C#5/10 D#5/10 C5/10 A#4/10 G#4/30 D#5/10 C5/10 A#4/10 G#4/10 A#4/10 "
-     "C5/10 D#5/6 C5/2 C#5/2 C5/10 A#4/10 G#4/10 A#4/5 C5/5 A#4/5 C5/3 C#5/2 D#5/10 C5/10 D#5/10 E5/10 C5/10 E5/10 "
-     "D#5/10 C5/10 A#4/10 G#4/20 r/10 D#5/10 C5/10 A#4/10 G#4/10 A#4/10 C5/10 D#5/6 C5/2 C#5/2 C5/10 A#4/10 G#4/10 "
-     "A#4/5 C5/5 A#4/5 C5/3 C#5/2 D#5/10 C5/10 D#5/10 E5/10 C#5/10 E5/10 F#5/10 D#5/10 C#5/10 B4/30 B4/10 G#4/10 "
-     "F#4/10 E4/10 F#4/10 G#4/10 B4/6 G#4/2 A4/2 G#4/10 F#4/10 E4/10 F#4/5 G#4/5 F#4/5 G#4/3 A4/2 B4/10 G#4/10 B4/10 "
-     "C#5/10 G#4/10 C#5/10 B4/60"),
-    # Wikipedia's score of Shchedryk: the sopranos' part
+     "+ B3/1 C#4/1 D4/1 E4/1 F#4/1 D4/1 F#4/2 F4/1 C#4/1 F4/2 E4/1 C4/1 E4/2 B3/1 C#4/1 D4/1 E4/1 F#4/1 D4/1 F#4/1 "
+     "B4/1 A4/1 F#4/1 D4/1 F#4/1 A4/4 F#4/1 G#4/1 A#4/1 B4/1 C#5/1 A#4/1 C#5/2 D5/1 A#4/1 D5/2 C#5/1 A#4/1 C#5/2 "
+     "F#4/1 G#4/1 A#4/1 B4/1 C#5/1 A#4/1 C#5/2 D5/1 A#4/1 D5/2 C#5/4 F#4/1 G#4/1 A#4/1 B4/1 C#5/1 A#4/1 C#5/2 D5/1 "
+     "A#4/1 D5/2 C#5/1 A#4/1 C#5/2 F#4/1 G#4/1 A#4/1 B4/1 C#5/1 A#4/1 C#5/2 D5/1 A#4/1 D5/2 C#5/4 B3/1 C#4/1 D4/1 "
+     "E4/1 F#4/1 D4/1 F#4/2 F4/1 C#4/1 F4/2 E4/1 C4/1 E4/2 B3/1 C#4/1 D4/1 E4/1 F#4/1 D4/1 F#4/1 B4/1 F#4/1 D4/1 "
+     "F#4/1 B4/1 B3/4 r/2 B4/2 r/4 r/2 B4/2 r/4 B3/1 C#4/1 D4/1 E4/1 F#4/1 D4/1 F#4/1 B4/1 A#4/1 F#4/1 A#4/1 C#5/1 "
+     "B4/4 r/2 B4/2 r/4 r/2 B4/2 r/4 B3/1 C#4/1 D4/1 E4/1 F#4/1 D4/1 F#4/1 B4/1 A#4/1 F#4/1 A#4/1 C#5/1 B4/4 r/2 "
+     "B4/2 r/4 r/2 B4/2 r/4 r/2 B4/2 B4/2 B4/2 B4/2 B4/2 B4/2 B4/2 r/8 r/2 B4/4"),
+    # flutetunes.com's flute part, bars 1 to 16, without the grace notes; the four sixteenths in the second bar of a
+    # phrase are two eighths, as in its first bar
+    ("MORNING MOOD", "Grieg, 1875", 87,
+     "B4/1 G#4/1 F#4/1 E4/1 F#4/1 G#4/1 B4/1 G#4/1 F#4/1 E4/1 F#4/1 G#4/1 B4/1 G#4/1 B4/1 C#5/1 G#4/1 C#5/1 B4/1 "
+     "G#4/1 F#4/1 E4/2",
+     "+ r/1 B4/1 G#4/1 F#4/1 E4/1 F#4/1 G#4/1 B4/1 G#4/1 F#4/1 E4/1 F#4/1 G#4/1 B4/1 G#4/1 B4/1 C#5/1 G#4/1 C#5/1 "
+     "D#5/1 C5/1 A#4/1 G#4/3 D#5/1 C5/1 A#4/1 G#4/1 A#4/1 C5/1 D#5/1 C5/1 A#4/1 G#4/1 A#4/1 C5/1 D#5/1 C5/1 D#5/1 "
+     "E5/1 C5/1 E5/1 D#5/1 C5/1 A#4/1 G#4/2 r/1 D#5/1 C5/1 A#4/1 G#4/1 A#4/1 C5/1 D#5/1 C5/1 A#4/1 G#4/1 A#4/1 C5/1 "
+     "D#5/1 C5/1 D#5/1 E5/1 C#5/1 E5/1 F#5/1 D#5/1 C#5/1 B4/6"),
+    # Wikipedia's score of Shchedryk: the sopranos' part, without its return to the beginning
     ("CAROL OF THE BELLS", "Leontovych, 1914", 150,
      "Bb4/2 A4/1 Bb4/1 G4/2 Bb4/2 A4/1 Bb4/1 G4/2 Bb4/2 A4/1 Bb4/1 G4/2 Bb4/2 A4/1 Bb4/1 G4/2 D5/2 C5/1 D5/1 Bb4/2 "
      "D5/2 C5/1 D5/1 Bb4/2 D5/2 C5/1 D5/1 Bb4/2 D5/2 C5/1 D5/1 Bb4/2 G4/6",
      "Bb4/2 A4/1 Bb4/1 G4/2 Bb4/2 A4/1 Bb4/1 G4/2 Bb4/2 A4/1 Bb4/1 G4/2 Bb4/2 A4/1 Bb4/1 G4/2 D5/2 C5/1 D5/1 Bb4/2 "
      "D5/2 C5/1 D5/1 Bb4/2 D5/2 C5/1 D5/1 Bb4/2 D5/2 C5/1 D5/1 Bb4/2 G5/2 G5/1 G5/1 F5/1 Eb5/1 D5/2 D5/1 D5/1 C5/1 "
      "Bb4/1 C5/2 C5/1 C5/1 D5/1 C5/1 G4/2 G4/1 G4/1 G4/2 D4/1 E4/1 F#4/1 G4/1 A4/1 Bb4/1 C5/1 D5/1 C5/2 Bb4/2 D4/1 "
-     "E4/1 F#4/1 G4/1 A4/1 Bb4/1 C5/1 D5/1 C5/2 Bb4/2 Bb4/2 A4/1 Bb4/1 G4/2 Bb4/2 A4/1 Bb4/1 G4/2 Bb4/2 A4/1 Bb4/1 "
-     "G4/2 Bb4/2 A4/1 Bb4/1 G4/6"),
+     "E4/1 F#4/1 G4/1 A4/1 Bb4/1 C5/1 D5/1 C5/2 Bb4/2 G4/6"),
     # Mutopia (cyberhymnal.org): the chorus
     ("GREENSLEEVES", "English, 1500s", 112,
      "A4/2 C5/4 D5/2 E5/3 F5/1 E5/2 D5/4 B4/2 G4/3 A4/1 B4/2 C5/4 A4/2 A4/3 G#4/1 A4/2 B4/4 G#4/2 E4/4 A4/2 C5/4 "
      "D5/2 E5/3 F5/1 E5/2 D5/4 B4/2 G4/3 A4/1 B4/2 C5/3 B4/1 A4/2 G#4/3 F#4/1 G#4/2 A4/6",
      "+ r/6 G5/6 G5/3 F#5/1 E5/2 D5/4 B4/2 G4/3 A4/1 B4/2 C5/4 A4/2 A4/3 G#4/1 A4/2 B4/4 G#4/2 E4/4 r/2 G5/6 G5/3 "
-     "F5/1 E5/2 D5/4 B4/2 G4/3 A4/1 B4/2 C5/3 B4/1 A4/2 G#4/3 F#4/1 G#4/2 A4/6 A4/4"),
+     "F5/1 E5/2 D5/4 B4/2 G4/3 A4/1 B4/2 C5/3 B4/1 A4/2 G#4/3 F#4/1 G#4/2 A4/10"),
     # Mutopia's easy piano version of the first waltz, from C to G: the melody and the answers above it, those as
-    # short as in Wikipedia's score
+    # short as in Wikipedia's score. It ends on the keynote: the three notes after it lead into the next part. MIT
+    # OpenCourseWare's MusicXML of the tune agrees from bar 17
     ("THE BLUE DANUBE", "Strauss, 1867", 168,
      "G3/2 G3/2 B3/2 D4/2 D4/4 D5/2 D5/2 r/2 B4/2 B4/2 r/2 G3/2 G3/2 B3/2 D4/2 D4/4 D5/2 D5/2 r/2 C5/2 C5/2 r/2 "
      "F#3/2 F#3/2 A3/2 E4/2 E4/4 E5/2 E5/2 r/2 C5/2 C5/2 r/2 F#3/2 F#3/2 A3/2 E4/2 E4/4 E5/2 E5/2 r/2 B4/2 B4/2",
-     "+ r/2 G3/2 G3/2 B3/2 D4/2 G4/4 G5/2 G5/2 r/2 D5/2 D5/2 r/2 G3/2 G3/2 B3/2 D4/2 G4/4 G5/2 G5/2 r/2 E5/2 E5/2 "
-     "r/2 A3/2 A3/2 C4/2 E4/2 E4/8 C#4/2 D4/2 B4/8 G4/2 B3/2 B3/4 A3/2 E4/4 D4/2 G3/3 G4/1 G4/2 G4/4"),
-    # flutetunes.com's flute part, from E minor to A minor: the theme, bars 10 to 17, the higher one, bars 26 to 33,
-    # and the first again
-    ("NEW WORLD, FINALE", "Dvorak, 1893", 456,
-     "A4/12 B4/6 C5/6 B4/9 A4/3 A4/12 A4/12 G4/6 E4/3 G4/3 A4/18 A4/6 A4/12 B4/6 C5/6 B4/9 A4/3 A4/12 A4/6 C5/2 A4/2 "
-     "C5/2 E5/6 E4/6 A4/15",
-     "+ r/9 E5/12 F5/6 G5/6 F5/9 E5/3 E5/12 E5/12 D5/6 C5/3 D5/3 E5/18 E5/6 E5/12 F5/6 G5/6 F5/9 E5/3 E5/12 E5/12 "
-     "D5/6 C5/3 D5/3 E5/18 E5/6 A4/12 B4/6 C5/6 B4/9 A4/3 A4/12 A4/12 G4/6 E4/3 G4/3 A4/18 A4/6 A4/12 B4/6 C5/6 B4/9 "
-     "A4/3 A4/12 A4/6 C5/2 A4/2 C5/2 E5/6 E4/6 A4/15"),
+     "+ r/2 G3/2 G3/2 B3/2 D4/2 G4/4 G5/2 G5/2 r/2 D5/2 D5/2 r/2 G3/2 G3/2 B3/2 D4/2 G4/4 G5/2 G5/2 r/2 E5/2 "
+     "E5/2 r/2 A3/2 A3/2 C4/2 E4/2 E4/8 C#4/2 D4/2 B4/8 G4/2 B3/2 B3/4 A3/2 E4/4 D4/2 G3/6"),
     # flutetunes.com's flute part: the refrain, an octave down
     ("TOREADOR", "Bizet, 1875", 648,
      "C5/12 D5/9 C5/3 A4/9 r/3 A4/12 A4/9 G4/3 A4/9 Bb4/3 A4/18 r/6 Bb4/12 G4/9 C5/3 A4/18 r/6 F4/12 D4/9 G4/3 C4/18 "
@@ -170,13 +154,14 @@ SONGS = [
      "E4/2 F4/1 E4/1 D4/1 C4/1 B3/4 C4/2 D4/2 E4/2 E4/2 F4/1 E4/1 D4/1 C4/1 B3/4 B3/1 A3/1 G#3/1 A3/1 C4/2 r/2 D4/1 "
      "C4/1 B3/1 C4/1 E4/2 r/2 F4/1 E4/1 D#4/1 E4/1 B4/1 A4/1 G#4/1 A4/1 B4/1 A4/1 G#4/1 A4/1 C5/4 A4/2 B4/2 C5/2 "
      "B4/2 A4/2 G#4/2 A4/2 E4/2 F4/2 D4/2 C4/4 B3/4 A3/4"),
-    # Mutopia (Breitkopf & Härtel, 1888): the first part whole; its one E6 an octave down
+    # Mutopia (Breitkopf & Härtel, 1888): the first part, the theme's second half to end it. On the way back the left
+    # hand's notes fill the right hand's rests; the pair up to E6 is an octave down
     ("F\\xDCR ELISE", "Beethoven, 1810", 66,
      "E5/1 D#5/1 E5/1 D#5/1 E5/1 B4/1 D5/1 C5/1 A4/3 C4/1 E4/1 A4/1 B4/3 E4/1 G#4/1 B4/1 C5/3 E4/1 E5/1 D#5/1 E5/1 "
      "D#5/1 E5/1 B4/1 D5/1 C5/1 A4/3 C4/1 E4/1 A4/1 B4/3 E4/1 C5/1 B4/1 A4/3",
-     "+ B4/1 C5/1 D5/1 E5/3 G4/1 F5/1 E5/1 D5/3 F4/1 E5/1 D5/1 C5/3 E4/1 D5/1 C5/1 B4/3 E4/1 E5/2 r/1 E5/1 E5/3 "
-     "D#5/1 E5/3 D#5/1 E5/1 D#5/1 E5/1 D#5/1 E5/1 B4/1 D5/1 C5/1 A4/3 C4/1 E4/1 A4/1 B4/3 E4/1 G#4/1 B4/1 C5/3 E4/1 "
-     "E5/1 D#5/1 E5/1 D#5/1 E5/1 B4/1 D5/1 C5/1 A4/3 C4/1 E4/1 A4/1 B4/3 E4/1 C5/1 B4/1 A4/4"),
+     "+ B4/1 C5/1 D5/1 E5/3 G4/1 F5/1 E5/1 D5/3 F4/1 E5/1 D5/1 C5/3 E4/1 D5/1 C5/1 B4/3 E4/1 E5/1 E4/1 E5/1 E4/1 "
+     "E5/1 D#5/1 E5/1 D#5/1 E5/1 D#5/1 E5/1 D#5/1 E5/1 D#5/1 E5/1 D#5/1 E5/1 B4/1 D5/1 C5/1 A4/3 C4/1 E4/1 A4/1 B4/3 "
+     "E4/1 C5/1 B4/1 A4/4"),
     # flutetunes.com's flute part, from C to F: SHORT its first eight bars after the introduction, LONG with the
     # introduction and the second ending
     ("ENTRY OF THE GLADIATORS", "Fucik, 1897", 224,
